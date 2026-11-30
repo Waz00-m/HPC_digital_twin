@@ -1,0 +1,209 @@
+{
+  "status": "passed",
+  "ontology_version": "0.1.0-draft",
+  "validated_at_utc": "2026-11-30T11:39:58.065231+00:00",
+  "libraries": {
+    "rdflib": "7.6.0",
+    "pyshacl": "0.40.2",
+    "owlrl": "7.6.2"
+  },
+  "counts": {
+    "classes": 76,
+    "object_properties": 44,
+    "data_properties": 25,
+    "vocabulary_individuals": 27,
+    "illustrative_individuals": 68,
+    "schema_triples": 909,
+    "example_triples": 488
+  },
+  "checks": {
+    "declared_vocabulary_and_evidence": "passed",
+    "rdf_xml_turtle_equivalence": "passed for both .owl files",
+    "shacl_shape_well_formedness_and_example_conformance": "passed",
+    "owl_rl_and_declared_disjoint_categories": "passed",
+    "competency_questions": 9,
+    "regression_cases": 17
+  },
+  "competency_question_results": {
+    "bins_and_installed_locations": [
+      {
+        "bin": "https://example.org/aluminium-foundry/demo#ColdRollingScrapBin",
+        "area": "https://example.org/aluminium-foundry/demo#ColdRolling",
+        "capacity": "600.0"
+      },
+      {
+        "bin": "https://example.org/aluminium-foundry/demo#MillingScrapBin",
+        "area": "https://example.org/aluminium-foundry/demo#MillingAndSawing",
+        "capacity": "750.0"
+      },
+      {
+        "bin": "https://example.org/aluminium-foundry/demo#PackagingBin",
+        "area": "https://example.org/aluminium-foundry/demo#Finishing",
+        "capacity": "250.0"
+      },
+      {
+        "bin": "https://example.org/aluminium-foundry/demo#RemeltInputBin",
+        "area": "https://example.org/aluminium-foundry/demo#Remelting",
+        "capacity": "1200.0"
+      },
+      {
+        "bin": "https://example.org/aluminium-foundry/demo#ScrapCollectionBin",
+        "area": "https://example.org/aluminium-foundry/demo#ScrapCollection",
+        "capacity": "500.0"
+      },
+      {
+        "bin": "https://example.org/aluminium-foundry/demo#SpoolingConsumableBin",
+        "area": "https://example.org/aluminium-foundry/demo#Spooling",
+        "capacity": "80.0"
+      }
+    ],
+    "milling_scrap_to_planned_remelting": [
+      {
+        "milling": "https://example.org/aluminium-foundry/demo#MillingJob",
+        "batch": "https://example.org/aluminium-foundry/demo#ScrapBatch17",
+        "source": "https://example.org/aluminium-foundry/demo#MillingScrapBin",
+        "transfer": "https://example.org/aluminium-foundry/demo#CollectScrap",
+        "destination": "https://example.org/aluminium-foundry/demo#RemeltInputBin",
+        "remelting": "https://example.org/aluminium-foundry/demo#RemeltJob"
+      }
+    ],
+    "bins_with_overlapping_capability_and_purpose": [
+      {
+        "bin": "https://example.org/aluminium-foundry/demo#ColdRollingScrapBin"
+      },
+      {
+        "bin": "https://example.org/aluminium-foundry/demo#MillingScrapBin"
+      },
+      {
+        "bin": "https://example.org/aluminium-foundry/demo#ScrapCollectionBin"
+      }
+    ],
+    "readings_with_time_units_and_provenance": [
+      {
+        "reading": "https://example.org/aluminium-foundry/demo#FillObservation",
+        "entity": "https://example.org/aluminium-foundry/demo#MillingScrapBin",
+        "property": "https://example.org/aluminium-foundry#VolumeFillLevel",
+        "time": "2026-11-30T04:00:00+00:00",
+        "mode": "simulated",
+        "value": "82.0",
+        "unit": "https://example.org/aluminium-foundry#Percent"
+      },
+      {
+        "reading": "https://example.org/aluminium-foundry/demo#LocationObservation",
+        "entity": "https://example.org/aluminium-foundry/demo#MillingScrapBin",
+        "property": "https://example.org/aluminium-foundry#Position",
+        "time": "2026-11-30T04:00:00+00:00",
+        "mode": "simulated",
+        "location": "https://example.org/aluminium-foundry/demo#MillingAndSawing"
+      },
+      {
+        "reading": "https://example.org/aluminium-foundry/demo#StatusObservation",
+        "entity": "https://example.org/aluminium-foundry/demo#Mill01",
+        "property": "https://example.org/aluminium-foundry#MachineStatus",
+        "time": "2026-11-30T04:00:00+00:00",
+        "mode": "simulated",
+        "state": "idle"
+      },
+      {
+        "reading": "https://example.org/aluminium-foundry/demo#TemperatureObservation",
+        "entity": "https://example.org/aluminium-foundry/demo#MillingScrapBin",
+        "property": "https://example.org/aluminium-foundry#Temperature",
+        "time": "2026-11-30T04:00:00+00:00",
+        "mode": "simulated",
+        "value": "28.0",
+        "unit": "https://example.org/aluminium-foundry#DegreeCelsius"
+      },
+      {
+        "reading": "https://example.org/aluminium-foundry/demo#WeightObservation",
+        "entity": "https://example.org/aluminium-foundry/demo#MillingScrapBin",
+        "property": "https://example.org/aluminium-foundry#Mass",
+        "time": "2026-11-30T04:00:00+00:00",
+        "mode": "simulated",
+        "value": "560.0",
+        "unit": "https://example.org/aluminium-foundry#Kilogram"
+      }
+    ],
+    "weight_utilization_separate_from_volume_fill": [
+      {
+        "weightPercent": "74.66666666666666666666666667",
+        "volumePercent": "82.0"
+      }
+    ],
+    "consumable_shortfall_in_same_unit": [
+      {
+        "required": "25.0",
+        "available": "15.0",
+        "shortfall": "10.0"
+      }
+    ],
+    "control_functions_on_cold_mill": [
+      {
+        "function": "https://example.org/aluminium-foundry/demo#FlatnessControl"
+      },
+      {
+        "function": "https://example.org/aluminium-foundry/demo#GaugeControl"
+      }
+    ],
+    "planned_activities_and_times": [
+      {
+        "activity": "https://example.org/aluminium-foundry/demo#CollectScrap",
+        "start": "2026-11-30T04:10:00+00:00",
+        "end": "2026-11-30T04:20:00+00:00"
+      },
+      {
+        "activity": "https://example.org/aluminium-foundry/demo#RemeltJob",
+        "start": "2026-11-30T04:30:00+00:00",
+        "end": "2026-11-30T05:30:00+00:00"
+      }
+    ],
+    "scenario_objectives": [
+      {
+        "objective": "https://example.org/aluminium-foundry#BinAllocation"
+      },
+      {
+        "objective": "https://example.org/aluminium-foundry#CollectionRouting"
+      },
+      {
+        "objective": "https://example.org/aluminium-foundry#DemandSynchronization"
+      },
+      {
+        "objective": "https://example.org/aluminium-foundry#EnergyAwareScheduling"
+      },
+      {
+        "objective": "https://example.org/aluminium-foundry#InventoryReplenishment"
+      },
+      {
+        "objective": "https://example.org/aluminium-foundry#MaterialFlow"
+      },
+      {
+        "objective": "https://example.org/aluminium-foundry#RiskResilience"
+      }
+    ]
+  },
+  "regression_results": {
+    "negative_capacity": "rejected as expected",
+    "mobile_bin_in_fixed_scope": "rejected as expected",
+    "incorrect_weight_unit": "rejected as expected",
+    "volume_fill_above_100": "rejected as expected",
+    "missing_observation_time": "rejected as expected",
+    "incompatible_destination_material": "rejected as expected",
+    "reversed_schedule": "rejected as expected",
+    "fractional_item_count": "rejected as expected",
+    "missing_inventory_time": "rejected as expected",
+    "timezone_missing": "rejected as expected",
+    "multiple_bin_locations": "rejected as expected",
+    "containment_cycle": "rejected as expected",
+    "process_dependency_cycle": "rejected as expected",
+    "planned_operation_claiming_consumption": "rejected as expected",
+    "measured_reading_without_sensor": "rejected as expected",
+    "overload_remains_recordable": "accepted as expected",
+    "negative_celsius_is_valid": "accepted as expected"
+  },
+  "limits": [
+    "OWL RL plus explicit disjoint-category checks is not complete OWL 2 DL consistency verification.",
+    "No GUI verification in Protege and no verification against a physical plant.",
+    "All example individuals and operational values are illustrative.",
+    "SHACL checks selected configuration/data rules, not complete process, route or schedule feasibility.",
+    "No simulation, solver, live telemetry ingestion or Ditto integration was executed."
+  ]
+}

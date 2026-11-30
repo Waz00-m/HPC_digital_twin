@@ -1,0 +1,1301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:af="https://example.org/aluminium-foundry#"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#AlloyGrade">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#InformationEntity"/>
+    <rdfs:label xml:lang="en">Alloy grade specification</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+    <af:reviewNote>No actual grades or mixing rules were supplied. An absent grade is unknown, not permission to mix.</af:reviewNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#Activity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Activity occurrence</rdfs:label>
+    <rdfs:comment xml:lang="en">An actual or planned occurrence with its own identity. Classes describe kinds of activities; individuals describe particular jobs.</rdfs:comment>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#hasSensor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#Equipment"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#Sensor"/>
+    <rdfs:label xml:lang="en">has sensor</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#observedAt">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#Observation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label xml:lang="en">observation time</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#PackagingOperation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#ProductionOperation"/>
+    <rdfs:label xml:lang="en">Packaging</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+    <af:sourceNote>Inferred from packaging bins/consumables in P2.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#observationMode">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#Observation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">observation mode</rdfs:label>
+    <rdfs:comment xml:lang="en">measured, manual, simulated or forecast. Location and material classification may be configuration/manual inputs, not dedicated sensors.</rdfs:comment>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#producesBatch">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#ProductionOperation"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#MaterialBatch"/>
+    <rdfs:label xml:lang="en">actually produces batch</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#IngotBatch">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#MaterialBatch"/>
+    <rdfs:label xml:lang="en">Ingot batch</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P1/P2 Ingots.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#sourceSystem">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#Observation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">observation source system</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#validFrom">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#EnergyPricePeriod"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label xml:lang="en">tariff interval start</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n19cea128effe43f29a904f88bc686386b7">
+    <rdf:first rdf:resource="https://example.org/aluminium-foundry#InformationEntity"/>
+    <rdf:rest rdf:nodeID="n19cea128effe43f29a904f88bc686386b8"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#PackagingBin">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#ConsumableBin"/>
+    <rdfs:label xml:lang="en">Packaging bin</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P2 finishing branch; class placement under ConsumableBin is proposed.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#PreheatingOperation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#ProductionOperation"/>
+    <rdfs:label xml:lang="en">Preheating</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P1 scheduling chart. No universal temperature or duration is asserted.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#MaterialInputBin">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#Bin"/>
+    <rdfs:label xml:lang="en">Material input bin</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P2 remelting branch.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#ControlFunction">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Control function</rdfs:label>
+    <rdfs:comment xml:lang="en">Control capability associated with equipment, separate from a physical process step.</rdfs:comment>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#PackagingMaterial">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#MaterialType"/>
+    <rdfs:label xml:lang="en">Packaging consumable (unspecified)</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P2.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#plannedEnd">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#ScheduleEntry"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label xml:lang="en">planned end</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#Bin">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#Equipment"/>
+    <rdfs:subClassOf rdf:nodeID="n19cea128effe43f29a904f88bc686386b1"/>
+    <rdfs:label xml:lang="en">Fixed bin</rdfs:label>
+    <rdfs:comment xml:lang="en">A stationary container in this application. Collection/replenishment moves material, not the bin. This scope restriction must be reviewed if mobile bins are later introduced. Bin purpose and sensor capability may overlap.</rdfs:comment>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P2 bins; U1: bins are fixed and quantities differ. Whether differing quantities means rated capacity or current stock is unresolved.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#usesEquipment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#Activity"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#Equipment"/>
+    <rdfs:label xml:lang="en">uses equipment</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#RemeltingArea">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#PlantArea"/>
+    <rdfs:label xml:lang="en">Remelting area</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+    <af:sourceNote>Area inferred from P2 ReMelting; exact layout unconfirmed.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#HotRollingOperation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#ProductionOperation"/>
+    <rdfs:label xml:lang="en">Hot rolling</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P1/P2.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#StateObservation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#Observation"/>
+    <rdfs:label xml:lang="en">State observation</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#RollingConsumable">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#MaterialType"/>
+    <rdfs:label xml:lang="en">Rolling/spooling consumable (unspecified)</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P2 consumable bins; exact contents unknown.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#acceptsAlloyGrade">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#Bin"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#AlloyGrade"/>
+    <rdfs:label xml:lang="en">configured permitted alloy grade</rdfs:label>
+    <rdfs:comment xml:lang="en">Requires site-approved grades/rules. Missing values do not establish compatibility.</rdfs:comment>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#ConsumableBin">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#Bin"/>
+    <rdfs:label xml:lang="en">Consumable bin</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P2 spooling branch.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#legIndex">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#RouteLeg"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#positiveInteger"/>
+    <rdfs:label xml:lang="en">route leg sequence number</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#Unit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#InformationEntity"/>
+    <rdfs:label xml:lang="en">Measurement unit</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#assignedResource">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#MaterialTransfer"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#HandlingResource"/>
+    <rdfs:label xml:lang="en">assigned handling resource</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#FoundryArea">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#PlantArea"/>
+    <rdfs:label xml:lang="en">Foundry area</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P1/P2: Foundry.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#ProductionOrder">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#InformationEntity"/>
+    <rdfs:label xml:lang="en">Production order</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+    <af:sourceNote>Supports P3 production demand synchronization.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#MillingMachine">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#Equipment"/>
+    <rdfs:label xml:lang="en">Milling machine</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#HandlingVehicle">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#Equipment"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#HandlingResource"/>
+    <rdfs:label xml:lang="en">Handling vehicle</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P3 vehicle routing; actual vehicle types unconfirmed.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#evaluatesSchedule">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#Scenario"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#ProductionSchedule"/>
+    <rdfs:label xml:lang="en">evaluates schedule</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#FinishingArea">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#PlantArea"/>
+    <rdfs:label xml:lang="en">Finishing section</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P2.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#MaterialType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#InformationEntity"/>
+    <rdfs:label xml:lang="en">Material type</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P3 material allocation/compatibility; U1 material type.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n19cea128effe43f29a904f88bc686386b13">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="n19cea128effe43f29a904f88bc686386b14"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#AutomaticFlatnessControl">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#ControlFunction"/>
+    <rdfs:label xml:lang="en">Automatic flatness control (AFC)</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P1/P2 AGC/AFC; interpretation: strip flatness control.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#WeightUtilization">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#ObservableProperty"/>
+    <rdfs:label xml:lang="en">Weight utilization</rdfs:label>
+    <af:expectedUnit rdf:resource="https://example.org/aluminium-foundry#Percent"/>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+    <rdfs:comment xml:lang="en">Derived mass / capacityKg * 100. May exceed 100 for overload. This ontology does not calculate the result.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#inventoryAsOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#Bin"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label xml:lang="en">inventory snapshot time</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#MaterialRequirement">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#InformationEntity"/>
+    <rdfs:label xml:lang="en">Material requirement</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+    <af:sourceNote>Supports P3 demand, compatibility and replenishment.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#AluminiumIngot">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#MaterialType"/>
+    <rdfs:label xml:lang="en">Aluminium ingot</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P1/P2.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n19cea128effe43f29a904f88bc686386b4">
+    <rdf:first rdf:resource="https://example.org/aluminium-foundry#Equipment"/>
+    <rdf:rest rdf:nodeID="n19cea128effe43f29a904f88bc686386b5"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#ScrapCollectionArea">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#PlantArea"/>
+    <rdfs:label xml:lang="en">Scrap collection area</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P2.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#MoltenAluminiumBatch">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#MaterialBatch"/>
+    <rdfs:label xml:lang="en">Molten aluminium batch</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P1 molten metal.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#requiredByOperation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#MaterialRequirement"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#ProductionOperation"/>
+    <rdfs:label xml:lang="en">required by operation</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#VolumeFillLevel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#ObservableProperty"/>
+    <rdfs:label xml:lang="en">Volume fill level</rdfs:label>
+    <af:expectedUnit rdf:resource="https://example.org/aluminium-foundry#Percent"/>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>U1 fill level; interpreted as occupied volume percentage, distinct from load/capacity.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#AutomaticGaugeControl">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#ControlFunction"/>
+    <rdfs:label xml:lang="en">Automatic gauge control (AGC)</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P1/P2 AGC/AFC; interpretation: strip thickness control.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#durationMinutes">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#RouteLeg"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">route leg duration (minutes)</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#MillingAndSawingOperation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#ProductionOperation"/>
+    <rdfs:label xml:lang="en">Milling and sawing</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P1/P2; U1.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#UnresolvedRollingOperation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#ProductionOperation"/>
+    <rdfs:label xml:lang="en">Unresolved rolling term: Stablerolling</rdfs:label>
+    <af:evidenceStatus>unresolved</af:evidenceStatus>
+    <af:sourceNote>P1 Stable rolling / P2 Stablerolling.</af:sourceNote>
+    <af:reviewNote>Preserve source wording pending clarification; do not silently rename to stabilizing, levelling or another technical operation. No route step or duration is assigned.</af:reviewNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#MoltenAluminium">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#MaterialType"/>
+    <rdfs:label xml:lang="en">Molten aluminium</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P1.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#activityStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#Activity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">activity status</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#nominalQuantity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#MaterialBatch"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#Quantity"/>
+    <rdfs:label xml:lang="en">nominal batch quantity</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#Percent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#Unit"/>
+    <rdfs:label xml:lang="en">percent (%)</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#Millimetre">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#Unit"/>
+    <rdfs:label xml:lang="en">millimetre (mm)</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#requiredQuantity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#MaterialRequirement"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#Quantity"/>
+    <rdfs:label xml:lang="en">required quantity</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#expectedUnit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#ObservableProperty"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#Unit"/>
+    <rdfs:label xml:lang="en">canonical observation unit</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#actualStart">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#Activity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label xml:lang="en">actual start</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#plannedInputBatch">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#ProductionOperation"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#MaterialBatch"/>
+    <rdfs:label xml:lang="en">planned input batch</rdfs:label>
+    <rdfs:comment xml:lang="en">An intended input, not evidence of actual consumption.</rdfs:comment>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#requiredAlloyGrade">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#MaterialRequirement"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#AlloyGrade"/>
+    <rdfs:label xml:lang="en">required alloy grade</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#HotRollingMill">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#Equipment"/>
+    <rdfs:label xml:lang="en">Hot rolling mill</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P1/P2.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#ColdRollingOperation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#ProductionOperation"/>
+    <rdfs:label xml:lang="en">Cold rolling</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P1/P2; duplicated P2 label does not establish separate stages.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#pricePerKWh">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#EnergyPricePeriod"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">price per kWh</rdfs:label>
+    <rdfs:comment xml:lang="en">Can be negative if a supplied tariff permits negative pricing.</rdfs:comment>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#followsRoute">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#MaterialTransfer"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#TransportRoute"/>
+    <rdfs:label xml:lang="en">follows route</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#Mass">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#ObservableProperty"/>
+    <rdfs:label xml:lang="en">Bin load mass</rdfs:label>
+    <af:expectedUnit rdf:resource="https://example.org/aluminium-foundry#Kilogram"/>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>U1 weight; canonical kg proposed.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#MachineStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#ObservableProperty"/>
+    <rdfs:label xml:lang="en">Machine operating status</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>U1.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#observedProperty">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#Observation"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#ObservableProperty"/>
+    <rdfs:label xml:lang="en">observed property</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#forOrder">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#ProductionSchedule"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#ProductionOrder"/>
+    <rdfs:label xml:lang="en">schedule for order</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#alertThresholdPercent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#Bin"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">weight utilization alert threshold (%)</rdfs:label>
+    <rdfs:comment xml:lang="en">Optional configured policy evaluated by application code; not an OWL rule and not a volume fill threshold.</rdfs:comment>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#ColdRollingArea">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#PlantArea"/>
+    <rdfs:label xml:lang="en">Cold rolling area</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+    <af:sourceNote>P2 ColdRolling appears twice. One class represents the concept; the number of actual stages/areas is unresolved.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#hasResult">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#NumericObservation"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#Quantity"/>
+    <rdfs:label xml:lang="en">numeric result</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#MaterialBatch">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Material batch</rdfs:label>
+    <rdfs:comment xml:lang="en">An identifiable physical lot. Distinct batches represent material before/after transformations; this ontology does not implement mass balance or metallurgy.</rdfs:comment>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#MaterialTransfer">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#Activity"/>
+    <rdfs:label xml:lang="en">Material transfer</rdfs:label>
+    <rdfs:comment xml:lang="en">Movement of material contents. Source/destination bins retain their installed locations.</rdfs:comment>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P3 material flow; U1 fixed bins and scrap example.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#partOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#SpatialEntity"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#SpatialEntity"/>
+    <rdfs:label xml:lang="en">is part of</rdfs:label>
+    <rdfs:comment xml:lang="en">Spatial containment, possibly through intermediate areas. Not subclassing or production order.</rdfs:comment>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#StorageLocation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#SpatialEntity"/>
+    <rdfs:label xml:lang="en">Storage location</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P2 IngotLocation; P3 warehouses.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#ConsumableBatch">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#MaterialBatch"/>
+    <rdfs:label xml:lang="en">Consumable batch</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P2 consumables.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#hasRequirement">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#ProductionOrder"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#MaterialRequirement"/>
+    <rdfs:label xml:lang="en">has material requirement</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#acceptsMaterialType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#Bin"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#MaterialType"/>
+    <rdfs:label xml:lang="en">configured permitted material type</rdfs:label>
+    <rdfs:comment xml:lang="en">An explicit allocation policy. No assertions means compatibility is unknown; OWL open-world semantics does not make this an exhaustive whitelist. The optional SHACL configuration profile checks asserted contents against supplied values.</rdfs:comment>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#RemeltingOperation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#ProductionOperation"/>
+    <rdfs:label xml:lang="en">Remelting</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P1/P2; U1.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <owl:versionIRI rdf:resource="https://example.org/aluminium-foundry/0.1.0"/>
+    <owl:versionInfo>0.1.0-draft</owl:versionInfo>
+    <rdfs:label xml:lang="en">Aluminium plant and fixed-bin digital twin — review draft</rdfs:label>
+    <rdfs:comment xml:lang="en">Whole-plant vocabulary for foundry, rolling, finishing, fixed bins, material flows, observations and planning. Based on three user screenshots and user clarifications on 2026-11-30. Terms being present in a screenshot does not validate their exact definitions or prove a physical asset exists. This schema contains no real plant inventory, live readings, operational set-points or optimization algorithms. The example.org namespace is a placeholder to replace before institutional publication. No external imports or network access are required.</rdfs:comment>
+    <af:evidenceStatus>draft</af:evidenceStatus>
+    <af:sourceNote>P1: process/energy scheduling screenshot, codex-clipboard-9613ac5c-04e8-4e5d-9afc-35a1eca916c4.png. P2: plant/bin sketch, codex-clipboard-4b30ef69-a140-4603-b8fa-65f78cb4fc6d.png. P3: optimization requirements, codex-clipboard-bd95d07c-9f06-4120-8515-25e7449f5071.png. U1: user confirms whole-plant scope, milling-scrap-to-remelting example, fixed bins with differing quantities, and desired IDs/location/weight/fill/material/temperature/machine data. Exact capacities, quantities, units, asset counts and sensor deployment are not supplied.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#HotRollingArea">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#PlantArea"/>
+    <rdfs:label xml:lang="en">Hot rolling area</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+    <af:sourceNote>Area inferred from P2 HotRolling.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#toBin">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#MaterialTransfer"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#Bin"/>
+    <rdfs:label xml:lang="en">material destination bin</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n19cea128effe43f29a904f88bc686386b11">
+    <rdf:first rdf:resource="https://example.org/aluminium-foundry#StateObservation"/>
+    <rdf:rest rdf:nodeID="n19cea128effe43f29a904f88bc686386b12"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#CastingOperation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#ProductionOperation"/>
+    <rdfs:label xml:lang="en">Casting</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+    <af:reviewNote>Makes the molten-metal-to-ingot transformation explicit. Equipment, casting route and placement require plant review.</af:reviewNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#BinAllocation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#OptimizationObjective"/>
+    <rdfs:label xml:lang="en">Bin allocation</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P3: material, capacity, compatibility and requirement.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#affectsEntity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#Disruption"/>
+    <rdfs:label xml:lang="en">affected entity</rdfs:label>
+    <rdfs:comment xml:lang="en">Range intentionally unrestricted: a disruption can concern an asset, place, activity or order.</rdfs:comment>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#SpoolingArea">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#PlantArea"/>
+    <rdfs:label xml:lang="en">Spooling area</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+    <af:sourceNote>P2 Spooling; physical area boundary unconfirmed.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#assumesDisruption">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#Scenario"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#Disruption"/>
+    <rdfs:label xml:lang="en">assumes disruption</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#EnergyAwareScheduling">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#OptimizationObjective"/>
+    <rdfs:label xml:lang="en">Energy-aware scheduling</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P1.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#hasObjective">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#Scenario"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#OptimizationObjective"/>
+    <rdfs:label xml:lang="en">has objective</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#Equipment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Equipment</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#capacityLitres">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#Bin"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">volume capacity (litres)</rdfs:label>
+    <rdfs:comment xml:lang="en">Optional volume capacity, independent of maximum load.</rdfs:comment>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#Thickness">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#ObservableProperty"/>
+    <rdfs:label xml:lang="en">Strip thickness</rdfs:label>
+    <af:expectedUnit rdf:resource="https://example.org/aluminium-foundry#Millimetre"/>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#hasMaterialType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#MaterialBatch"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#MaterialType"/>
+    <rdfs:label xml:lang="en">has material type</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#locatedIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#Equipment"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#SpatialEntity"/>
+    <rdfs:label xml:lang="en">installed in</rdfs:label>
+    <rdfs:comment xml:lang="en">Configured equipment location. For bins this remains fixed while contents move. A bin has one direct installed location in the validation profile.</rdfs:comment>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P2; U1 fixed bins/location.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#validTo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#EnergyPricePeriod"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label xml:lang="en">tariff interval end</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#neededBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#MaterialRequirement"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label xml:lang="en">required availability time</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#HandlingTeam">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#HandlingResource"/>
+    <rdfs:label xml:lang="en">Handling team</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#EnergyConsumption">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#ObservableProperty"/>
+    <rdfs:label xml:lang="en">Cumulative energy meter reading</rdfs:label>
+    <af:expectedUnit rdf:resource="https://example.org/aluminium-foundry#KilowattHour"/>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#Position">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#ObservableProperty"/>
+    <rdfs:label xml:lang="en">Reported location</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>U1 location; may be static/manual rather than sensed.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#MaterialFlow">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#OptimizationObjective"/>
+    <rdfs:label xml:lang="en">Material flow</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P3 bins, warehouses and production lines.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#ProductionSchedule">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#InformationEntity"/>
+    <rdfs:label xml:lang="en">Production schedule</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P1/P3.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#PlantArea">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#SpatialEntity"/>
+    <rdfs:label xml:lang="en">Plant area</rdfs:label>
+    <rdfs:comment xml:lang="en">A functional section within a plant, not a kind of plant.</rdfs:comment>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P2 plant sections.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#Saw">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#Equipment"/>
+    <rdfs:label xml:lang="en">Saw</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#Spooler">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#Equipment"/>
+    <rdfs:label xml:lang="en">Spooling equipment</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#consumesBatch">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#ProductionOperation"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#MaterialBatch"/>
+    <rdfs:label xml:lang="en">actually consumes batch</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#observedEntity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#Observation"/>
+    <rdfs:range rdf:nodeID="n19cea128effe43f29a904f88bc686386b13"/>
+    <rdfs:label xml:lang="en">observed entity</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#ColdRollingMill">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#Equipment"/>
+    <rdfs:label xml:lang="en">Cold rolling mill</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P1.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#controlsEquipment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#ControlFunction"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#Equipment"/>
+    <rdfs:label xml:lang="en">controls equipment</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#isFixed">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#Bin"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:label xml:lang="en">is fixed in place</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>U1.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#distanceMetres">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#RouteLeg"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">route leg distance (m)</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#Sensor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#Equipment"/>
+    <rdfs:label xml:lang="en">Sensor</rdfs:label>
+    <rdfs:comment xml:lang="en">A physical sensing device. Requested data fields do not prove that sensors for all fields already exist.</rdfs:comment>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+    <af:sourceNote>U1 confirms desired data, not deployment.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#MillingAndSawingArea">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#PlantArea"/>
+    <rdfs:label xml:lang="en">Milling and sawing area</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+    <af:sourceNote>Area inferred from the P2 process branch.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#Observation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#InformationEntity"/>
+    <rdfs:label xml:lang="en">Timestamped observation</rdfs:label>
+    <rdfs:comment xml:lang="en">A recorded, manually entered, simulated or forecast result about an entity at a time. Observations do not overwrite static bin capacity. Observation provenance must distinguish modes.</rdfs:comment>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>U1 desired telemetry; timestamp/provenance design is proposed.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#HandlingResource">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Material handling resource</rdfs:label>
+    <rdfs:comment xml:lang="en">A team or vehicle assigned to move contents between fixed locations. No transport technology is mandated.</rdfs:comment>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n19cea128effe43f29a904f88bc686386b16">
+    <rdf:first rdf:resource="https://example.org/aluminium-foundry#SpatialEntity"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#OptimizationObjective">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#InformationEntity"/>
+    <rdfs:label xml:lang="en">Optimization objective</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P3 six visible use cases; objective record does not execute an algorithm.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#RiskResilience">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#OptimizationObjective"/>
+    <rdfs:label xml:lang="en">Risk and resilience</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P3 demand uncertainty, sensor failure and supply disruption.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#Furnace">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#Equipment"/>
+    <rdfs:label xml:lang="en">Furnace</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P1 oven/preheating text; U1 remelting.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#destination">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#RouteLeg"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#SpatialEntity"/>
+    <rdfs:label xml:lang="en">route leg destination</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#containsBatch">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#Bin"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#MaterialBatch"/>
+    <rdfs:label xml:lang="en">contains batch at inventory snapshot</rdfs:label>
+    <rdfs:comment xml:lang="en">An as-of inventory assertion, not a permanent relationship. Use inventoryAsOf and replace snapshots as stock changes.</rdfs:comment>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#Item">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#Unit"/>
+    <rdfs:label xml:lang="en">counted item</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#RouteLeg">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#InformationEntity"/>
+    <rdfs:label xml:lang="en">Ordered route leg</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#transfersBatch">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#MaterialTransfer"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#MaterialBatch"/>
+    <rdfs:label xml:lang="en">material batch to transfer</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#Temperature">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#ObservableProperty"/>
+    <rdfs:label xml:lang="en">Temperature</rdfs:label>
+    <af:expectedUnit rdf:resource="https://example.org/aluminium-foundry#DegreeCelsius"/>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>U1; no operating set-points are supplied.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#ReplenishmentTask">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#MaterialTransfer"/>
+    <rdfs:label xml:lang="en">Replenishment task</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P3 inventory/replenishment.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#hasAlloyGrade">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#MaterialBatch"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#AlloyGrade"/>
+    <rdfs:label xml:lang="en">has alloy grade</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#Plant">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#SpatialEntity"/>
+    <rdfs:label xml:lang="en">Aluminium plant</rdfs:label>
+    <rdfs:comment xml:lang="en">An aluminium production site in the scope of the digital twin.</rdfs:comment>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P2; U1 whole-plant scope.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n19cea128effe43f29a904f88bc686386b12">
+    <rdf:first rdf:resource="https://example.org/aluminium-foundry#LocationObservation"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#AluminiumScrapBatch">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#MaterialBatch"/>
+    <rdfs:label xml:lang="en">Aluminium scrap batch</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P1/P2; U1 scrap example.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#sourceNote">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+    <rdfs:label xml:lang="en">source note</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#EnergyPricePeriod">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#InformationEntity"/>
+    <rdfs:label xml:lang="en">Energy tariff period</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+    <af:sourceNote>Supports P1 energy-aware scheduling. No prices or tariff provider are supplied.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#fromBin">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#MaterialTransfer"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#Bin"/>
+    <rdfs:label xml:lang="en">material source bin</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#capacityKg">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#Bin"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">rated load capacity (kg)</rdfs:label>
+    <rdfs:comment xml:lang="en">Maximum load configuration, not current stock or volume fullness. Values remain unknown until supplied. Kilograms are a proposed canonical mass unit.</rdfs:comment>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#FinishingOperation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#ProductionOperation"/>
+    <rdfs:label xml:lang="en">Finishing</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P1/P2.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#CollectionTask">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#MaterialTransfer"/>
+    <rdfs:label xml:lang="en">Collection task</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P3 collection/routing.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#Quantity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#InformationEntity"/>
+    <rdfs:label xml:lang="en">Quantity with unit</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#identifier">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">identifier</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#CollectionRouting">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#OptimizationObjective"/>
+    <rdfs:label xml:lang="en">Collection and routing</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P3 mentions vehicles including drones; no drone asset is asserted.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#ScheduleEntry">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#InformationEntity"/>
+    <rdfs:label xml:lang="en">Schedule entry</rdfs:label>
+    <rdfs:comment xml:lang="en">Proposed time allocation for one activity in one schedule. Alternative schedules can give the same activity different planned times.</rdfs:comment>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#unit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#Quantity"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#Unit"/>
+    <rdfs:label xml:lang="en">quantity unit</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#SmartBin">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#Bin"/>
+    <rdfs:label xml:lang="en">Smart bin</rdfs:label>
+    <rdfs:comment xml:lang="en">A fixed bin represented with sensing or digitally reported state. This class alone does not assert any particular sensor installation.</rdfs:comment>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P2 Smart Bins; U1 desired telemetry.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n19cea128effe43f29a904f88bc686386b14">
+    <rdf:first rdf:resource="https://example.org/aluminium-foundry#Equipment"/>
+    <rdf:rest rdf:nodeID="n19cea128effe43f29a904f88bc686386b15"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#numericValue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#Quantity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">numeric quantity value</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#Kilogram">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#Unit"/>
+    <rdfs:label xml:lang="en">kilogram (kg)</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#hasEntry">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#ProductionSchedule"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#ScheduleEntry"/>
+    <rdfs:label xml:lang="en">has schedule entry</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#LocationObservation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#Observation"/>
+    <rdfs:label xml:lang="en">Reported location observation</rdfs:label>
+    <rdfs:comment xml:lang="en">A reported location reading, distinct from configured installed location. Fixed bins do not require GPS sensors.</rdfs:comment>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#hasLeg">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#TransportRoute"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#RouteLeg"/>
+    <rdfs:label xml:lang="en">has route leg</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#ProductionOperation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#Activity"/>
+    <rdfs:label xml:lang="en">Production operation</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#PackagingMaterialBatch">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#ConsumableBatch"/>
+    <rdfs:label xml:lang="en">Packaging material batch</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P2 packaging consumables.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#plannedStart">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#ScheduleEntry"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label xml:lang="en">planned start</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#MaintenanceActivity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#Activity"/>
+    <rdfs:label xml:lang="en">Maintenance activity</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P1 scheduling chart.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#DemandSynchronization">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#OptimizationObjective"/>
+    <rdfs:label xml:lang="en">Production demand synchronization</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P3.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#origin">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#RouteLeg"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#SpatialEntity"/>
+    <rdfs:label xml:lang="en">route leg origin</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#externalTwinId">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#Equipment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">external twin identifier</rdfs:label>
+    <rdfs:comment xml:lang="en">Optional integration mapping. No Ditto Things are created by this ontology.</rdfs:comment>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#currencyCode">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#EnergyPricePeriod"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">currency code</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#ScrapBin">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#Bin"/>
+    <rdfs:label xml:lang="en">Scrap bin</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P2 milling/sawing and cold rolling branches.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#AluminiumScrap">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#MaterialType"/>
+    <rdfs:label xml:lang="en">Aluminium scrap</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P1/P2/U1.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#RolledAluminium">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#MaterialType"/>
+    <rdfs:label xml:lang="en">Rolled aluminium</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#evidenceStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+    <rdfs:label xml:lang="en">evidence status</rdfs:label>
+    <rdfs:comment xml:lang="en">source-backed: term or requirement appears in P1/P2/P3/U1; proposed: modelling addition requiring review; unresolved: unclear source meaning; illustrative: invented demonstration data; draft: model as a whole.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#madeBySensor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#Observation"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#Sensor"/>
+    <rdfs:label xml:lang="en">made by sensor</rdfs:label>
+    <rdfs:comment xml:lang="en">Optional for manual/simulated observations; required for measured observations by the validation profile.</rdfs:comment>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#SpatialEntity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Place</rdfs:label>
+    <rdfs:comment xml:lang="en">A plant, area or named storage location. Containment uses partOf.</rdfs:comment>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#directlyPrecedes">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#Activity"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#Activity"/>
+    <rdfs:label xml:lang="en">directly precedes</rdfs:label>
+    <rdfs:comment xml:lang="en">Assert only a confirmed or explicitly illustrative occurrence-level dependency. No universal foundry route is asserted.</rdfs:comment>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#NumericObservation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#Observation"/>
+    <rdfs:label xml:lang="en">Numeric observation</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#occursIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#Activity"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#SpatialEntity"/>
+    <rdfs:label xml:lang="en">occurs in</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#RollingOperationsArea">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#PlantArea"/>
+    <rdfs:label xml:lang="en">Rolling operations area</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P2 RollingOperations.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#usesTariffPeriod">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#Scenario"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#EnergyPricePeriod"/>
+    <rdfs:label xml:lang="en">uses tariff period</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n19cea128effe43f29a904f88bc686386b10">
+    <rdf:first rdf:resource="https://example.org/aluminium-foundry#NumericObservation"/>
+    <rdf:rest rdf:nodeID="n19cea128effe43f29a904f88bc686386b11"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#InformationEntity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Information record or specification</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#stateValue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#StateObservation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">reported state</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#Disruption">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#InformationEntity"/>
+    <rdfs:label xml:lang="en">Disruption assumption</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P3 uncertain demand, sensor failures and supply disruption.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n19cea128effe43f29a904f88bc686386b9">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+    <owl:members rdf:nodeID="n19cea128effe43f29a904f88bc686386b10"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#Scenario">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#InformationEntity"/>
+    <rdfs:label xml:lang="en">Planning scenario</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+    <af:sourceNote>Supports P3 risk/resilience; does not implement a simulator.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#requiredMaterialType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#MaterialRequirement"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#MaterialType"/>
+    <rdfs:label xml:lang="en">required material type</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#DegreeCelsius">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#Unit"/>
+    <rdfs:label xml:lang="en">degree Celsius</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n19cea128effe43f29a904f88bc686386b3">
+    <rdf:first rdf:resource="https://example.org/aluminium-foundry#SpatialEntity"/>
+    <rdf:rest rdf:nodeID="n19cea128effe43f29a904f88bc686386b4"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n19cea128effe43f29a904f88bc686386b1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://example.org/aluminium-foundry#isFixed"/>
+    <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#InventoryReplenishment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#OptimizationObjective"/>
+    <rdfs:label xml:lang="en">Inventory and replenishment</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P3.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n19cea128effe43f29a904f88bc686386b6">
+    <rdf:first rdf:resource="https://example.org/aluminium-foundry#Activity"/>
+    <rdf:rest rdf:nodeID="n19cea128effe43f29a904f88bc686386b7"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n19cea128effe43f29a904f88bc686386b8">
+    <rdf:first rdf:resource="https://example.org/aluminium-foundry#ControlFunction"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#forActivity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#ScheduleEntry"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#Activity"/>
+    <rdfs:label xml:lang="en">scheduled activity</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#reviewNote">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+    <rdfs:label xml:lang="en">review note</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#KilowattHour">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#Unit"/>
+    <rdfs:label xml:lang="en">kilowatt-hour (kWh)</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#actualEnd">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#Activity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label xml:lang="en">actual end</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#SpoolingOperation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#ProductionOperation"/>
+    <rdfs:label xml:lang="en">Spooling</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P1/P2.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#RolledMaterialBatch">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#MaterialBatch"/>
+    <rdfs:label xml:lang="en">Rolled aluminium batch</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#TransportRoute">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#InformationEntity"/>
+    <rdfs:label xml:lang="en">Transport route</rdfs:label>
+    <af:evidenceStatus>source-backed</af:evidenceStatus>
+    <af:sourceNote>P3 collection/routing.</af:sourceNote>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n19cea128effe43f29a904f88bc686386b15">
+    <rdf:first rdf:resource="https://example.org/aluminium-foundry#MaterialBatch"/>
+    <rdf:rest rdf:nodeID="n19cea128effe43f29a904f88bc686386b16"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#ObservableProperty">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/aluminium-foundry#InformationEntity"/>
+    <rdfs:label xml:lang="en">Observable property</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry#reportedLocation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/aluminium-foundry#LocationObservation"/>
+    <rdfs:range rdf:resource="https://example.org/aluminium-foundry#SpatialEntity"/>
+    <rdfs:label xml:lang="en">reported location</rdfs:label>
+    <af:evidenceStatus>proposed</af:evidenceStatus>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n19cea128effe43f29a904f88bc686386b2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+    <owl:members rdf:nodeID="n19cea128effe43f29a904f88bc686386b3"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n19cea128effe43f29a904f88bc686386b5">
+    <rdf:first rdf:resource="https://example.org/aluminium-foundry#MaterialBatch"/>
+    <rdf:rest rdf:nodeID="n19cea128effe43f29a904f88bc686386b6"/>
+  </rdf:Description>
+</rdf:RDF>

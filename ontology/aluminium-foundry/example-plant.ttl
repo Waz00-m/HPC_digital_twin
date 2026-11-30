@@ -1,0 +1,140 @@
+@prefix af: <https://example.org/aluminium-foundry#> .
+@prefix ex: <https://example.org/aluminium-foundry/demo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ALL individuals in this file are illustrative, including names, capacities,
+# counts, devices, quantities, timestamps, statuses, routes and dependencies.
+# They are NOT an inventory or recorded history of the user's real plant.
+# Merge with aluminium-foundry.ttl for queries/validation, or open the generated,
+# self-contained example-plant.owl in Protege.
+
+ex:Plant01 a owl:NamedIndividual, af:Plant ; rdfs:label "DEMO aluminium plant"@en ; af:identifier "DEMO-PLANT-01" ; af:evidenceStatus "illustrative" .
+ex:Foundry a owl:NamedIndividual, af:FoundryArea ; rdfs:label "DEMO foundry"@en ; af:partOf ex:Plant01 ; af:evidenceStatus "illustrative" .
+ex:ScrapCollection a owl:NamedIndividual, af:ScrapCollectionArea ; rdfs:label "DEMO scrap collection area"@en ; af:partOf ex:Foundry ; af:evidenceStatus "illustrative" .
+ex:Remelting a owl:NamedIndividual, af:RemeltingArea ; rdfs:label "DEMO remelting area"@en ; af:partOf ex:Foundry ; af:evidenceStatus "illustrative" .
+ex:MillingAndSawing a owl:NamedIndividual, af:MillingAndSawingArea ; rdfs:label "DEMO milling and sawing area"@en ; af:partOf ex:Foundry ; af:evidenceStatus "illustrative" .
+ex:IngotStore a owl:NamedIndividual, af:StorageLocation ; rdfs:label "DEMO ingot location"@en ; af:partOf ex:Plant01 ; af:evidenceStatus "illustrative" .
+ex:HotRolling a owl:NamedIndividual, af:HotRollingArea ; rdfs:label "DEMO hot rolling area"@en ; af:partOf ex:Plant01 ; af:evidenceStatus "illustrative" .
+ex:Spooling a owl:NamedIndividual, af:SpoolingArea ; rdfs:label "DEMO spooling area"@en ; af:partOf ex:HotRolling ; af:evidenceStatus "illustrative" .
+ex:RollingOperations a owl:NamedIndividual, af:RollingOperationsArea ; rdfs:label "DEMO rolling operations area"@en ; af:partOf ex:Plant01 ; af:evidenceStatus "illustrative" .
+ex:ColdRolling a owl:NamedIndividual, af:ColdRollingArea ; rdfs:label "DEMO cold rolling area"@en ; af:partOf ex:RollingOperations ; af:evidenceStatus "illustrative" .
+ex:Finishing a owl:NamedIndividual, af:FinishingArea ; rdfs:label "DEMO finishing section"@en ; af:partOf ex:Plant01 ; af:evidenceStatus "illustrative" .
+
+ex:ScrapCollectionBin a owl:NamedIndividual, af:SmartBin, af:ScrapBin ;
+    rdfs:label "DEMO scrap collection bin"@en ; af:identifier "DEMO-BIN-01" ;
+    af:locatedIn ex:ScrapCollection ; af:isFixed true ; af:capacityKg 500.0 ;
+    af:acceptsMaterialType af:AluminiumScrap ; af:evidenceStatus "illustrative" .
+ex:MillingScrapBin a owl:NamedIndividual, af:SmartBin, af:ScrapBin ;
+    rdfs:label "DEMO milling scrap bin"@en ; af:identifier "DEMO-BIN-02" ;
+    af:locatedIn ex:MillingAndSawing ; af:isFixed true ; af:capacityKg 750.0 ;
+    af:alertThresholdPercent 85.0 ; af:acceptsMaterialType af:AluminiumScrap ;
+    af:containsBatch ex:ScrapBatch17 ; af:inventoryAsOf "2026-11-30T04:00:00Z"^^xsd:dateTime ;
+    af:hasSensor ex:LoadSensor02, ex:FillSensor02 ; af:evidenceStatus "illustrative" .
+ex:RemeltInputBin a owl:NamedIndividual, af:SmartBin, af:MaterialInputBin ;
+    rdfs:label "DEMO remelting input bin"@en ; af:identifier "DEMO-BIN-03" ;
+    af:locatedIn ex:Remelting ; af:isFixed true ; af:capacityKg 1200.0 ;
+    af:acceptsMaterialType af:AluminiumScrap ; af:evidenceStatus "illustrative" .
+ex:SpoolingConsumableBin a owl:NamedIndividual, af:SmartBin, af:ConsumableBin ;
+    rdfs:label "DEMO spooling consumable bin"@en ; af:identifier "DEMO-BIN-04" ;
+    af:locatedIn ex:Spooling ; af:isFixed true ; af:capacityKg 80.0 ;
+    af:acceptsMaterialType af:RollingConsumable ; af:containsBatch ex:SpoolingConsumables ;
+    af:inventoryAsOf "2026-11-30T04:00:00Z"^^xsd:dateTime ; af:evidenceStatus "illustrative" .
+ex:ColdRollingScrapBin a owl:NamedIndividual, af:SmartBin, af:ScrapBin ;
+    rdfs:label "DEMO cold rolling scrap bin"@en ; af:identifier "DEMO-BIN-05" ;
+    af:locatedIn ex:ColdRolling ; af:isFixed true ; af:capacityKg 600.0 ;
+    af:acceptsMaterialType af:AluminiumScrap ; af:evidenceStatus "illustrative" .
+ex:PackagingBin a owl:NamedIndividual, af:SmartBin, af:PackagingBin ;
+    rdfs:label "DEMO packaging bin"@en ; af:identifier "DEMO-BIN-06" ;
+    af:locatedIn ex:Finishing ; af:isFixed true ; af:capacityKg 250.0 ;
+    af:acceptsMaterialType af:PackagingMaterial ; af:containsBatch ex:PackagingStock ;
+    af:inventoryAsOf "2026-11-30T04:00:00Z"^^xsd:dateTime ; af:evidenceStatus "illustrative" .
+
+ex:Mill01 a owl:NamedIndividual, af:MillingMachine ; rdfs:label "DEMO milling machine"@en ; af:locatedIn ex:MillingAndSawing ; af:hasSensor ex:MachineStatusSensor ; af:evidenceStatus "illustrative" .
+ex:Saw01 a owl:NamedIndividual, af:Saw ; rdfs:label "DEMO saw"@en ; af:locatedIn ex:MillingAndSawing ; af:evidenceStatus "illustrative" .
+ex:Furnace01 a owl:NamedIndividual, af:Furnace ; rdfs:label "DEMO remelting furnace"@en ; af:locatedIn ex:Remelting ; af:evidenceStatus "illustrative" .
+ex:HotMill01 a owl:NamedIndividual, af:HotRollingMill ; rdfs:label "DEMO hot rolling mill"@en ; af:locatedIn ex:HotRolling ; af:evidenceStatus "illustrative" .
+ex:ColdMill01 a owl:NamedIndividual, af:ColdRollingMill ; rdfs:label "DEMO cold rolling mill"@en ; af:locatedIn ex:ColdRolling ; af:evidenceStatus "illustrative" .
+ex:Spooler01 a owl:NamedIndividual, af:Spooler ; rdfs:label "DEMO spooler"@en ; af:locatedIn ex:Spooling ; af:evidenceStatus "illustrative" .
+ex:GaugeControl a owl:NamedIndividual, af:AutomaticGaugeControl ; rdfs:label "DEMO AGC function"@en ; af:controlsEquipment ex:ColdMill01 ; af:evidenceStatus "illustrative" .
+ex:FlatnessControl a owl:NamedIndividual, af:AutomaticFlatnessControl ; rdfs:label "DEMO AFC function"@en ; af:controlsEquipment ex:ColdMill01 ; af:evidenceStatus "illustrative" .
+ex:LoadSensor02 a owl:NamedIndividual, af:Sensor ; rdfs:label "DEMO bin load sensor"@en ; af:locatedIn ex:MillingAndSawing ; af:evidenceStatus "illustrative" .
+ex:FillSensor02 a owl:NamedIndividual, af:Sensor ; rdfs:label "DEMO volume fill sensor"@en ; af:locatedIn ex:MillingAndSawing ; af:evidenceStatus "illustrative" .
+ex:MachineStatusSensor a owl:NamedIndividual, af:Sensor ; rdfs:label "DEMO machine status sensor"@en ; af:locatedIn ex:MillingAndSawing ; af:evidenceStatus "illustrative" .
+ex:Team01 a owl:NamedIndividual, af:HandlingTeam ; rdfs:label "DEMO handling team"@en ; af:evidenceStatus "illustrative" .
+
+# Batch quantities are nominal inventory data, not substitutes for sensor readings.
+ex:InputIngots a owl:NamedIndividual, af:IngotBatch ; rdfs:label "DEMO input ingots"@en ; af:identifier "DEMO-INGOTS-01" ; af:hasMaterialType af:AluminiumIngot ; af:nominalQuantity ex:InputQuantity ; af:evidenceStatus "illustrative" .
+ex:InputQuantity a owl:NamedIndividual, af:Quantity ; rdfs:label "DEMO input quantity"@en ; af:numericValue 1500.0 ; af:unit af:Kilogram ; af:evidenceStatus "illustrative" .
+ex:PreparedIngots a owl:NamedIndividual, af:IngotBatch ; rdfs:label "DEMO prepared ingots"@en ; af:identifier "DEMO-INGOTS-02" ; af:hasMaterialType af:AluminiumIngot ; af:nominalQuantity ex:PreparedQuantity ; af:evidenceStatus "illustrative" .
+ex:PreparedQuantity a owl:NamedIndividual, af:Quantity ; rdfs:label "DEMO prepared ingot quantity"@en ; af:numericValue 940.0 ; af:unit af:Kilogram ; af:evidenceStatus "illustrative" .
+ex:ScrapBatch17 a owl:NamedIndividual, af:AluminiumScrapBatch ; rdfs:label "DEMO milling scrap batch 17"@en ; af:identifier "DEMO-SCRAP-17" ; af:hasMaterialType af:AluminiumScrap ; af:nominalQuantity ex:ScrapQuantity ; af:evidenceStatus "illustrative" .
+ex:ScrapQuantity a owl:NamedIndividual, af:Quantity ; rdfs:label "DEMO scrap quantity"@en ; af:numericValue 560.0 ; af:unit af:Kilogram ; af:evidenceStatus "illustrative" .
+ex:SpoolingConsumables a owl:NamedIndividual, af:ConsumableBatch ; rdfs:label "DEMO unspecified spooling consumables"@en ; af:identifier "DEMO-CONSUMABLES-01" ; af:hasMaterialType af:RollingConsumable ; af:nominalQuantity ex:ConsumableQuantity ; af:evidenceStatus "illustrative" .
+ex:ConsumableQuantity a owl:NamedIndividual, af:Quantity ; rdfs:label "DEMO consumable stock"@en ; af:numericValue 15.0 ; af:unit af:Item ; af:evidenceStatus "illustrative" .
+ex:PackagingStock a owl:NamedIndividual, af:PackagingMaterialBatch ; rdfs:label "DEMO unspecified packaging stock"@en ; af:identifier "DEMO-PACKAGING-01" ; af:hasMaterialType af:PackagingMaterial ; af:nominalQuantity ex:PackagingQuantity ; af:evidenceStatus "illustrative" .
+ex:PackagingQuantity a owl:NamedIndividual, af:Quantity ; rdfs:label "DEMO packaging stock quantity"@en ; af:numericValue 80.0 ; af:unit af:Item ; af:evidenceStatus "illustrative" .
+
+# One occurrence-level story, with actual and planned facts kept distinct.
+ex:MillingJob a owl:NamedIndividual, af:MillingAndSawingOperation ;
+    rdfs:label "DEMO completed milling/sawing job"@en ; af:occursIn ex:MillingAndSawing ;
+    af:usesEquipment ex:Mill01, ex:Saw01 ; af:activityStatus "completed" ;
+    af:actualStart "2026-11-30T02:30:00Z"^^xsd:dateTime ; af:actualEnd "2026-11-30T03:30:00Z"^^xsd:dateTime ;
+    af:consumesBatch ex:InputIngots ; af:producesBatch ex:PreparedIngots, ex:ScrapBatch17 ;
+    af:directlyPrecedes ex:CollectScrap, ex:PreheatJob ; af:evidenceStatus "illustrative" .
+ex:CollectScrap a owl:NamedIndividual, af:CollectionTask ;
+    rdfs:label "DEMO planned collection of milling scrap"@en ; af:activityStatus "planned" ;
+    af:transfersBatch ex:ScrapBatch17 ; af:fromBin ex:MillingScrapBin ; af:toBin ex:RemeltInputBin ;
+    af:assignedResource ex:Team01 ; af:followsRoute ex:ScrapRoute ;
+    af:directlyPrecedes ex:RemeltJob ; af:evidenceStatus "illustrative" ;
+    af:reviewNote "Contents move between two fixed bins. Routing, staffing and timing are demonstration assumptions. The planned transfer has not changed the inventory snapshot." .
+ex:RemeltJob a owl:NamedIndividual, af:RemeltingOperation ;
+    rdfs:label "DEMO planned scrap remelting"@en ; af:occursIn ex:Remelting ;
+    af:usesEquipment ex:Furnace01 ; af:activityStatus "planned" ;
+    af:plannedInputBatch ex:ScrapBatch17 ; af:evidenceStatus "illustrative" .
+ex:PreheatJob a owl:NamedIndividual, af:PreheatingOperation ; rdfs:label "DEMO planned preheating"@en ; af:activityStatus "planned" ; af:plannedInputBatch ex:PreparedIngots ; af:directlyPrecedes ex:HotRollingJob ; af:evidenceStatus "illustrative" .
+ex:HotRollingJob a owl:NamedIndividual, af:HotRollingOperation ; rdfs:label "DEMO planned hot rolling"@en ; af:activityStatus "planned" ; af:occursIn ex:HotRolling ; af:usesEquipment ex:HotMill01 ; af:directlyPrecedes ex:SpoolingJob ; af:evidenceStatus "illustrative" .
+ex:SpoolingJob a owl:NamedIndividual, af:SpoolingOperation ; rdfs:label "DEMO planned spooling"@en ; af:activityStatus "planned" ; af:occursIn ex:Spooling ; af:usesEquipment ex:Spooler01 ; af:directlyPrecedes ex:ColdRollingJob ; af:evidenceStatus "illustrative" .
+ex:ColdRollingJob a owl:NamedIndividual, af:ColdRollingOperation ; rdfs:label "DEMO planned cold rolling"@en ; af:activityStatus "planned" ; af:occursIn ex:ColdRolling ; af:usesEquipment ex:ColdMill01 ; af:directlyPrecedes ex:FinishingJob ; af:evidenceStatus "illustrative" .
+ex:FinishingJob a owl:NamedIndividual, af:FinishingOperation ; rdfs:label "DEMO planned finishing"@en ; af:activityStatus "planned" ; af:occursIn ex:Finishing ; af:evidenceStatus "illustrative" .
+
+ex:ScrapRoute a owl:NamedIndividual, af:TransportRoute ; rdfs:label "DEMO scrap transfer route"@en ; af:hasLeg ex:RouteLeg01 ; af:evidenceStatus "illustrative" .
+ex:RouteLeg01 a owl:NamedIndividual, af:RouteLeg ; rdfs:label "DEMO milling-to-remelting leg"@en ; af:legIndex "1"^^xsd:positiveInteger ; af:origin ex:MillingAndSawing ; af:destination ex:Remelting ; af:distanceMetres 40.0 ; af:durationMinutes 5.0 ; af:evidenceStatus "illustrative" .
+
+# All five readings are simulated. 560 / 750 = 74.67% weight utilization;
+# the separately simulated volume fill is 82%, deliberately not equated to it.
+ex:WeightObservation a owl:NamedIndividual, af:NumericObservation ; rdfs:label "DEMO simulated mass reading"@en ;
+    af:observedEntity ex:MillingScrapBin ; af:observedProperty af:Mass ; af:hasResult ex:WeightResult ;
+    af:madeBySensor ex:LoadSensor02 ; af:observedAt "2026-11-30T04:00:00Z"^^xsd:dateTime ; af:observationMode "simulated" ; af:sourceSystem "illustrative-example-only" ; af:evidenceStatus "illustrative" .
+ex:WeightResult a owl:NamedIndividual, af:Quantity ; rdfs:label "DEMO mass result"@en ; af:numericValue 560.0 ; af:unit af:Kilogram ; af:evidenceStatus "illustrative" .
+ex:FillObservation a owl:NamedIndividual, af:NumericObservation ; rdfs:label "DEMO simulated volume fill reading"@en ;
+    af:observedEntity ex:MillingScrapBin ; af:observedProperty af:VolumeFillLevel ; af:hasResult ex:FillResult ;
+    af:madeBySensor ex:FillSensor02 ; af:observedAt "2026-11-30T04:00:00Z"^^xsd:dateTime ; af:observationMode "simulated" ; af:sourceSystem "illustrative-example-only" ; af:evidenceStatus "illustrative" .
+ex:FillResult a owl:NamedIndividual, af:Quantity ; rdfs:label "DEMO volume fill result"@en ; af:numericValue 82.0 ; af:unit af:Percent ; af:evidenceStatus "illustrative" .
+ex:TemperatureObservation a owl:NamedIndividual, af:NumericObservation ; rdfs:label "DEMO simulated bin temperature"@en ;
+    af:observedEntity ex:MillingScrapBin ; af:observedProperty af:Temperature ; af:hasResult ex:TemperatureResult ;
+    af:observedAt "2026-11-30T04:00:00Z"^^xsd:dateTime ; af:observationMode "simulated" ; af:sourceSystem "illustrative-example-only" ; af:evidenceStatus "illustrative" .
+ex:TemperatureResult a owl:NamedIndividual, af:Quantity ; rdfs:label "DEMO temperature result"@en ; af:numericValue 28.0 ; af:unit af:DegreeCelsius ; af:evidenceStatus "illustrative" .
+ex:StatusObservation a owl:NamedIndividual, af:StateObservation ; rdfs:label "DEMO simulated machine status"@en ;
+    af:observedEntity ex:Mill01 ; af:observedProperty af:MachineStatus ; af:stateValue "idle" ; af:madeBySensor ex:MachineStatusSensor ;
+    af:observedAt "2026-11-30T04:00:00Z"^^xsd:dateTime ; af:observationMode "simulated" ; af:sourceSystem "illustrative-example-only" ; af:evidenceStatus "illustrative" .
+ex:LocationObservation a owl:NamedIndividual, af:LocationObservation ; rdfs:label "DEMO simulated location report"@en ;
+    af:observedEntity ex:MillingScrapBin ; af:observedProperty af:Position ; af:reportedLocation ex:MillingAndSawing ;
+    af:observedAt "2026-11-30T04:00:00Z"^^xsd:dateTime ; af:observationMode "simulated" ; af:sourceSystem "illustrative-example-only" ; af:evidenceStatus "illustrative" .
+
+ex:Order01 a owl:NamedIndividual, af:ProductionOrder ; rdfs:label "DEMO production order"@en ; af:identifier "DEMO-ORDER-01" ; af:hasRequirement ex:ScrapRequirement, ex:ConsumableRequirement ; af:evidenceStatus "illustrative" .
+ex:ScrapRequirement a owl:NamedIndividual, af:MaterialRequirement ; rdfs:label "DEMO scrap requirement for remelting"@en ; af:requiredMaterialType af:AluminiumScrap ; af:requiredQuantity ex:ScrapQuantity ; af:requiredByOperation ex:RemeltJob ; af:neededBy "2026-11-30T04:30:00Z"^^xsd:dateTime ; af:evidenceStatus "illustrative" .
+ex:ConsumableRequirement a owl:NamedIndividual, af:MaterialRequirement ; rdfs:label "DEMO spooling consumable requirement"@en ; af:requiredMaterialType af:RollingConsumable ; af:requiredQuantity ex:RequiredConsumableQuantity ; af:requiredByOperation ex:SpoolingJob ; af:neededBy "2026-11-30T06:00:00Z"^^xsd:dateTime ; af:evidenceStatus "illustrative" .
+ex:RequiredConsumableQuantity a owl:NamedIndividual, af:Quantity ; rdfs:label "DEMO required consumable quantity"@en ; af:numericValue 25.0 ; af:unit af:Item ; af:evidenceStatus "illustrative" .
+ex:Schedule01 a owl:NamedIndividual, af:ProductionSchedule ; rdfs:label "DEMO partial schedule for review"@en ; af:forOrder ex:Order01 ; af:hasEntry ex:CollectionEntry, ex:RemeltingEntry ; af:evidenceStatus "illustrative" ; af:reviewNote "Only the scrap collection/remelting branch is timed. Other operations have illustrative dependencies, not a complete feasible plant schedule." .
+ex:CollectionEntry a owl:NamedIndividual, af:ScheduleEntry ; rdfs:label "DEMO collection timing"@en ; af:forActivity ex:CollectScrap ; af:plannedStart "2026-11-30T04:10:00Z"^^xsd:dateTime ; af:plannedEnd "2026-11-30T04:20:00Z"^^xsd:dateTime ; af:evidenceStatus "illustrative" .
+ex:RemeltingEntry a owl:NamedIndividual, af:ScheduleEntry ; rdfs:label "DEMO remelting timing"@en ; af:forActivity ex:RemeltJob ; af:plannedStart "2026-11-30T04:30:00Z"^^xsd:dateTime ; af:plannedEnd "2026-11-30T05:30:00Z"^^xsd:dateTime ; af:evidenceStatus "illustrative" .
+ex:SensorFailure a owl:NamedIndividual, af:Disruption ; rdfs:label "DEMO assumed load sensor failure"@en ; af:affectsEntity ex:LoadSensor02 ; af:evidenceStatus "illustrative" .
+ex:SupplyDelay a owl:NamedIndividual, af:Disruption ; rdfs:label "DEMO assumed consumable supply delay"@en ; af:affectsEntity ex:ConsumableRequirement ; af:evidenceStatus "illustrative" .
+ex:DemandSurge a owl:NamedIndividual, af:Disruption ; rdfs:label "DEMO assumed demand surge"@en ; af:affectsEntity ex:Order01 ; af:evidenceStatus "illustrative" .
+ex:Scenario01 a owl:NamedIndividual, af:Scenario ; rdfs:label "DEMO foundry review scenario"@en ;
+    af:evaluatesSchedule ex:Schedule01 ;
+    af:hasObjective af:BinAllocation, af:InventoryReplenishment, af:CollectionRouting, af:MaterialFlow, af:DemandSynchronization, af:RiskResilience, af:EnergyAwareScheduling ;
+    af:assumesDisruption ex:SensorFailure, ex:SupplyDelay, ex:DemandSurge ; af:evidenceStatus "illustrative" ;
+    af:reviewNote "An input model only. No solver result, calibrated risk estimate, live dispatch or complete simulation is asserted." .

@@ -1,0 +1,192 @@
+@prefix af: <https://example.org/aluminium-foundry#> .
+@prefix shape: <https://example.org/aluminium-foundry/shapes#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Proposed operational-data profile, NOT a claim that all real values are known.
+# OWL describes meaning; these shapes check supplied configuration/snapshots.
+# Unknown configuration must be supplied before asserting operational readiness.
+
+shape:TimezoneDate a sh:NodeShape ; sh:datatype xsd:dateTime ;
+    sh:pattern "(Z|[+-][0-9]{2}:[0-9]{2})$" ;
+    sh:message "Supply a valid dateTime with Z or an explicit UTC offset." .
+
+shape:Place a sh:NodeShape ; sh:targetClass af:SpatialEntity ;
+    sh:property [ sh:path af:partOf ; sh:class af:SpatialEntity ] ;
+    sh:sparql [ sh:message "Spatial containment must not form a cycle." ;
+        sh:select "SELECT $this WHERE { $this <https://example.org/aluminium-foundry#partOf>+ $this }" ] .
+
+shape:Bin a sh:NodeShape ; sh:targetClass af:Bin ;
+    sh:property [ sh:path af:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+    sh:property [ sh:path af:locatedIn ; sh:minCount 1 ; sh:maxCount 1 ; sh:class af:SpatialEntity ] ;
+    sh:property [ sh:path af:isFixed ; sh:hasValue true ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:property [ sh:path af:capacityKg ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minExclusive 0 ] ;
+    sh:property [ sh:path af:capacityLitres ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minExclusive 0 ] ;
+    sh:property [ sh:path af:alertThresholdPercent ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minExclusive 0 ; sh:maxInclusive 100 ] ;
+    sh:property [ sh:path af:containsBatch ; sh:class af:MaterialBatch ] ;
+    sh:property [ sh:path af:acceptsMaterialType ; sh:class af:MaterialType ] ;
+    sh:property [ sh:path af:acceptsAlloyGrade ; sh:class af:AlloyGrade ] ;
+    sh:property [ sh:path af:inventoryAsOf ; sh:maxCount 1 ; sh:node shape:TimezoneDate ] ;
+    sh:sparql [ sh:message "A contents snapshot requires inventoryAsOf." ; sh:select """
+        PREFIX af: <https://example.org/aluminium-foundry#>
+        SELECT $this WHERE { $this af:containsBatch ?batch . FILTER NOT EXISTS { $this af:inventoryAsOf ?time } }
+    """ ] ;
+    sh:sparql [ sh:message "Supplied batch material type conflicts with this bin's configured material list." ; sh:select """
+        PREFIX af: <https://example.org/aluminium-foundry#>
+        SELECT $this ?batch WHERE {
+            $this af:containsBatch ?batch ; af:acceptsMaterialType ?configured .
+            ?batch af:hasMaterialType ?type .
+            FILTER NOT EXISTS { $this af:acceptsMaterialType ?type }
+        }
+    """ ] ;
+    sh:sparql [ sh:message "Supplied batch alloy grade conflicts with this bin's configured grade list." ; sh:select """
+        PREFIX af: <https://example.org/aluminium-foundry#>
+        SELECT $this ?batch WHERE {
+            $this af:containsBatch ?batch ; af:acceptsAlloyGrade ?configured .
+            ?batch af:hasAlloyGrade ?grade . FILTER NOT EXISTS { $this af:acceptsAlloyGrade ?grade }
+        }
+    """ ] .
+
+shape:Batch a sh:NodeShape ; sh:targetClass af:MaterialBatch ;
+    sh:property [ sh:path af:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+    sh:property [ sh:path af:hasMaterialType ; sh:minCount 1 ; sh:maxCount 1 ; sh:class af:MaterialType ] ;
+    sh:property [ sh:path af:hasAlloyGrade ; sh:maxCount 1 ; sh:class af:AlloyGrade ] ;
+    sh:property [ sh:path af:nominalQuantity ; sh:maxCount 1 ; sh:class af:Quantity ] ;
+    sh:property [ sh:path (af:nominalQuantity af:numericValue) ; sh:minInclusive 0 ] .
+
+shape:Quantity a sh:NodeShape ; sh:targetClass af:Quantity ;
+    sh:property [ sh:path af:numericValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
+    sh:property [ sh:path af:unit ; sh:minCount 1 ; sh:maxCount 1 ; sh:class af:Unit ] ;
+    sh:sparql [ sh:message "An item count must be a nonnegative whole number." ; sh:select """
+        PREFIX af: <https://example.org/aluminium-foundry#>
+        SELECT $this WHERE { $this af:unit af:Item ; af:numericValue ?v . FILTER (?v < 0 || CEIL(?v) != ?v) }
+    """ ] .
+
+shape:Observation a sh:NodeShape ; sh:targetClass af:Observation ;
+    sh:property [ sh:path af:observedEntity ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:class af:Equipment ] [ sh:class af:MaterialBatch ] [ sh:class af:SpatialEntity ] ) ] ;
+    sh:property [ sh:path af:observedProperty ; sh:minCount 1 ; sh:maxCount 1 ; sh:class af:ObservableProperty ] ;
+    sh:property [ sh:path af:observedAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:node shape:TimezoneDate ] ;
+    sh:property [ sh:path af:observationMode ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "measured" "manual" "simulated" "forecast" ) ] ;
+    sh:property [ sh:path af:sourceSystem ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+    sh:property [ sh:path af:madeBySensor ; sh:maxCount 1 ; sh:class af:Sensor ] ;
+    sh:xone ( [ sh:class af:NumericObservation ] [ sh:class af:StateObservation ] [ sh:class af:LocationObservation ] ) ;
+    sh:sparql [ sh:message "A measured observation requires an identified sensor." ; sh:select """
+        PREFIX af: <https://example.org/aluminium-foundry#>
+        SELECT $this WHERE { $this af:observationMode "measured" . FILTER NOT EXISTS { $this af:madeBySensor ?sensor } }
+    """ ] .
+
+shape:NumericObservation a sh:NodeShape ; sh:targetClass af:NumericObservation ;
+    sh:property [ sh:path af:hasResult ; sh:minCount 1 ; sh:maxCount 1 ; sh:class af:Quantity ] ;
+    sh:property [ sh:path af:stateValue ; sh:maxCount 0 ] ;
+    sh:property [ sh:path af:reportedLocation ; sh:maxCount 0 ] ;
+    sh:property [ sh:path (af:observedProperty af:expectedUnit) ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:sparql [ sh:message "Numeric result uses the wrong canonical unit for the observed property." ; sh:select """
+        PREFIX af: <https://example.org/aluminium-foundry#>
+        SELECT $this WHERE {
+            $this af:observedProperty ?p ; af:hasResult ?q .
+            ?p af:expectedUnit ?expected . ?q af:unit ?actual . FILTER (?expected != ?actual)
+        }
+    """ ] ;
+    sh:sparql [ sh:message "Volume fill percentage must be between 0 and 100." ; sh:select """
+        PREFIX af: <https://example.org/aluminium-foundry#>
+        SELECT $this WHERE {
+            $this af:observedProperty af:VolumeFillLevel ; af:hasResult/af:numericValue ?v . FILTER (?v < 0 || ?v > 100)
+        }
+    """ ] ;
+    sh:sparql [ sh:message "Mass, utilization, cumulative energy and thickness cannot be negative in this profile." ; sh:select """
+        PREFIX af: <https://example.org/aluminium-foundry#>
+        SELECT $this WHERE {
+            $this af:observedProperty ?p ; af:hasResult/af:numericValue ?v .
+            FILTER (?p IN (af:Mass, af:WeightUtilization, af:EnergyConsumption, af:Thickness))
+            FILTER (?v < 0)
+        }
+    """ ] .
+
+shape:StateObservation a sh:NodeShape ; sh:targetClass af:StateObservation ;
+    sh:property [ sh:path af:observedProperty ; sh:hasValue af:MachineStatus ] ;
+    sh:property [ sh:path af:stateValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+    sh:property [ sh:path af:hasResult ; sh:maxCount 0 ] ;
+    sh:property [ sh:path af:reportedLocation ; sh:maxCount 0 ] .
+shape:LocationObservation a sh:NodeShape ; sh:targetClass af:LocationObservation ;
+    sh:property [ sh:path af:observedProperty ; sh:hasValue af:Position ] ;
+    sh:property [ sh:path af:reportedLocation ; sh:minCount 1 ; sh:maxCount 1 ; sh:class af:SpatialEntity ] ;
+    sh:property [ sh:path af:hasResult ; sh:maxCount 0 ] ;
+    sh:property [ sh:path af:stateValue ; sh:maxCount 0 ] .
+
+shape:Activity a sh:NodeShape ; sh:targetClass af:Activity ;
+    sh:property [ sh:path af:activityStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "planned" "in-progress" "completed" "cancelled" "unknown" ) ] ;
+    sh:property [ sh:path af:actualStart ; sh:maxCount 1 ; sh:node shape:TimezoneDate ] ;
+    sh:property [ sh:path af:actualEnd ; sh:maxCount 1 ; sh:node shape:TimezoneDate ] ;
+    sh:sparql [ sh:message "Actual end cannot precede actual start." ; sh:select """
+        PREFIX af: <https://example.org/aluminium-foundry#>
+        SELECT $this WHERE { $this af:actualStart ?start ; af:actualEnd ?end . FILTER (?end < ?start) }
+    """ ] ;
+    sh:sparql [ sh:message "A planned activity must not assert actual production or actual timestamps." ; sh:select """
+        PREFIX af: <https://example.org/aluminium-foundry#>
+        SELECT $this WHERE {
+            $this af:activityStatus "planned" ; ?actual ?value .
+            FILTER (?actual IN (af:consumesBatch, af:producesBatch, af:actualStart, af:actualEnd))
+        }
+    """ ] ;
+    sh:sparql [ sh:message "Occurrence dependencies must not form a cycle." ;
+        sh:select "SELECT $this WHERE { $this <https://example.org/aluminium-foundry#directlyPrecedes>+ $this }" ] .
+
+shape:Transfer a sh:NodeShape ; sh:targetClass af:MaterialTransfer ;
+    sh:property [ sh:path af:transfersBatch ; sh:minCount 1 ; sh:class af:MaterialBatch ] ;
+    sh:property [ sh:path af:fromBin ; sh:minCount 1 ; sh:maxCount 1 ; sh:class af:Bin ] ;
+    sh:property [ sh:path af:toBin ; sh:minCount 1 ; sh:maxCount 1 ; sh:class af:Bin ] ;
+    sh:property [ sh:path af:assignedResource ; sh:class af:HandlingResource ] ;
+    sh:property [ sh:path af:followsRoute ; sh:maxCount 1 ; sh:class af:TransportRoute ] ;
+    sh:sparql [ sh:message "A transfer must have different source and destination bins." ; sh:select """
+        PREFIX af: <https://example.org/aluminium-foundry#>
+        SELECT $this WHERE { $this af:fromBin ?bin ; af:toBin ?bin }
+    """ ] ;
+    sh:sparql [ sh:message "Transfer batch conflicts with the destination bin's configured material list." ; sh:select """
+        PREFIX af: <https://example.org/aluminium-foundry#>
+        SELECT $this WHERE {
+            $this af:transfersBatch/af:hasMaterialType ?type ; af:toBin ?bin .
+            ?bin af:acceptsMaterialType ?configured . FILTER NOT EXISTS { ?bin af:acceptsMaterialType ?type }
+        }
+    """ ] .
+
+shape:Requirement a sh:NodeShape ; sh:targetClass af:MaterialRequirement ;
+    sh:property [ sh:path af:requiredMaterialType ; sh:minCount 1 ; sh:maxCount 1 ; sh:class af:MaterialType ] ;
+    sh:property [ sh:path af:requiredQuantity ; sh:minCount 1 ; sh:maxCount 1 ; sh:class af:Quantity ] ;
+    sh:property [ sh:path (af:requiredQuantity af:numericValue) ; sh:minExclusive 0 ] ;
+    sh:property [ sh:path af:requiredByOperation ; sh:minCount 1 ; sh:maxCount 1 ; sh:class af:ProductionOperation ] ;
+    sh:property [ sh:path af:neededBy ; sh:minCount 1 ; sh:maxCount 1 ; sh:node shape:TimezoneDate ] .
+
+shape:Schedule a sh:NodeShape ; sh:targetClass af:ProductionSchedule ;
+    sh:property [ sh:path af:hasEntry ; sh:minCount 1 ; sh:class af:ScheduleEntry ] ;
+    sh:property [ sh:path af:forOrder ; sh:class af:ProductionOrder ] .
+shape:ScheduleEntry a sh:NodeShape ; sh:targetClass af:ScheduleEntry ;
+    sh:property [ sh:path af:forActivity ; sh:minCount 1 ; sh:maxCount 1 ; sh:class af:Activity ] ;
+    sh:property [ sh:path af:plannedStart ; sh:minCount 1 ; sh:maxCount 1 ; sh:node shape:TimezoneDate ] ;
+    sh:property [ sh:path af:plannedEnd ; sh:minCount 1 ; sh:maxCount 1 ; sh:node shape:TimezoneDate ] ;
+    sh:sparql [ sh:message "Planned end must follow planned start." ; sh:select """
+        PREFIX af: <https://example.org/aluminium-foundry#>
+        SELECT $this WHERE { $this af:plannedStart ?start ; af:plannedEnd ?end . FILTER (?end <= ?start) }
+    """ ] .
+shape:Route a sh:NodeShape ; sh:targetClass af:TransportRoute ;
+    sh:property [ sh:path af:hasLeg ; sh:minCount 1 ; sh:class af:RouteLeg ] ;
+    sh:sparql [ sh:message "Route legs must have distinct sequence numbers within a route." ; sh:select """
+        PREFIX af: <https://example.org/aluminium-foundry#>
+        SELECT $this WHERE { $this af:hasLeg ?a, ?b . ?a af:legIndex ?i . ?b af:legIndex ?i . FILTER (?a != ?b) }
+    """ ] .
+shape:RouteLeg a sh:NodeShape ; sh:targetClass af:RouteLeg ;
+    sh:property [ sh:path af:legIndex ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:positiveInteger ; sh:minInclusive 1 ] ;
+    sh:property [ sh:path af:origin ; sh:minCount 1 ; sh:maxCount 1 ; sh:class af:SpatialEntity ] ;
+    sh:property [ sh:path af:destination ; sh:minCount 1 ; sh:maxCount 1 ; sh:class af:SpatialEntity ] ;
+    sh:property [ sh:path af:distanceMetres ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path af:durationMinutes ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minExclusive 0 ] .
+
+shape:Tariff a sh:NodeShape ; sh:targetClass af:EnergyPricePeriod ;
+    sh:property [ sh:path af:validFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:node shape:TimezoneDate ] ;
+    sh:property [ sh:path af:validTo ; sh:minCount 1 ; sh:maxCount 1 ; sh:node shape:TimezoneDate ] ;
+    sh:property [ sh:path af:pricePerKWh ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
+    sh:property [ sh:path af:currencyCode ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "^[A-Z]{3}$" ] ;
+    sh:sparql [ sh:message "Tariff end must follow tariff start." ; sh:select """
+        PREFIX af: <https://example.org/aluminium-foundry#>
+        SELECT $this WHERE { $this af:validFrom ?start ; af:validTo ?end . FILTER (?end <= ?start) }
+    """ ] .

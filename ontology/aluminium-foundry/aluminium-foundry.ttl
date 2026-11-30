@@ -1,0 +1,227 @@
+@prefix af: <https://example.org/aluminium-foundry#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/aluminium-foundry> a owl:Ontology ;
+    owl:versionIRI <https://example.org/aluminium-foundry/0.1.0> ;
+    owl:versionInfo "0.1.0-draft" ;
+    rdfs:label "Aluminium plant and fixed-bin digital twin — review draft"@en ;
+    rdfs:comment "Whole-plant vocabulary for foundry, rolling, finishing, fixed bins, material flows, observations and planning. Based on three user screenshots and user clarifications on 2026-11-30. Terms being present in a screenshot does not validate their exact definitions or prove a physical asset exists. This schema contains no real plant inventory, live readings, operational set-points or optimization algorithms. The example.org namespace is a placeholder to replace before institutional publication. No external imports or network access are required."@en ;
+    af:evidenceStatus "draft" ;
+    af:sourceNote "P1: process/energy scheduling screenshot, codex-clipboard-9613ac5c-04e8-4e5d-9afc-35a1eca916c4.png. P2: plant/bin sketch, codex-clipboard-4b30ef69-a140-4603-b8fa-65f78cb4fc6d.png. P3: optimization requirements, codex-clipboard-bd95d07c-9f06-4120-8515-25e7449f5071.png. U1: user confirms whole-plant scope, milling-scrap-to-remelting example, fixed bins with differing quantities, and desired IDs/location/weight/fill/material/temperature/machine data. Exact capacities, quantities, units, asset counts and sensor deployment are not supplied." .
+
+# Evidence annotations describe our confidence in a modelling element, not a
+# certification of the plant. New schema terms without a stronger source are proposed.
+af:evidenceStatus a owl:AnnotationProperty ; rdfs:label "evidence status"@en ;
+    rdfs:comment "source-backed: term or requirement appears in P1/P2/P3/U1; proposed: modelling addition requiring review; unresolved: unclear source meaning; illustrative: invented demonstration data; draft: model as a whole."@en .
+af:sourceNote a owl:AnnotationProperty ; rdfs:label "source note"@en .
+af:reviewNote a owl:AnnotationProperty ; rdfs:label "review note"@en .
+
+# Kinds of things. These are not a tree of physical containment.
+af:SpatialEntity a owl:Class ; rdfs:label "Place"@en ;
+    rdfs:comment "A plant, area or named storage location. Containment uses partOf."@en ; af:evidenceStatus "proposed" .
+af:Plant a owl:Class ; rdfs:subClassOf af:SpatialEntity ; rdfs:label "Aluminium plant"@en ;
+    rdfs:comment "An aluminium production site in the scope of the digital twin."@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P2; U1 whole-plant scope." .
+af:PlantArea a owl:Class ; rdfs:subClassOf af:SpatialEntity ; rdfs:label "Plant area"@en ;
+    rdfs:comment "A functional section within a plant, not a kind of plant."@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P2 plant sections." .
+af:FoundryArea a owl:Class ; rdfs:subClassOf af:PlantArea ; rdfs:label "Foundry area"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P1/P2: Foundry." .
+af:ScrapCollectionArea a owl:Class ; rdfs:subClassOf af:PlantArea ; rdfs:label "Scrap collection area"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P2." .
+af:RemeltingArea a owl:Class ; rdfs:subClassOf af:PlantArea ; rdfs:label "Remelting area"@en ; af:evidenceStatus "proposed" ; af:sourceNote "Area inferred from P2 ReMelting; exact layout unconfirmed." .
+af:MillingAndSawingArea a owl:Class ; rdfs:subClassOf af:PlantArea ; rdfs:label "Milling and sawing area"@en ; af:evidenceStatus "proposed" ; af:sourceNote "Area inferred from the P2 process branch." .
+af:HotRollingArea a owl:Class ; rdfs:subClassOf af:PlantArea ; rdfs:label "Hot rolling area"@en ; af:evidenceStatus "proposed" ; af:sourceNote "Area inferred from P2 HotRolling." .
+af:SpoolingArea a owl:Class ; rdfs:subClassOf af:PlantArea ; rdfs:label "Spooling area"@en ; af:evidenceStatus "proposed" ; af:sourceNote "P2 Spooling; physical area boundary unconfirmed." .
+af:RollingOperationsArea a owl:Class ; rdfs:subClassOf af:PlantArea ; rdfs:label "Rolling operations area"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P2 RollingOperations." .
+af:ColdRollingArea a owl:Class ; rdfs:subClassOf af:PlantArea ; rdfs:label "Cold rolling area"@en ; af:evidenceStatus "proposed" ; af:sourceNote "P2 ColdRolling appears twice. One class represents the concept; the number of actual stages/areas is unresolved." .
+af:FinishingArea a owl:Class ; rdfs:subClassOf af:PlantArea ; rdfs:label "Finishing section"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P2." .
+af:StorageLocation a owl:Class ; rdfs:subClassOf af:SpatialEntity ; rdfs:label "Storage location"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P2 IngotLocation; P3 warehouses." .
+
+af:Equipment a owl:Class ; rdfs:label "Equipment"@en ; af:evidenceStatus "proposed" .
+af:Bin a owl:Class ; rdfs:subClassOf af:Equipment,
+    [ a owl:Restriction ; owl:onProperty af:isFixed ; owl:hasValue true ] ;
+    rdfs:label "Fixed bin"@en ; rdfs:comment "A stationary container in this application. Collection/replenishment moves material, not the bin. This scope restriction must be reviewed if mobile bins are later introduced. Bin purpose and sensor capability may overlap."@en ;
+    af:evidenceStatus "source-backed" ; af:sourceNote "P2 bins; U1: bins are fixed and quantities differ. Whether differing quantities means rated capacity or current stock is unresolved." .
+af:SmartBin a owl:Class ; rdfs:subClassOf af:Bin ; rdfs:label "Smart bin"@en ;
+    rdfs:comment "A fixed bin represented with sensing or digitally reported state. This class alone does not assert any particular sensor installation."@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P2 Smart Bins; U1 desired telemetry." .
+af:ScrapBin a owl:Class ; rdfs:subClassOf af:Bin ; rdfs:label "Scrap bin"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P2 milling/sawing and cold rolling branches." .
+af:MaterialInputBin a owl:Class ; rdfs:subClassOf af:Bin ; rdfs:label "Material input bin"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P2 remelting branch." .
+af:ConsumableBin a owl:Class ; rdfs:subClassOf af:Bin ; rdfs:label "Consumable bin"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P2 spooling branch." .
+af:PackagingBin a owl:Class ; rdfs:subClassOf af:ConsumableBin ; rdfs:label "Packaging bin"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P2 finishing branch; class placement under ConsumableBin is proposed." .
+af:Furnace a owl:Class ; rdfs:subClassOf af:Equipment ; rdfs:label "Furnace"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P1 oven/preheating text; U1 remelting." .
+af:MillingMachine a owl:Class ; rdfs:subClassOf af:Equipment ; rdfs:label "Milling machine"@en ; af:evidenceStatus "proposed" .
+af:Saw a owl:Class ; rdfs:subClassOf af:Equipment ; rdfs:label "Saw"@en ; af:evidenceStatus "proposed" .
+af:HotRollingMill a owl:Class ; rdfs:subClassOf af:Equipment ; rdfs:label "Hot rolling mill"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P1/P2." .
+af:ColdRollingMill a owl:Class ; rdfs:subClassOf af:Equipment ; rdfs:label "Cold rolling mill"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P1." .
+af:Spooler a owl:Class ; rdfs:subClassOf af:Equipment ; rdfs:label "Spooling equipment"@en ; af:evidenceStatus "proposed" .
+af:Sensor a owl:Class ; rdfs:subClassOf af:Equipment ; rdfs:label "Sensor"@en ;
+    rdfs:comment "A physical sensing device. Requested data fields do not prove that sensors for all fields already exist."@en ; af:evidenceStatus "proposed" ; af:sourceNote "U1 confirms desired data, not deployment." .
+af:HandlingResource a owl:Class ; rdfs:label "Material handling resource"@en ; rdfs:comment "A team or vehicle assigned to move contents between fixed locations. No transport technology is mandated."@en ; af:evidenceStatus "proposed" .
+af:HandlingTeam a owl:Class ; rdfs:subClassOf af:HandlingResource ; rdfs:label "Handling team"@en ; af:evidenceStatus "proposed" .
+af:HandlingVehicle a owl:Class ; rdfs:subClassOf af:Equipment, af:HandlingResource ; rdfs:label "Handling vehicle"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P3 vehicle routing; actual vehicle types unconfirmed." .
+
+af:MaterialBatch a owl:Class ; rdfs:label "Material batch"@en ; rdfs:comment "An identifiable physical lot. Distinct batches represent material before/after transformations; this ontology does not implement mass balance or metallurgy."@en ; af:evidenceStatus "proposed" .
+af:AluminiumScrapBatch a owl:Class ; rdfs:subClassOf af:MaterialBatch ; rdfs:label "Aluminium scrap batch"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P1/P2; U1 scrap example." .
+af:MoltenAluminiumBatch a owl:Class ; rdfs:subClassOf af:MaterialBatch ; rdfs:label "Molten aluminium batch"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P1 molten metal." .
+af:IngotBatch a owl:Class ; rdfs:subClassOf af:MaterialBatch ; rdfs:label "Ingot batch"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P1/P2 Ingots." .
+af:RolledMaterialBatch a owl:Class ; rdfs:subClassOf af:MaterialBatch ; rdfs:label "Rolled aluminium batch"@en ; af:evidenceStatus "proposed" .
+af:ConsumableBatch a owl:Class ; rdfs:subClassOf af:MaterialBatch ; rdfs:label "Consumable batch"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P2 consumables." .
+af:PackagingMaterialBatch a owl:Class ; rdfs:subClassOf af:ConsumableBatch ; rdfs:label "Packaging material batch"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P2 packaging consumables." .
+
+af:Activity a owl:Class ; rdfs:label "Activity occurrence"@en ; rdfs:comment "An actual or planned occurrence with its own identity. Classes describe kinds of activities; individuals describe particular jobs."@en ; af:evidenceStatus "proposed" .
+af:ProductionOperation a owl:Class ; rdfs:subClassOf af:Activity ; rdfs:label "Production operation"@en ; af:evidenceStatus "proposed" .
+af:RemeltingOperation a owl:Class ; rdfs:subClassOf af:ProductionOperation ; rdfs:label "Remelting"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P1/P2; U1." .
+af:CastingOperation a owl:Class ; rdfs:subClassOf af:ProductionOperation ; rdfs:label "Casting"@en ; af:evidenceStatus "proposed" ; af:reviewNote "Makes the molten-metal-to-ingot transformation explicit. Equipment, casting route and placement require plant review." .
+af:MillingAndSawingOperation a owl:Class ; rdfs:subClassOf af:ProductionOperation ; rdfs:label "Milling and sawing"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P1/P2; U1." .
+af:PreheatingOperation a owl:Class ; rdfs:subClassOf af:ProductionOperation ; rdfs:label "Preheating"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P1 scheduling chart. No universal temperature or duration is asserted." .
+af:HotRollingOperation a owl:Class ; rdfs:subClassOf af:ProductionOperation ; rdfs:label "Hot rolling"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P1/P2." .
+af:SpoolingOperation a owl:Class ; rdfs:subClassOf af:ProductionOperation ; rdfs:label "Spooling"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P1/P2." .
+af:ColdRollingOperation a owl:Class ; rdfs:subClassOf af:ProductionOperation ; rdfs:label "Cold rolling"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P1/P2; duplicated P2 label does not establish separate stages." .
+af:FinishingOperation a owl:Class ; rdfs:subClassOf af:ProductionOperation ; rdfs:label "Finishing"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P1/P2." .
+af:PackagingOperation a owl:Class ; rdfs:subClassOf af:ProductionOperation ; rdfs:label "Packaging"@en ; af:evidenceStatus "proposed" ; af:sourceNote "Inferred from packaging bins/consumables in P2." .
+af:UnresolvedRollingOperation a owl:Class ; rdfs:subClassOf af:ProductionOperation ; rdfs:label "Unresolved rolling term: Stablerolling"@en ; af:evidenceStatus "unresolved" ; af:sourceNote "P1 Stable rolling / P2 Stablerolling." ; af:reviewNote "Preserve source wording pending clarification; do not silently rename to stabilizing, levelling or another technical operation. No route step or duration is assigned." .
+af:MaintenanceActivity a owl:Class ; rdfs:subClassOf af:Activity ; rdfs:label "Maintenance activity"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P1 scheduling chart." .
+af:MaterialTransfer a owl:Class ; rdfs:subClassOf af:Activity ; rdfs:label "Material transfer"@en ; rdfs:comment "Movement of material contents. Source/destination bins retain their installed locations."@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P3 material flow; U1 fixed bins and scrap example." .
+af:CollectionTask a owl:Class ; rdfs:subClassOf af:MaterialTransfer ; rdfs:label "Collection task"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P3 collection/routing." .
+af:ReplenishmentTask a owl:Class ; rdfs:subClassOf af:MaterialTransfer ; rdfs:label "Replenishment task"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P3 inventory/replenishment." .
+
+af:ControlFunction a owl:Class ; rdfs:label "Control function"@en ; rdfs:comment "Control capability associated with equipment, separate from a physical process step."@en ; af:evidenceStatus "proposed" .
+af:AutomaticGaugeControl a owl:Class ; rdfs:subClassOf af:ControlFunction ; rdfs:label "Automatic gauge control (AGC)"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P1/P2 AGC/AFC; interpretation: strip thickness control." .
+af:AutomaticFlatnessControl a owl:Class ; rdfs:subClassOf af:ControlFunction ; rdfs:label "Automatic flatness control (AFC)"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P1/P2 AGC/AFC; interpretation: strip flatness control." .
+
+af:InformationEntity a owl:Class ; rdfs:label "Information record or specification"@en ; af:evidenceStatus "proposed" .
+af:MaterialType a owl:Class ; rdfs:subClassOf af:InformationEntity ; rdfs:label "Material type"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P3 material allocation/compatibility; U1 material type." .
+af:AlloyGrade a owl:Class ; rdfs:subClassOf af:InformationEntity ; rdfs:label "Alloy grade specification"@en ; af:evidenceStatus "proposed" ; af:reviewNote "No actual grades or mixing rules were supplied. An absent grade is unknown, not permission to mix." .
+af:Quantity a owl:Class ; rdfs:subClassOf af:InformationEntity ; rdfs:label "Quantity with unit"@en ; af:evidenceStatus "proposed" .
+af:Unit a owl:Class ; rdfs:subClassOf af:InformationEntity ; rdfs:label "Measurement unit"@en ; af:evidenceStatus "proposed" .
+af:ObservableProperty a owl:Class ; rdfs:subClassOf af:InformationEntity ; rdfs:label "Observable property"@en ; af:evidenceStatus "proposed" .
+af:Observation a owl:Class ; rdfs:subClassOf af:InformationEntity ; rdfs:label "Timestamped observation"@en ; rdfs:comment "A recorded, manually entered, simulated or forecast result about an entity at a time. Observations do not overwrite static bin capacity. Observation provenance must distinguish modes."@en ; af:evidenceStatus "source-backed" ; af:sourceNote "U1 desired telemetry; timestamp/provenance design is proposed." .
+af:NumericObservation a owl:Class ; rdfs:subClassOf af:Observation ; rdfs:label "Numeric observation"@en ; af:evidenceStatus "proposed" .
+af:StateObservation a owl:Class ; rdfs:subClassOf af:Observation ; rdfs:label "State observation"@en ; af:evidenceStatus "proposed" .
+af:LocationObservation a owl:Class ; rdfs:subClassOf af:Observation ; rdfs:label "Reported location observation"@en ; rdfs:comment "A reported location reading, distinct from configured installed location. Fixed bins do not require GPS sensors."@en ; af:evidenceStatus "proposed" .
+af:ProductionOrder a owl:Class ; rdfs:subClassOf af:InformationEntity ; rdfs:label "Production order"@en ; af:evidenceStatus "proposed" ; af:sourceNote "Supports P3 production demand synchronization." .
+af:MaterialRequirement a owl:Class ; rdfs:subClassOf af:InformationEntity ; rdfs:label "Material requirement"@en ; af:evidenceStatus "proposed" ; af:sourceNote "Supports P3 demand, compatibility and replenishment." .
+af:ProductionSchedule a owl:Class ; rdfs:subClassOf af:InformationEntity ; rdfs:label "Production schedule"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P1/P3." .
+af:ScheduleEntry a owl:Class ; rdfs:subClassOf af:InformationEntity ; rdfs:label "Schedule entry"@en ; rdfs:comment "Proposed time allocation for one activity in one schedule. Alternative schedules can give the same activity different planned times."@en ; af:evidenceStatus "proposed" .
+af:TransportRoute a owl:Class ; rdfs:subClassOf af:InformationEntity ; rdfs:label "Transport route"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P3 collection/routing." .
+af:RouteLeg a owl:Class ; rdfs:subClassOf af:InformationEntity ; rdfs:label "Ordered route leg"@en ; af:evidenceStatus "proposed" .
+af:Scenario a owl:Class ; rdfs:subClassOf af:InformationEntity ; rdfs:label "Planning scenario"@en ; af:evidenceStatus "proposed" ; af:sourceNote "Supports P3 risk/resilience; does not implement a simulator." .
+af:Disruption a owl:Class ; rdfs:subClassOf af:InformationEntity ; rdfs:label "Disruption assumption"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P3 uncertain demand, sensor failures and supply disruption." .
+af:OptimizationObjective a owl:Class ; rdfs:subClassOf af:InformationEntity ; rdfs:label "Optimization objective"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P3 six visible use cases; objective record does not execute an algorithm." .
+af:EnergyPricePeriod a owl:Class ; rdfs:subClassOf af:InformationEntity ; rdfs:label "Energy tariff period"@en ; af:evidenceStatus "proposed" ; af:sourceNote "Supports P1 energy-aware scheduling. No prices or tariff provider are supplied." .
+
+# Only broad categories are disjoint. SmartBin and purpose classes deliberately overlap.
+[] a owl:AllDisjointClasses ; owl:members (af:SpatialEntity af:Equipment af:MaterialBatch af:Activity af:InformationEntity af:ControlFunction) .
+[] a owl:AllDisjointClasses ; owl:members (af:NumericObservation af:StateObservation af:LocationObservation) .
+
+# Spatial relationships and bin configuration.
+af:partOf a owl:ObjectProperty, owl:TransitiveProperty ; rdfs:domain af:SpatialEntity ; rdfs:range af:SpatialEntity ; rdfs:label "is part of"@en ; rdfs:comment "Spatial containment, possibly through intermediate areas. Not subclassing or production order."@en ; af:evidenceStatus "proposed" .
+af:locatedIn a owl:ObjectProperty ; rdfs:domain af:Equipment ; rdfs:range af:SpatialEntity ; rdfs:label "installed in"@en ; rdfs:comment "Configured equipment location. For bins this remains fixed while contents move. A bin has one direct installed location in the validation profile."@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P2; U1 fixed bins/location." .
+af:containsBatch a owl:ObjectProperty ; rdfs:domain af:Bin ; rdfs:range af:MaterialBatch ; rdfs:label "contains batch at inventory snapshot"@en ; rdfs:comment "An as-of inventory assertion, not a permanent relationship. Use inventoryAsOf and replace snapshots as stock changes."@en ; af:evidenceStatus "proposed" .
+af:acceptsMaterialType a owl:ObjectProperty ; rdfs:domain af:Bin ; rdfs:range af:MaterialType ; rdfs:label "configured permitted material type"@en ; rdfs:comment "An explicit allocation policy. No assertions means compatibility is unknown; OWL open-world semantics does not make this an exhaustive whitelist. The optional SHACL configuration profile checks asserted contents against supplied values."@en ; af:evidenceStatus "proposed" .
+af:acceptsAlloyGrade a owl:ObjectProperty ; rdfs:domain af:Bin ; rdfs:range af:AlloyGrade ; rdfs:label "configured permitted alloy grade"@en ; rdfs:comment "Requires site-approved grades/rules. Missing values do not establish compatibility."@en ; af:evidenceStatus "proposed" .
+af:hasMaterialType a owl:ObjectProperty ; rdfs:domain af:MaterialBatch ; rdfs:range af:MaterialType ; rdfs:label "has material type"@en ; af:evidenceStatus "proposed" .
+af:hasAlloyGrade a owl:ObjectProperty ; rdfs:domain af:MaterialBatch ; rdfs:range af:AlloyGrade ; rdfs:label "has alloy grade"@en ; af:evidenceStatus "proposed" .
+af:nominalQuantity a owl:ObjectProperty ; rdfs:domain af:MaterialBatch ; rdfs:range af:Quantity ; rdfs:label "nominal batch quantity"@en ; af:evidenceStatus "proposed" .
+af:hasSensor a owl:ObjectProperty ; rdfs:domain af:Equipment ; rdfs:range af:Sensor ; rdfs:label "has sensor"@en ; af:evidenceStatus "proposed" .
+af:controlsEquipment a owl:ObjectProperty ; rdfs:domain af:ControlFunction ; rdfs:range af:Equipment ; rdfs:label "controls equipment"@en ; af:evidenceStatus "proposed" .
+
+# Actual production facts and separately named planned material inputs.
+af:occursIn a owl:ObjectProperty ; rdfs:domain af:Activity ; rdfs:range af:SpatialEntity ; rdfs:label "occurs in"@en ; af:evidenceStatus "proposed" .
+af:usesEquipment a owl:ObjectProperty ; rdfs:domain af:Activity ; rdfs:range af:Equipment ; rdfs:label "uses equipment"@en ; af:evidenceStatus "proposed" .
+af:consumesBatch a owl:ObjectProperty ; rdfs:domain af:ProductionOperation ; rdfs:range af:MaterialBatch ; rdfs:label "actually consumes batch"@en ; af:evidenceStatus "proposed" .
+af:producesBatch a owl:ObjectProperty ; rdfs:domain af:ProductionOperation ; rdfs:range af:MaterialBatch ; rdfs:label "actually produces batch"@en ; af:evidenceStatus "proposed" .
+af:plannedInputBatch a owl:ObjectProperty ; rdfs:domain af:ProductionOperation ; rdfs:range af:MaterialBatch ; rdfs:label "planned input batch"@en ; rdfs:comment "An intended input, not evidence of actual consumption."@en ; af:evidenceStatus "proposed" .
+af:directlyPrecedes a owl:ObjectProperty ; rdfs:domain af:Activity ; rdfs:range af:Activity ; rdfs:label "directly precedes"@en ; rdfs:comment "Assert only a confirmed or explicitly illustrative occurrence-level dependency. No universal foundry route is asserted."@en ; af:evidenceStatus "proposed" .
+af:transfersBatch a owl:ObjectProperty ; rdfs:domain af:MaterialTransfer ; rdfs:range af:MaterialBatch ; rdfs:label "material batch to transfer"@en ; af:evidenceStatus "proposed" .
+af:fromBin a owl:ObjectProperty ; rdfs:domain af:MaterialTransfer ; rdfs:range af:Bin ; rdfs:label "material source bin"@en ; af:evidenceStatus "proposed" .
+af:toBin a owl:ObjectProperty ; rdfs:domain af:MaterialTransfer ; rdfs:range af:Bin ; rdfs:label "material destination bin"@en ; af:evidenceStatus "proposed" .
+af:assignedResource a owl:ObjectProperty ; rdfs:domain af:MaterialTransfer ; rdfs:range af:HandlingResource ; rdfs:label "assigned handling resource"@en ; af:evidenceStatus "proposed" .
+af:followsRoute a owl:ObjectProperty ; rdfs:domain af:MaterialTransfer ; rdfs:range af:TransportRoute ; rdfs:label "follows route"@en ; af:evidenceStatus "proposed" .
+af:hasLeg a owl:ObjectProperty ; rdfs:domain af:TransportRoute ; rdfs:range af:RouteLeg ; rdfs:label "has route leg"@en ; af:evidenceStatus "proposed" .
+af:origin a owl:ObjectProperty ; rdfs:domain af:RouteLeg ; rdfs:range af:SpatialEntity ; rdfs:label "route leg origin"@en ; af:evidenceStatus "proposed" .
+af:destination a owl:ObjectProperty ; rdfs:domain af:RouteLeg ; rdfs:range af:SpatialEntity ; rdfs:label "route leg destination"@en ; af:evidenceStatus "proposed" .
+
+# Observations retain time, source and units rather than pretending live data is static.
+af:observedEntity a owl:ObjectProperty ; rdfs:domain af:Observation ;
+    rdfs:range [ a owl:Class ; owl:unionOf (af:Equipment af:MaterialBatch af:SpatialEntity) ] ;
+    rdfs:label "observed entity"@en ; af:evidenceStatus "proposed" .
+af:observedProperty a owl:ObjectProperty ; rdfs:domain af:Observation ; rdfs:range af:ObservableProperty ; rdfs:label "observed property"@en ; af:evidenceStatus "proposed" .
+af:madeBySensor a owl:ObjectProperty ; rdfs:domain af:Observation ; rdfs:range af:Sensor ; rdfs:label "made by sensor"@en ; rdfs:comment "Optional for manual/simulated observations; required for measured observations by the validation profile."@en ; af:evidenceStatus "proposed" .
+af:hasResult a owl:ObjectProperty ; rdfs:domain af:NumericObservation ; rdfs:range af:Quantity ; rdfs:label "numeric result"@en ; af:evidenceStatus "proposed" .
+af:reportedLocation a owl:ObjectProperty ; rdfs:domain af:LocationObservation ; rdfs:range af:SpatialEntity ; rdfs:label "reported location"@en ; af:evidenceStatus "proposed" .
+af:unit a owl:ObjectProperty ; rdfs:domain af:Quantity ; rdfs:range af:Unit ; rdfs:label "quantity unit"@en ; af:evidenceStatus "proposed" .
+af:expectedUnit a owl:ObjectProperty ; rdfs:domain af:ObservableProperty ; rdfs:range af:Unit ; rdfs:label "canonical observation unit"@en ; af:evidenceStatus "proposed" .
+
+# Planning inputs. These do not compute an optimal plan or execute one.
+af:hasRequirement a owl:ObjectProperty ; rdfs:domain af:ProductionOrder ; rdfs:range af:MaterialRequirement ; rdfs:label "has material requirement"@en ; af:evidenceStatus "proposed" .
+af:requiredMaterialType a owl:ObjectProperty ; rdfs:domain af:MaterialRequirement ; rdfs:range af:MaterialType ; rdfs:label "required material type"@en ; af:evidenceStatus "proposed" .
+af:requiredAlloyGrade a owl:ObjectProperty ; rdfs:domain af:MaterialRequirement ; rdfs:range af:AlloyGrade ; rdfs:label "required alloy grade"@en ; af:evidenceStatus "proposed" .
+af:requiredQuantity a owl:ObjectProperty ; rdfs:domain af:MaterialRequirement ; rdfs:range af:Quantity ; rdfs:label "required quantity"@en ; af:evidenceStatus "proposed" .
+af:requiredByOperation a owl:ObjectProperty ; rdfs:domain af:MaterialRequirement ; rdfs:range af:ProductionOperation ; rdfs:label "required by operation"@en ; af:evidenceStatus "proposed" .
+af:hasEntry a owl:ObjectProperty ; rdfs:domain af:ProductionSchedule ; rdfs:range af:ScheduleEntry ; rdfs:label "has schedule entry"@en ; af:evidenceStatus "proposed" .
+af:forActivity a owl:ObjectProperty ; rdfs:domain af:ScheduleEntry ; rdfs:range af:Activity ; rdfs:label "scheduled activity"@en ; af:evidenceStatus "proposed" .
+af:forOrder a owl:ObjectProperty ; rdfs:domain af:ProductionSchedule ; rdfs:range af:ProductionOrder ; rdfs:label "schedule for order"@en ; af:evidenceStatus "proposed" .
+af:evaluatesSchedule a owl:ObjectProperty ; rdfs:domain af:Scenario ; rdfs:range af:ProductionSchedule ; rdfs:label "evaluates schedule"@en ; af:evidenceStatus "proposed" .
+af:hasObjective a owl:ObjectProperty ; rdfs:domain af:Scenario ; rdfs:range af:OptimizationObjective ; rdfs:label "has objective"@en ; af:evidenceStatus "proposed" .
+af:assumesDisruption a owl:ObjectProperty ; rdfs:domain af:Scenario ; rdfs:range af:Disruption ; rdfs:label "assumes disruption"@en ; af:evidenceStatus "proposed" .
+af:affectsEntity a owl:ObjectProperty ; rdfs:domain af:Disruption ; rdfs:label "affected entity"@en ; rdfs:comment "Range intentionally unrestricted: a disruption can concern an asset, place, activity or order."@en ; af:evidenceStatus "proposed" .
+af:usesTariffPeriod a owl:ObjectProperty ; rdfs:domain af:Scenario ; rdfs:range af:EnergyPricePeriod ; rdfs:label "uses tariff period"@en ; af:evidenceStatus "proposed" .
+
+# Generic descriptive properties intentionally have no narrow domain.
+af:identifier a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "identifier"@en ; af:evidenceStatus "proposed" .
+af:externalTwinId a owl:DatatypeProperty ; rdfs:domain af:Equipment ; rdfs:range xsd:string ; rdfs:label "external twin identifier"@en ; rdfs:comment "Optional integration mapping. No Ditto Things are created by this ontology."@en ; af:evidenceStatus "proposed" .
+af:isFixed a owl:DatatypeProperty ; rdfs:domain af:Bin ; rdfs:range xsd:boolean ; rdfs:label "is fixed in place"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "U1." .
+af:capacityKg a owl:DatatypeProperty ; rdfs:domain af:Bin ; rdfs:range xsd:decimal ; rdfs:label "rated load capacity (kg)"@en ; rdfs:comment "Maximum load configuration, not current stock or volume fullness. Values remain unknown until supplied. Kilograms are a proposed canonical mass unit."@en ; af:evidenceStatus "proposed" .
+af:capacityLitres a owl:DatatypeProperty ; rdfs:domain af:Bin ; rdfs:range xsd:decimal ; rdfs:label "volume capacity (litres)"@en ; rdfs:comment "Optional volume capacity, independent of maximum load."@en ; af:evidenceStatus "proposed" .
+af:alertThresholdPercent a owl:DatatypeProperty ; rdfs:domain af:Bin ; rdfs:range xsd:decimal ; rdfs:label "weight utilization alert threshold (%)"@en ; rdfs:comment "Optional configured policy evaluated by application code; not an OWL rule and not a volume fill threshold."@en ; af:evidenceStatus "proposed" .
+af:inventoryAsOf a owl:DatatypeProperty ; rdfs:domain af:Bin ; rdfs:range xsd:dateTime ; rdfs:label "inventory snapshot time"@en ; af:evidenceStatus "proposed" .
+af:numericValue a owl:DatatypeProperty ; rdfs:domain af:Quantity ; rdfs:range xsd:decimal ; rdfs:label "numeric quantity value"@en ; af:evidenceStatus "proposed" .
+af:observedAt a owl:DatatypeProperty ; rdfs:domain af:Observation ; rdfs:range xsd:dateTime ; rdfs:label "observation time"@en ; af:evidenceStatus "proposed" .
+af:observationMode a owl:DatatypeProperty ; rdfs:domain af:Observation ; rdfs:range xsd:string ; rdfs:label "observation mode"@en ; rdfs:comment "measured, manual, simulated or forecast. Location and material classification may be configuration/manual inputs, not dedicated sensors."@en ; af:evidenceStatus "proposed" .
+af:sourceSystem a owl:DatatypeProperty ; rdfs:domain af:Observation ; rdfs:range xsd:string ; rdfs:label "observation source system"@en ; af:evidenceStatus "proposed" .
+af:stateValue a owl:DatatypeProperty ; rdfs:domain af:StateObservation ; rdfs:range xsd:string ; rdfs:label "reported state"@en ; af:evidenceStatus "proposed" .
+af:activityStatus a owl:DatatypeProperty ; rdfs:domain af:Activity ; rdfs:range xsd:string ; rdfs:label "activity status"@en ; af:evidenceStatus "proposed" .
+af:actualStart a owl:DatatypeProperty ; rdfs:domain af:Activity ; rdfs:range xsd:dateTime ; rdfs:label "actual start"@en ; af:evidenceStatus "proposed" .
+af:actualEnd a owl:DatatypeProperty ; rdfs:domain af:Activity ; rdfs:range xsd:dateTime ; rdfs:label "actual end"@en ; af:evidenceStatus "proposed" .
+af:plannedStart a owl:DatatypeProperty ; rdfs:domain af:ScheduleEntry ; rdfs:range xsd:dateTime ; rdfs:label "planned start"@en ; af:evidenceStatus "proposed" .
+af:plannedEnd a owl:DatatypeProperty ; rdfs:domain af:ScheduleEntry ; rdfs:range xsd:dateTime ; rdfs:label "planned end"@en ; af:evidenceStatus "proposed" .
+af:neededBy a owl:DatatypeProperty ; rdfs:domain af:MaterialRequirement ; rdfs:range xsd:dateTime ; rdfs:label "required availability time"@en ; af:evidenceStatus "proposed" .
+af:legIndex a owl:DatatypeProperty ; rdfs:domain af:RouteLeg ; rdfs:range xsd:positiveInteger ; rdfs:label "route leg sequence number"@en ; af:evidenceStatus "proposed" .
+af:distanceMetres a owl:DatatypeProperty ; rdfs:domain af:RouteLeg ; rdfs:range xsd:decimal ; rdfs:label "route leg distance (m)"@en ; af:evidenceStatus "proposed" .
+af:durationMinutes a owl:DatatypeProperty ; rdfs:domain af:RouteLeg ; rdfs:range xsd:decimal ; rdfs:label "route leg duration (minutes)"@en ; af:evidenceStatus "proposed" .
+af:validFrom a owl:DatatypeProperty ; rdfs:domain af:EnergyPricePeriod ; rdfs:range xsd:dateTime ; rdfs:label "tariff interval start"@en ; af:evidenceStatus "proposed" .
+af:validTo a owl:DatatypeProperty ; rdfs:domain af:EnergyPricePeriod ; rdfs:range xsd:dateTime ; rdfs:label "tariff interval end"@en ; af:evidenceStatus "proposed" .
+af:pricePerKWh a owl:DatatypeProperty ; rdfs:domain af:EnergyPricePeriod ; rdfs:range xsd:decimal ; rdfs:label "price per kWh"@en ; rdfs:comment "Can be negative if a supplied tariff permits negative pricing."@en ; af:evidenceStatus "proposed" .
+af:currencyCode a owl:DatatypeProperty ; rdfs:domain af:EnergyPricePeriod ; rdfs:range xsd:string ; rdfs:label "currency code"@en ; af:evidenceStatus "proposed" .
+
+# Vocabulary individuals, not assertions that these materials/devices exist on site.
+af:AluminiumScrap a owl:NamedIndividual, af:MaterialType ; rdfs:label "Aluminium scrap"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P1/P2/U1." .
+af:MoltenAluminium a owl:NamedIndividual, af:MaterialType ; rdfs:label "Molten aluminium"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P1." .
+af:AluminiumIngot a owl:NamedIndividual, af:MaterialType ; rdfs:label "Aluminium ingot"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P1/P2." .
+af:RolledAluminium a owl:NamedIndividual, af:MaterialType ; rdfs:label "Rolled aluminium"@en ; af:evidenceStatus "proposed" .
+af:RollingConsumable a owl:NamedIndividual, af:MaterialType ; rdfs:label "Rolling/spooling consumable (unspecified)"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P2 consumable bins; exact contents unknown." .
+af:PackagingMaterial a owl:NamedIndividual, af:MaterialType ; rdfs:label "Packaging consumable (unspecified)"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P2." .
+
+af:Kilogram a owl:NamedIndividual, af:Unit ; rdfs:label "kilogram (kg)"@en ; af:evidenceStatus "proposed" .
+af:Percent a owl:NamedIndividual, af:Unit ; rdfs:label "percent (%)"@en ; af:evidenceStatus "proposed" .
+af:DegreeCelsius a owl:NamedIndividual, af:Unit ; rdfs:label "degree Celsius"@en ; af:evidenceStatus "proposed" .
+af:KilowattHour a owl:NamedIndividual, af:Unit ; rdfs:label "kilowatt-hour (kWh)"@en ; af:evidenceStatus "proposed" .
+af:Millimetre a owl:NamedIndividual, af:Unit ; rdfs:label "millimetre (mm)"@en ; af:evidenceStatus "proposed" .
+af:Item a owl:NamedIndividual, af:Unit ; rdfs:label "counted item"@en ; af:evidenceStatus "proposed" .
+af:Mass a owl:NamedIndividual, af:ObservableProperty ; rdfs:label "Bin load mass"@en ; af:expectedUnit af:Kilogram ; af:evidenceStatus "source-backed" ; af:sourceNote "U1 weight; canonical kg proposed." .
+af:VolumeFillLevel a owl:NamedIndividual, af:ObservableProperty ; rdfs:label "Volume fill level"@en ; af:expectedUnit af:Percent ; af:evidenceStatus "source-backed" ; af:sourceNote "U1 fill level; interpreted as occupied volume percentage, distinct from load/capacity." .
+af:WeightUtilization a owl:NamedIndividual, af:ObservableProperty ; rdfs:label "Weight utilization"@en ; af:expectedUnit af:Percent ; af:evidenceStatus "proposed" ; rdfs:comment "Derived mass / capacityKg * 100. May exceed 100 for overload. This ontology does not calculate the result."@en .
+af:Temperature a owl:NamedIndividual, af:ObservableProperty ; rdfs:label "Temperature"@en ; af:expectedUnit af:DegreeCelsius ; af:evidenceStatus "source-backed" ; af:sourceNote "U1; no operating set-points are supplied." .
+af:EnergyConsumption a owl:NamedIndividual, af:ObservableProperty ; rdfs:label "Cumulative energy meter reading"@en ; af:expectedUnit af:KilowattHour ; af:evidenceStatus "proposed" .
+af:Thickness a owl:NamedIndividual, af:ObservableProperty ; rdfs:label "Strip thickness"@en ; af:expectedUnit af:Millimetre ; af:evidenceStatus "proposed" .
+af:MachineStatus a owl:NamedIndividual, af:ObservableProperty ; rdfs:label "Machine operating status"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "U1." .
+af:Position a owl:NamedIndividual, af:ObservableProperty ; rdfs:label "Reported location"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "U1 location; may be static/manual rather than sensed." .
+
+af:BinAllocation a owl:NamedIndividual, af:OptimizationObjective ; rdfs:label "Bin allocation"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P3: material, capacity, compatibility and requirement." .
+af:InventoryReplenishment a owl:NamedIndividual, af:OptimizationObjective ; rdfs:label "Inventory and replenishment"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P3." .
+af:CollectionRouting a owl:NamedIndividual, af:OptimizationObjective ; rdfs:label "Collection and routing"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P3 mentions vehicles including drones; no drone asset is asserted." .
+af:MaterialFlow a owl:NamedIndividual, af:OptimizationObjective ; rdfs:label "Material flow"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P3 bins, warehouses and production lines." .
+af:DemandSynchronization a owl:NamedIndividual, af:OptimizationObjective ; rdfs:label "Production demand synchronization"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P3." .
+af:RiskResilience a owl:NamedIndividual, af:OptimizationObjective ; rdfs:label "Risk and resilience"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P3 demand uncertainty, sensor failure and supply disruption." .
+af:EnergyAwareScheduling a owl:NamedIndividual, af:OptimizationObjective ; rdfs:label "Energy-aware scheduling"@en ; af:evidenceStatus "source-backed" ; af:sourceNote "P1." .
