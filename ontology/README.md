@@ -4,6 +4,12 @@ Open `smartbin-demo.owl` in Protege with **File > Open**. If Protege asks, open 
 
 The file is OWL expressed in RDF/XML. It uses a separate ontology IRI ending in `/demo`, so it can be opened alongside the earlier draft. No external ontology imports are required.
 
+## Share the small and large demo models
+
+[SmartBin-Ontologies.zip](SmartBin-Ontologies.zip) contains the three-warehouse/nine-bin starter file and a generated 150-warehouse model with 150 bins per warehouse (22,500 bins total), plus an explanatory text file. Extract the ZIP and open either `.owl` file in Protégé. The large model contains synthetic copies with demonstration defaults of 50 kg capacity and an 85% alert threshold; it is not a verified physical inventory. Counts and all bin-to-warehouse links were checked before packaging.
+
+The large model can be regenerated using the fleet command in the [laptop/HPC deployment guide](../deploy/README.md#check-22500-bins-without-a-live-load). Live readings and database exports are not included in this ontology package.
+
 ## What is included
 
 - Five classes: Enterprise, Warehouse, Rack, SmartBin, Asset. All five are siblings under `owl:Thing`; a bin being inside a warehouse is a relationship, not a subclass relationship.

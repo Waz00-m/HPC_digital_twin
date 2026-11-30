@@ -1,0 +1,6 @@
+{
+  "name": "hpc", "warehouses": 150, "bins_per_warehouse": 150,
+  "steps": 60, "simulation_step_seconds": 1, "batch_size": 2000,
+  "workers": 1, "max_rows_per_task": 50000, "row_budget": 2000000,
+  "capacity_kg": 50, "alert_percent": 85, "seed": 42
+}

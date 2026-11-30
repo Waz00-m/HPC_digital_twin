@@ -12,7 +12,10 @@ OUTPUT = ROOT / ".runtime/releases/SmartBin-Mac-Demo.zip"
 OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 required = ["Install-Mac.command", "Start-Mac.command", "Stop-Mac.command", "Status-Mac.command",
             "macos/setup.sh", "macos/images.lock.json", "history/twin_history/__main__.py", "docs/SmartBin-MacBook-Guide.pdf",
-            "docs/SmartBin-MacBook-Guide.docx", "history/fetch_smartbin_data.py", "history/twin_history/reader.py"]
+            "docs/SmartBin-MacBook-Guide.docx", "history/fetch_smartbin_data.py", "history/twin_history/reader.py",
+            "profiles/laptop.json", "profiles/offline-scale.json", "profiles/hpc.json",
+            "deploy/README.md", "deploy/hpc/README.md", "deploy/hpc/run-models.sh", "deploy/laptop/start.sh",
+            "history/twin_history/scale.py", "history/twin_history/workloads.py"]
 raw = subprocess.check_output(["git", "-C", str(ROOT), "ls-files", "--cached", "--others", "--exclude-standard", "-z"])
 paths = sorted(set(raw.decode("utf-8").split("\0")) - {""})
 manifest = {"prepared_date": "2026-11-27", "root_folder": "SmartBinDemo", "files": []}

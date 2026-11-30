@@ -1,0 +1,6 @@
+{
+  "name": "offline-scale", "warehouses": 150, "bins_per_warehouse": 150,
+  "steps": 2, "simulation_step_seconds": 1, "batch_size": 500,
+  "workers": 1, "max_rows_per_task": 2000, "row_budget": 100000,
+  "capacity_kg": 50, "alert_percent": 85, "seed": 42
+}

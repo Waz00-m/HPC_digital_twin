@@ -19,4 +19,5 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /app/history
 COPY history ./
 COPY ontology /app/ontology
+COPY profiles /app/profiles
 CMD ["python", "-m", "twin_history", "serve", "--host", "0.0.0.0"]

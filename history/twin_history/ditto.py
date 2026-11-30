@@ -50,17 +50,41 @@ class DittoClient:
         return self._json("/things/" + quote(thing_id, safe="") + "?" + urlencode({"fields": FIELDS}))
 
     def things(self):
+        return [thing for batch in self.iter_thing_batches() for thing in batch]
+
+    def iter_thing_batches(self):
+        """Cursor discovery and bounded GETs; never follow server-supplied URLs."""
+        maximum = int(os.getenv("TWIN_MAX_THINGS", "25000"))
+        if not 1 <= maximum <= 1000000:
+            raise ValueError("TWIN_MAX_THINGS must be 1–1,000,000.")
         query = {"namespaces": self.namespace,
                  "filter": 'or(eq(attributes/type,"SmartBin"),eq(attributes/type,"Warehouse"))',
                  "fields": "thingId", "option": "size(200)"}
-        result = self._json("/search/things?" + urlencode(query))
-        if result.get("cursor") or result.get("nextPage"):
-            raise ValueError("History discovery supports up to 200 Things. Narrow the namespace before collecting more.")
-        ids = [item["thingId"] for item in result["items"]]
-        things = []
-        for start in range(0, len(ids), 50):
-            things.extend(self._json("/things?" + urlencode({"ids": ",".join(ids[start:start + 50]), "fields": FIELDS})))
-        return things
+        seen, cursors = set(), set()
+        while True:
+            result = self._json("/search/things?" + urlencode(query))
+            ids = [item["thingId"] for item in result["items"]]
+            if any(not isinstance(identity, str) or not identity.startswith(self.namespace + ":") for identity in ids):
+                raise ValueError("Discovery returned an invalid Thing identity.")
+            fresh = list(dict.fromkeys(identity for identity in ids if identity not in seen))
+            seen.update(ids)
+            if len(seen) > maximum:
+                raise ValueError("Discovery exceeds TWIN_MAX_THINGS; no fleet was silently truncated.")
+            for start in range(0, len(fresh), 50):
+                batch_ids = fresh[start:start + 50]
+                batch = self._json("/things?" + urlencode({"ids": ",".join(batch_ids), "fields": FIELDS}))
+                if {item.get("thingId") for item in batch} != set(batch_ids):
+                    raise ValueError("Some discovered Things disappeared or were inaccessible; retry discovery.")
+                yield batch
+            cursor = result.get("cursor")
+            if not cursor:
+                if result.get("nextPage"):
+                    raise ValueError("Search returned a next page without a cursor; fleet discovery is incomplete.")
+                break
+            if not isinstance(cursor, str) or not re.fullmatch(r"[A-Za-z0-9_=+./:-]{1,10000}", cursor) or cursor in cursors:
+                raise ValueError("Invalid or repeated Ditto search cursor.")
+            cursors.add(cursor)
+            query["option"] = "size(200),cursor(" + cursor + ")"
 
     def stream(self):
         query = {"namespaces": self.namespace, "fields": "thingId,attributes,features,policyId,_revision,_modified,_context"}

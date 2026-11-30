@@ -239,6 +239,11 @@ class Store:
             con.execute("INSERT OR IGNORE INTO metadata VALUES ('ditto_source', ?)", (value,))
 
     def insert_snapshot(self, thing, observed_at=None):
+        with self.connection() as con:
+            con.execute("BEGIN IMMEDIATE")
+            return self._insert_snapshot(con, thing, observed_at)
+
+    def _insert_snapshot(self, con, thing, observed_at):
         thing_id, revision = thing.get("thingId"), thing.get("_revision")
         if not isinstance(thing_id, str) or ":" not in thing_id or not isinstance(revision, int) or isinstance(revision, bool) or revision < 1:
             raise ValueError("A Thing needs thingId and a positive integer Ditto _revision.")
@@ -248,29 +253,26 @@ class Store:
         row = features(thing, observed_at)
         columns = [column for column in FEATURE_COLUMNS if column != "snapshot_id"] + ["content_hash", "thing_json"]
         values = [row[column] for column in columns[:-2]] + [digest, payload]
-        with self.connection() as con:
-            # SSE and the timer can observe the same revision concurrently.
-            con.execute("BEGIN IMMEDIATE")
-            existing = con.execute("SELECT snapshot_id, content_hash FROM snapshots WHERE thing_id=? AND revision=?", (thing_id, revision)).fetchone()
-            if existing:
-                if existing["content_hash"] != digest:
-                    previous_payload = json.loads(con.execute("SELECT thing_json FROM snapshots WHERE snapshot_id=?", (existing["snapshot_id"],)).fetchone()[0])
-                    if same_json_value(previous_payload, thing):
-                        return {"inserted": False, "snapshot_id": existing["snapshot_id"]}
-                    changed = sorted(key for key in set(previous_payload) | set(thing)
-                                     if key not in previous_payload or key not in thing or not same_json_value(previous_payload[key], thing[key]))
-                    raise ValueError("Conflicting Thing contents for " + thing_id + " at Ditto revision " + str(revision)
-                                     + "; differing fields: " + ", ".join(changed) + ". Existing history was preserved.")
-                return {"inserted": False, "snapshot_id": existing["snapshot_id"]}
-            previous = con.execute("SELECT revision FROM latest_things WHERE thing_id=?", (thing_id,)).fetchone()
-            cursor = con.execute("INSERT INTO snapshots (" + ",".join(columns) + ") VALUES (" + ",".join("?" for _ in columns) + ")", values)
-            snapshot_id = cursor.lastrowid
-            con.execute("""INSERT INTO latest_things(thing_id,snapshot_id,revision) VALUES (?,?,?)
-                ON CONFLICT(thing_id) DO UPDATE SET snapshot_id=excluded.snapshot_id, revision=excluded.revision, deleted_at=NULL
-                WHERE excluded.revision > latest_things.revision""", (thing_id, snapshot_id, revision))
-            if previous and revision > previous[0] + 1:
-                self._log(con, "revision-gap", {"thing_id": thing_id, "previous": previous[0], "observed": revision,
-                    "meaning": "Intermediate revisions were not stored as complete snapshots; consult retained Ditto notifications."})
+        existing = con.execute("SELECT snapshot_id, content_hash FROM snapshots WHERE thing_id=? AND revision=?", (thing_id, revision)).fetchone()
+        if existing:
+            if existing["content_hash"] != digest:
+                previous_payload = json.loads(con.execute("SELECT thing_json FROM snapshots WHERE snapshot_id=?", (existing["snapshot_id"],)).fetchone()[0])
+                if same_json_value(previous_payload, thing):
+                    return {"inserted": False, "snapshot_id": existing["snapshot_id"]}
+                changed = sorted(key for key in set(previous_payload) | set(thing)
+                                 if key not in previous_payload or key not in thing or not same_json_value(previous_payload[key], thing[key]))
+                raise ValueError("Conflicting Thing contents for " + thing_id + " at Ditto revision " + str(revision)
+                                 + "; differing fields: " + ", ".join(changed) + ". Existing history was preserved.")
+            return {"inserted": False, "snapshot_id": existing["snapshot_id"]}
+        previous = con.execute("SELECT revision FROM latest_things WHERE thing_id=?", (thing_id,)).fetchone()
+        cursor = con.execute("INSERT INTO snapshots (" + ",".join(columns) + ") VALUES (" + ",".join("?" for _ in columns) + ")", values)
+        snapshot_id = cursor.lastrowid
+        con.execute("""INSERT INTO latest_things(thing_id,snapshot_id,revision) VALUES (?,?,?)
+            ON CONFLICT(thing_id) DO UPDATE SET snapshot_id=excluded.snapshot_id, revision=excluded.revision, deleted_at=NULL
+            WHERE excluded.revision > latest_things.revision""", (thing_id, snapshot_id, revision))
+        if previous and revision > previous[0] + 1:
+            self._log(con, "revision-gap", {"thing_id": thing_id, "previous": previous[0], "observed": revision,
+                "meaning": "Intermediate revisions were not stored as complete snapshots; consult retained Ditto notifications."})
         return {"inserted": True, "snapshot_id": snapshot_id}
 
     def insert_event(self, event, observed_at=None):
@@ -295,6 +297,21 @@ class Store:
                 ids.append(con.execute("SELECT sample_id FROM samples WHERE sampled_at=? AND snapshot_id=?", (sampled_at, snapshot["snapshot_id"])).fetchone()[0])
         return {"read": len(things), "inserted": sum(item["inserted"] for item in snapshots),
                 "sampled_at": sampled_at, "sample_ids": ids, "samples": len(ids)}
+
+    def record_sample_batch(self, things, sampled_at=None):
+        """Commit one bounded batch atomically, including snapshot and sample links."""
+        if not isinstance(things, list) or not 1 <= len(things) <= 10000:
+            raise ValueError("Provide a bounded list of 1–10,000 complete Things.")
+        sampled_at = timestamp(sampled_at) if sampled_at else utc_now()
+        ids, inserted = [], 0
+        with self.connection() as con:
+            con.execute("BEGIN IMMEDIATE")
+            for thing in things:
+                snapshot = self._insert_snapshot(con, thing, sampled_at)
+                inserted += snapshot["inserted"]
+                con.execute("INSERT OR IGNORE INTO samples(sampled_at,snapshot_id) VALUES (?,?)", (sampled_at, snapshot["snapshot_id"]))
+                ids.append(con.execute("SELECT sample_id FROM samples WHERE sampled_at=? AND snapshot_id=?", (sampled_at, snapshot["snapshot_id"])).fetchone()[0])
+        return {"read": len(things), "inserted": inserted, "sampled_at": sampled_at, "sample_ids": ids, "samples": len(ids)}
 
     def samples(self, *, thing_id=None, warehouse_id=None, since=None, until=None, limit=10000, valid_only=False, include_thing=False, bins_only=False):
         started = time.perf_counter()
@@ -402,6 +419,11 @@ class Store:
             queries = {name: {"samples": len(samples), "last_rows": samples[-1]["rows"], "last_ms": samples[-1]["ms"],
                 "p50_ms": statistics.median(s["ms"] for s in samples),
                 "p95_ms": sorted(s["ms"] for s in samples)[math.ceil(len(samples) * .95) - 1]} for name, samples in self._times.items() if samples}
-        return {"database": "SQLite", "schema_version": SCHEMA_VERSION, "feature_version": FEATURE_VERSION,
+        return {"database": "SQLite", "input_kind": self.input_kind(), "schema_version": SCHEMA_VERSION, "feature_version": FEATURE_VERSION,
                 "sqlite_version": sqlite3.sqlite_version, "journal_mode": self.journal_mode,
                 "counts": counts, "query_timings": queries, "timing_scope": "Last 512 measured reads per operation in this process, including read-connection checkout and row materialization; no network latency."}
+
+    def input_kind(self):
+        with self.read_connection() as con:
+            value = con.execute("SELECT value FROM metadata WHERE key='input_kind'").fetchone()
+        return value[0] if value else "recorded-ditto"

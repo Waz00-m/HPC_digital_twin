@@ -1,6 +1,8 @@
 # SmartBin digital twin demo
 
-Three warehouses, nine virtual bins. The original V1 SmartBin application remains separate.
+The live starter demo has three warehouses and nine virtual bins. The new [laptop and scale profiles](deploy/README.md) support isolated development and a generated 150-warehouse, 22,500-bin workload. The original V1 SmartBin application remains separate.
+
+For a weak laptop, use the Docker-free laptop mode in the [deployment guide](deploy/README.md). For PARAM Shavak, use the [HPC runbook and Linux/Slurm/PBS launchers](deploy/hpc/README.md). The HPC path stages stored Thing data, runs bounded Python model tasks and archives reproducible results; actual hardware throughput still needs measurement on the target machine.
 
 ## MacBook setup from a clean machine
 

@@ -31,10 +31,13 @@ class Collector:
             self._state.update(changes)
 
     def reconcile(self):
-        things = self.client.things()
-        inserted = sum(self.store.insert_snapshot(thing)["inserted"] for thing in things)
+        read = inserted = 0
+        batches = self.client.iter_thing_batches() if hasattr(self.client, "iter_thing_batches") else [self.client.things()]
+        for things in batches:
+            read += len(things)
+            inserted += sum(self.store.insert_snapshot(thing)["inserted"] for thing in things)
         self._set(last_reconciled_at=utc_now())
-        return {"read": len(things), "inserted": inserted}
+        return {"read": read, "inserted": inserted}
 
     def handle(self, event):
         thing_id = event.get("thingId")
@@ -56,7 +59,15 @@ class Collector:
 
     def sample_once(self):
         # Fetch from Ditto now; never relabel a locally cached value as a new GET.
-        result = self.store.record_samples(self.client.things())
+        result = {"read": 0, "inserted": 0, "samples": 0, "sampled_at": utc_now()}
+        batches = self.client.iter_thing_batches() if hasattr(self.client, "iter_thing_batches") else [self.client.things()]
+        for things in batches:
+            if not things:
+                continue
+            batch = self.store.record_sample_batch(things)
+            for key in ("read", "inserted", "samples"):
+                result[key] += batch[key]
+            result["sampled_at"] = batch["sampled_at"]
         self._set(last_sampled_at=result["sampled_at"], last_sample_error=None)
         return result
 

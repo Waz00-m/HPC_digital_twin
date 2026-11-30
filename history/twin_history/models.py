@@ -17,6 +17,7 @@ class Adapter:
     version: str
     run: object
     required_columns: tuple = ("thing_id", "observed_at", "weight_kg", "capacity_kg")
+    partition_by: str | None = None
 
 
 def pipeline_check(rows, context):
@@ -29,7 +30,7 @@ def pipeline_check(rows, context):
             "message": "Database retrieval and Python adapter work. The boss's model has not been connected."}
 
 
-PIPELINE_CHECK = Adapter("pipeline-check", "1.0.0", pipeline_check)
+PIPELINE_CHECK = Adapter("pipeline-check", "1.0.0", pipeline_check, partition_by="warehouse_id")
 
 
 def load_adapter(path):
@@ -46,9 +47,12 @@ def load_adapter(path):
     if not callable(module.run) or not isinstance(module.MODEL_NAME, str) or not module.MODEL_NAME or not isinstance(module.MODEL_VERSION, str) or not module.MODEL_VERSION:
         raise ValueError("Adapter needs a callable run and nonempty model name/version.")
     required = tuple(getattr(module, "REQUIRED_COLUMNS", PIPELINE_CHECK.required_columns))
-    if not required or any(column not in SAMPLE_COLUMNS for column in required):
+    if not required or any(column not in SAMPLE_COLUMNS + ("simulation_time", "input_kind") for column in required):
         raise ValueError("Adapter requires unsupported input columns.")
-    return Adapter(module.MODEL_NAME, module.MODEL_VERSION, module.run, required)
+    partition = getattr(module, "PARTITION_BY", None)
+    if partition not in (None, "warehouse_id"):
+        raise ValueError("PARTITION_BY must be None or warehouse_id.")
+    return Adapter(module.MODEL_NAME, module.MODEL_VERSION, module.run, required, partition)
 
 
 def run_model(store, adapter=PIPELINE_CHECK, *, since=None, until=None, thing_id=None, warehouse_id=None, limit=10000, input_series="revisions"):

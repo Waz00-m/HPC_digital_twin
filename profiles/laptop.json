@@ -1,0 +1,6 @@
+{
+  "name": "laptop", "warehouses": 1, "bins_per_warehouse": 9,
+  "steps": 3, "simulation_step_seconds": 30, "batch_size": 250,
+  "workers": 1, "max_rows_per_task": 2000, "row_budget": 5000,
+  "capacity_kg": 50, "alert_percent": 85, "seed": 42
+}

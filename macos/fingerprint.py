@@ -13,8 +13,8 @@ def fingerprint(root, target, images):
         extensions = {".js", ".mjs", ".json", ".css", ".html"}
         bases = ("node:24-bookworm-slim",)
     elif target == "python":
-        paths = [root / "history/twin_history", root / "history/fetch_smartbin_data.py", root / "history/pyproject.toml", root / "ontology", root / "macos/Dockerfile"]
-        extensions = {".py", ".toml", ".owl"}
+        paths = [root / "history/twin_history", root / "history/fetch_smartbin_data.py", root / "history/pyproject.toml", root / "profiles", root / "ontology", root / "macos/Dockerfile"]
+        extensions = {".py", ".toml", ".owl", ".json"}
         bases = ("python:3.12-slim-bookworm",)
     elif target == "provision":
         paths = [root / name for name in ("ontology/smartbin-demo.owl", "ontology/import_ontology.py", "mqtt/configure-ditto.mjs", "mqtt/incoming-mapping.js", "shared/ditto-client.mjs", "macos/check.mjs")]

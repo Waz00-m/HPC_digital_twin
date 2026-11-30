@@ -39,7 +39,7 @@ def make_server(store, collector=None, port=4322, host="127.0.0.1"):
                 values = {key: value[0] for key, value in query.items()}
                 if url.path == "/health":
                     return self.reply(200, {"status": "UP", "service": "smartbin-thing-history", "collector": collector.status() if collector else None,
-                        "boss_model_connected": False, "registered_model": "pipeline-check"})
+                        "boss_model_connected": False, "registered_model": "pipeline-check", "database_file": str(store.path), "input_kind": store.input_kind()})
                 if url.path in ("/api/latest", "/api/history", "/api/samples"):
                     allowed = {"thing_id", "warehouse_id", "include_thing"} | ({"since", "until", "limit", "valid_only"} if url.path != "/api/latest" else set())
                     if set(values) - allowed:
@@ -53,7 +53,7 @@ def make_server(store, collector=None, port=4322, host="127.0.0.1"):
                         values["limit"] = int(values["limit"])
                     read = {"/api/latest": store.latest, "/api/history": store.history, "/api/samples": store.samples}[url.path]
                     rows = read(**values)
-                    return self.reply(200, {"rows": rows, "count": len(rows), "source": "stored Ditto Thing snapshots"})
+                    return self.reply(200, {"rows": rows, "count": len(rows), "source": store.input_kind()})
                 if url.path == "/api/metrics":
                     return self.reply(200, {**store.metrics(), "collector": collector.status() if collector else None})
                 if url.path == "/api/collector-log":

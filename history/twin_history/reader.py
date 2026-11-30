@@ -47,14 +47,15 @@ def fetch_data(db_path=None, *, series="samples", thing_id=None, warehouse_id=No
         columns = list(SAMPLE_COLUMNS if series == "samples" else FEATURE_COLUMNS)
         if include_thing:
             columns += ["content_hash", "thing"]
-        return {"input_schema_version": FEATURE_VERSION, "series": series,
+        input_kind = store.input_kind()
+        return {"input_schema_version": FEATURE_VERSION, "series": series, "input_kind": input_kind,
             "time_axis": "sampled_at" if series == "samples" else "observed_at",
             "fetched_at": utc_now(), "database_file": str(store.path),
             "ditto_source": json.loads(source[0]) if source else None,
             "query": {**query, "valid_only": valid_only, "include_thing": include_thing},
             "columns": columns, "count": len(rows), "rows": rows,
             "input_sha256": hashlib.sha256(canonical(rows).encode()).hexdigest(),
-            "note": "Timed rows record successful Ditto HTTP observations, not new physical measurements. Repeated weights are retained. reading_at is the original receipt timestamp; gaps are not backfilled."}
+            "note": "Generated synthetic data; inspect Thing attributes.simulation.time for virtual time. No MQTT/Ditto ingestion or physical measurements are represented." if input_kind == "synthetic-offline" else "Timed rows record successful Ditto HTTP observations, not new physical measurements. Repeated weights are retained. reading_at is the original receipt timestamp; gaps are not backfilled."}
     finally:
         store.close()
 

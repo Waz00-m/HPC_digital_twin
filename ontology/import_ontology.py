@@ -90,6 +90,18 @@ def parse_ontology(path, namespace="smartbin"):
             raise ValueError(name + " must be a positive finite decimal.")
         return value
     targets, warehouses, ids = [], {}, set()
+    def provenance(record):
+        attrs = {}
+        synthetic = one(record, "isSynthetic", optional=True)
+        if synthetic is not None:
+            if synthetic not in ("true", "false", "1", "0"):
+                raise ValueError("isSynthetic must be an explicit boolean.")
+            attrs["isSynthetic"] = synthetic in ("true", "1")
+        for key in ("sourceBinId", "sourceWarehouseId"):
+            value = one(record, key, optional=True)
+            if value is not None:
+                attrs[key] = identifier(value)
+        return attrs
     def add(identity, attributes):
         thing_id = namespace + ":" + identity
         if thing_id in ids:
@@ -104,7 +116,7 @@ def parse_ontology(path, namespace="smartbin"):
         identity = identifier(one(record, "warehouseId"))
         warehouses[subject] = identity
         add(identity, {"type": "Warehouse", "warehouseId": identity, "ontologyIri": ontology_iri,
-                       "ontologyIndividualIri": subject, "ontologyClassIri": classes["Warehouse"]})
+                       "ontologyIndividualIri": subject, "ontologyClassIri": classes["Warehouse"], **provenance(record)})
     for subject, record in records.items():
         if classes["SmartBin"] not in record["types"]:
             continue
@@ -122,7 +134,7 @@ def parse_ontology(path, namespace="smartbin"):
         add(identity, {"type": "SmartBin", "binId": identity, "warehouseId": warehouses[warehouse],
                        "warehouseThingId": namespace + ":" + warehouses[warehouse], "capacityKg": capacity,
                        "mqttTopic": topic, "alertThresholdPercent": threshold, "ontologyIri": ontology_iri,
-                       "ontologyIndividualIri": subject, "ontologyClassIri": classes["SmartBin"]})
+                       "ontologyIndividualIri": subject, "ontologyClassIri": classes["SmartBin"], **provenance(record)})
     if not warehouses or len(targets) == len(warehouses):
         raise ValueError("Expected a nonempty warehouse/bin fleet.")
     return sorted(targets, key=lambda target: (target["attributes"]["type"] != "Warehouse", target["thingId"]))
