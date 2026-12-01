@@ -87,12 +87,13 @@ previous_provision="$(cat "$RUNTIME/provision-complete" 2>/dev/null || true)"
 if [ "$provision" = "$previous_provision" ] && dc run --rm --no-deps -T dashboard node macos/check.mjs --check-provisioned; then
   say 'Reusing the existing ontology model and native MQTT configuration'
 else
-  say 'Importing missing or changed model setup from the supplied OWL source'
-  dc run --rm --no-deps -T history python /app/ontology/import_ontology.py --demo
+  say 'Importing missing or changed illustrative aluminium plant model'
+  dc run --rm --no-deps -T history python /app/ontology/import_ontology.py \
+    --ontology /app/ontology/aluminium-foundry/example-plant.owl --aluminium-demo --demo
   say 'Configuring missing or changed Ditto native MQTT setup'
   dc run --rm --no-deps -T dashboard node macos/check.mjs --configure
 fi
-say 'Starting the spoofer, warehouse dashboard and Python Thing-history service'
+say 'Starting the aluminium dashboard and Python Thing-history service'
 start_apps
 say 'Seeding only missing readings and checking the complete Thing-to-Python pipeline'
 check_pipeline --seed-missing --report

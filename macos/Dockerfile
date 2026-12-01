@@ -10,6 +10,7 @@ COPY shared ./shared
 COPY simulation ./simulation
 COPY mqtt ./mqtt
 COPY macos ./macos
+COPY ontology/aluminium-foundry/demo-readings.json ./ontology/aluminium-foundry/demo-readings.json
 COPY package.json ./
 ENV SMARTBIN_BIND_HOST=0.0.0.0
 CMD ["node", "dashboard/server.mjs"]

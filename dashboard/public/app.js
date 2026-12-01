@@ -27,7 +27,7 @@ function renderFilters() {
   const key = fleet.warehouses.map(w => w.id + w.name).join(',');
   if (filterKey !== key) {
     filterKey = key;
-    const items = [{ id: '', name: 'All warehouses' }, ...fleet.warehouses];
+    const items = [{ id: '', name: 'All plant areas' }, ...fleet.warehouses];
     $('warehouse-filters').replaceChildren(...items.map(item => {
       const button = el('button', '', 'warehouse-filter'); button.type = 'button'; button.dataset.warehouse = item.id;
       button.append(el('span', item.name), el('span', '', 'tabular-nums text-sm'));
@@ -35,9 +35,9 @@ function renderFilters() {
       return button;
     }));
     const previous = $('scenario-warehouse').value;
-    $('scenario-warehouse').replaceChildren(new Option('All warehouses', ''), ...fleet.warehouses.map(w => new Option(w.name, w.id)));
+    $('scenario-warehouse').replaceChildren(new Option('All plant areas', ''), ...fleet.warehouses.map(w => new Option(w.name, w.id)));
     $('scenario-warehouse').value = previous;
-    $('warehouse-select').replaceChildren(new Option('All warehouses', ''), ...fleet.warehouses.map(w => new Option(w.name, w.id)));
+    $('warehouse-select').replaceChildren(new Option('All plant areas', ''), ...fleet.warehouses.map(w => new Option(w.name, w.id)));
   }
   $('warehouse-select').value = selectedWarehouse;
   for (const button of $('warehouse-filters').children) {
@@ -77,7 +77,7 @@ function renderOverview() {
       const grid = el('div', '', 'bin-grid');
       for (const bin of w.bins) {
         const button = el('button', '', 'bin-record'); button.type = 'button'; button.dataset.bin = bin.id; button.setAttribute('aria-controls', 'bin-detail');
-        const top = el('div', '', 'bin-top'); top.append(el('strong', bin.id), el('span', '', 'badge'));
+        const top = el('div', '', 'bin-top'); top.append(el('strong', bin.displayName || bin.id), el('span', '', 'badge'));
         const weight = el('p', '', 'bin-weight');
         const meter = el('div', '', 'capacity-meter'); meter.setAttribute('aria-hidden', 'true'); meter.append(el('div', '', 'fill'), el('span', '', 'threshold'));
         button.append(top, weight, meter, el('p', '', 'text-sm'), el('p', '', 'bin-receipt muted'));
@@ -113,8 +113,10 @@ function renderDetail() {
   const bin = fleet?.bins.find(b => b.id === selectedBin);
   $('bin-detail').hidden = !bin;
   if (!bin) return;
-  $('detail-title').textContent = bin.id + ' · ' + warehouseName(bin.warehouseId);
+  $('detail-title').textContent = (bin.displayName || bin.id) + ' · ' + warehouseName(bin.warehouseId);
   const entries = [
+    ['Bin', bin.displayName], ['Plant area', bin.areaName || warehouseName(bin.warehouseId)], ['Material', bin.materialType || 'Not specified'],
+    ['Reading type', bin.simulated ? 'Simulated demo value' : bin.hasReading ? 'Received reading' : 'Awaiting valid reading'],
     ['Current received weight', bin.hasReading ? number(bin.weightKg) + ' kg' : 'Awaiting valid reading'],
     ['Weight status', labels[bin.status] || bin.status],
     ['Model capacity', number(bin.capacityKg) + ' kg'],

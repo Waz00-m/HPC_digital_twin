@@ -50,6 +50,18 @@ ex:PackagingBin a owl:NamedIndividual, af:SmartBin, af:PackagingBin ;
     af:locatedIn ex:Finishing ; af:isFixed true ; af:capacityKg 250.0 ;
     af:acceptsMaterialType af:PackagingMaterial ; af:containsBatch ex:PackagingStock ;
     af:inventoryAsOf "2026-11-30T04:00:00Z"^^xsd:dateTime ; af:evidenceStatus "illustrative" .
+ex:ExtraScrapBin a owl:NamedIndividual, af:SmartBin, af:ScrapBin ;
+    rdfs:label "DEMO additional scrap buffer bin"@en ; af:identifier "DEMO-BIN-07" ;
+    af:locatedIn ex:ScrapCollection ; af:isFixed true ; af:capacityKg 700.0 ;
+    af:acceptsMaterialType af:AluminiumScrap ; af:evidenceStatus "illustrative" .
+ex:ExtraRemeltBin a owl:NamedIndividual, af:SmartBin, af:MaterialInputBin ;
+    rdfs:label "DEMO additional remelting input bin"@en ; af:identifier "DEMO-BIN-08" ;
+    af:locatedIn ex:Remelting ; af:isFixed true ; af:capacityKg 1000.0 ;
+    af:acceptsMaterialType af:AluminiumScrap ; af:evidenceStatus "illustrative" .
+ex:HotRollingInputBin a owl:NamedIndividual, af:SmartBin, af:MaterialInputBin ;
+    rdfs:label "DEMO hot rolling input bin"@en ; af:identifier "DEMO-BIN-09" ;
+    af:locatedIn ex:HotRolling ; af:isFixed true ; af:capacityKg 1000.0 ;
+    af:acceptsMaterialType af:AluminiumIngot ; af:evidenceStatus "illustrative" .
 
 ex:Mill01 a owl:NamedIndividual, af:MillingMachine ; rdfs:label "DEMO milling machine"@en ; af:locatedIn ex:MillingAndSawing ; af:hasSensor ex:MachineStatusSensor ; af:evidenceStatus "illustrative" .
 ex:Saw01 a owl:NamedIndividual, af:Saw ; rdfs:label "DEMO saw"@en ; af:locatedIn ex:MillingAndSawing ; af:evidenceStatus "illustrative" .

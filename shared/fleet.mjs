@@ -1,11 +1,16 @@
 import { loadProperties } from './load-model.mjs';
 export function normalizeFleet(things, readAt = new Date().toISOString()) {
-  const warehouses = things.filter(t => t.attributes?.type === 'Warehouse').map(t => ({ id: t.attributes.warehouseId, thingId: t.thingId,
-    name: t.attributes.warehouseId.replace(/^warehouse-(.*)$/, (_, name) => 'Warehouse ' + name.toUpperCase()) })).sort((a, b) => a.id.localeCompare(b.id));
-  const bins = things.filter(t => t.attributes?.type === 'SmartBin').map(t => {
+  const hasAluminiumDemo = things.some(t => t.attributes?.type === 'SmartBin' && t.attributes?.isDemo === true);
+  const scope = hasAluminiumDemo ? things.filter(t => t.attributes?.isDemo === true) : things;
+  const warehouses = scope.filter(t => t.attributes?.type === 'Warehouse').map(t => ({ id: t.attributes.warehouseId, thingId: t.thingId,
+    name: t.attributes.areaName || t.attributes.warehouseId.replace(/^warehouse-(.*)$/, (_, name) => 'Warehouse ' + name.toUpperCase()) })).sort((a, b) => a.id.localeCompare(b.id));
+  const bins = scope.filter(t => t.attributes?.type === 'SmartBin').map(t => {
     const a = t.attributes, raw = t.features?.load?.properties;
     const base = { id: a.binId, thingId: t.thingId, warehouseId: a.warehouseId, capacityKg: a.capacityKg,
       alertThresholdPercent: a.alertThresholdPercent ?? null, mqttTopic: a.mqttTopic,
+      displayName: a.displayName || a.binId, areaName: a.areaName || null, materialType: a.materialType || null,
+      isDemo: a.isDemo === true, evidenceStatus: a.evidenceStatus || null,
+      simulated: raw?.simulated === true, observationMode: raw?.observationMode || null,
       ontologyIri: a.ontologyIri, ontologyIndividualIri: a.ontologyIndividualIri,
       receivedAt: raw?.receivedAt || null, source: raw?.source || null, revision: t._revision,
       raw: raw || null, hasReading: false, status: 'awaiting-reading' };

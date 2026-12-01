@@ -5,7 +5,10 @@ MACOS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 ROOT="$(cd "$MACOS_DIR/.." && pwd -P)"
 RUNTIME="$ROOT/.runtime/mac"
 COMPOSE_FILE="$RUNTIME/compose.json"
-PROJECT=smartbin-mac
+# Give each extracted project folder its own Compose project and named volumes.
+# cksum is available on macOS and remains stable across launcher invocations.
+PROJECT_SUFFIX="$(printf '%s' "$ROOT" | cksum | awk '{print $1}')"
+PROJECT="smartbin-mac-$PROJECT_SUFFIX"
 die() { printf '\nERROR: %s\n' "$*" >&2; exit 1; }
 say() { printf '\n== %s ==\n' "$*"; }
 require_mac() {
@@ -62,7 +65,7 @@ start_apps() {
   parent="$(dc ps --status running --quiet nginx)"
   [ -n "$parent" ] || die 'The nginx container is not running; cannot attach the app services.'
   parent_namespace="$(docker_cli exec "$parent" readlink /proc/self/ns/net)" || die 'Could not inspect the running Ditto network.'
-  for service in dashboard simulator history; do
+  for service in dashboard history; do
     app="$(dc ps --status running --quiet "$service")"
     [ -n "$app" ] || continue
     app_namespace="$(docker_cli exec "$app" readlink /proc/self/ns/net 2>/dev/null || true)"
@@ -71,7 +74,9 @@ start_apps() {
       dc up -d --no-deps --no-build --pull never --force-recreate "$service"
     fi
   done
-  dc up -d --no-build --pull never dashboard simulator history
+  # An older install may still have the unrelated generic fleet simulator running.
+  dc stop simulator >/dev/null 2>&1 || true
+  dc up -d --no-build --pull never dashboard history
 }
 check_pipeline() {
   if dc exec -T dashboard node macos/check.mjs "$@"; then return 0; fi
@@ -83,6 +88,5 @@ check_pipeline() {
 }
 open_tools() {
   open 'http://127.0.0.1:4321/'
-  open 'http://127.0.0.1:4318/'
-  printf '\nDashboard: http://127.0.0.1:4321/\nSpoofer:   http://127.0.0.1:4318/\nHistory:   http://127.0.0.1:4322/api/metrics\nDitto:     http://127.0.0.1:8090/ui/\n'
+  printf '\nAluminium dashboard: http://127.0.0.1:4321/\nHistory API:         http://127.0.0.1:4322/api/latest?include_thing=true\nSend mock readings:  ./Send-Aluminium-Demo.command\nDitto:               http://127.0.0.1:8090/ui/\n'
 }

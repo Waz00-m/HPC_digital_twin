@@ -1,6 +1,6 @@
 #!/bin/bash
 set -euo pipefail
-if [ "${1:-}" = --help ]; then printf 'Run on a Mac: bash macos/start.sh\nStarts the installed demo and restores simulator controls from stored Thing values.\n'; exit 0; fi
+if [ "${1:-}" = --help ]; then printf 'Run on a Mac: bash macos/start.sh\nStarts the aluminium demo dashboard and Python history service.\n'; exit 0; fi
 source "$(cd "$(dirname "$0")" && pwd -P)/common.sh"
 require_mac
 [ -f "$COMPOSE_FILE" ] || die 'Run Install-Mac.command once before using Start-Mac.command.'

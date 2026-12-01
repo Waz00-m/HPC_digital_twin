@@ -1,0 +1,15 @@
+{
+  "description": "Fictional readings selected to demonstrate normal, attention and over-capacity states. The 85 percent threshold is a demo assumption; these are not real measurements.",
+  "unit": "kg",
+  "readings": [
+    { "binId": "DEMO-BIN-01", "weightKg": 175, "expectedStatus": "normal" },
+    { "binId": "DEMO-BIN-02", "weightKg": 690, "expectedStatus": "attention" },
+    { "binId": "DEMO-BIN-03", "weightKg": 1320, "expectedStatus": "over-capacity" },
+    { "binId": "DEMO-BIN-04", "weightKg": 72, "expectedStatus": "attention" },
+    { "binId": "DEMO-BIN-05", "weightKg": 660, "expectedStatus": "over-capacity" },
+    { "binId": "DEMO-BIN-06", "weightKg": 160, "expectedStatus": "normal" },
+    { "binId": "DEMO-BIN-07", "weightKg": 630, "expectedStatus": "attention" },
+    { "binId": "DEMO-BIN-08", "weightKg": 1100, "expectedStatus": "over-capacity" },
+    { "binId": "DEMO-BIN-09", "weightKg": 300, "expectedStatus": "normal" }
+  ]
+}

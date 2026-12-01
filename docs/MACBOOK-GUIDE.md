@@ -1,10 +1,10 @@
 # SmartBin digital twin — MacBook setup and operation
 
-Updated 26 November 2026. Use the supplied SmartBin-Mac-Demo.zip package with this guide. The illustrated Word edition is [SmartBin-MacBook-Guide.docx](SmartBin-MacBook-Guide.docx); it includes browser screenshots and the timed-sample fetch pipeline.
+Updated 30 November 2026. Use the supplied SmartBin-Mac-Demo.zip package with this guide for the fictional aluminium foundry demo, mock MQTT readings and timed Python history pipeline.
 
 ## Before starting
 
-This package runs three warehouses and nine virtual bins. Physical bins are not needed. The Mac edition installs Docker Desktop if it is missing and uses containers for Ditto, MQTT, the spoofer, dashboard and Python history service. Separate Git, Homebrew, Node.js, Python and PowerShell installations are unnecessary. Protégé is optional for later ontology editing; the supplied OWL file is imported automatically.
+This package runs a fictional aluminium plant example with nine smart bins in seven plant areas. It imports illustrative individuals in `ontology/aluminium-foundry/example-plant.owl`; every generated weight is labeled simulated and is not a real plant measurement. The Mac edition installs Docker Desktop if it is missing and uses containers for Ditto, MQTT, the dashboard and Python history service. Separate Git, Homebrew, Node.js, Python and PowerShell installations are unnecessary. Protégé is optional for later ontology editing; the supplied OWL file is imported automatically.
 
 Use a Docker Desktop-supported version of macOS, an administrator account/password, a reliable internet connection and at least 20 GB of free storage. A Mac with 8 GB RAM is the practical minimum for this full demo; 16 GB is recommended. Docker must have at least 2 CPU cores and 4 GB memory available; 6 GB memory is preferred when the Mac has enough physical RAM. Apple Silicon and Intel image variants have been checked in the pinned upstream image manifests.
 
@@ -27,15 +27,17 @@ Alternatively, open Install-Mac.command in that folder. If Finder does not execu
 5. If requested, enter your Mac administrator password for Docker's official installer. Terminal normally shows no characters while you type a password.
 6. If Docker Desktop opens with first-run screens, complete its terms and required macOS permissions. The script waits for the engine and continues automatically. An already-running installation needs no first-run setup.
 7. If the script asks for more Docker resources, open Docker Desktop > Settings > Resources. Allocate at least 2 CPUs and 4 GB memory (6GB preferred), choose Apply & Restart, and rerun the same setup command.
-8. Wait for “Setup complete”. The warehouse dashboard and spoofer open in your browser. A successful setup report is saved in .runtime/mac/setup-report.json.
+8. Wait for “Setup complete”. The aluminium dashboard opens in your browser. A successful setup report is saved in .runtime/mac/setup-report.json.
 
-Setup checks each stage before doing work. It reuses the downloaded Ditto deployment and cached native images, and skips Node/Python image builds when their runtime source and base images are unchanged. On first setup it imports three warehouses and nine bins from ontology/smartbin-demo.owl and configures native MQTT. Later setup skips provisioning if its source fingerprint is unchanged and the live model/connection check succeeds; otherwise it reapplies source-managed setup. It starts the apps, seeds only missing readings and runs the DB-to-Python check. Existing readings, databases and scenario drafts are preserved. Missing cached components are downloaded or rebuilt on a rerun.
+Setup checks each stage before doing work. It reuses the downloaded Ditto deployment and cached native images, and skips Node/Python image builds when their runtime source and base images are unchanged. On first setup it imports nine illustrative bins in seven plant areas from `ontology/aluminium-foundry/example-plant.owl`, configures native MQTT, and publishes demo readings from `ontology/aluminium-foundry/demo-readings.json`. The readings flow MQTT → Ditto → the history database. Setup checks all nine Things are available to the Python history pipeline. The values are arranged as three normal, three attention and three over-capacity bins. Later setup skips provisioning if its source fingerprint is unchanged and the live model/connection check succeeds; otherwise it reapplies source-managed setup. Existing readings, databases and scenario drafts are preserved. Missing cached components are downloaded or rebuilt on a rerun. Each extracted project folder has its own Docker Compose project and volumes. Stop another SmartBin stack first if it uses the same host ports; stopping preserves its data.
 
 The Mac's existing Node.js, Python, Homebrew or Git versions do not matter: this edition uses its own container runtimes and does not install those tools on the host. No need to identify which Mac already has which of those tools. Keep using the same SmartBinDemo folder so its saved files and container ownership stay together.
 
 ## Everyday use
 
-Open Start-Mac.command to start everything after a restart. Docker Desktop is opened if needed. Existing readings, history and scenario drafts are preserved. The spoofer's controls are restored from current Ditto values; normal startup does not publish replacement readings.
+Open Start-Mac.command to start the dashboard and history pipeline after a restart. Docker Desktop is opened if needed. Existing readings, history and scenario drafts are preserved. Normal startup does not publish replacement readings.
+
+To publish another batch of fictional values, use Send-Aluminium-Demo.command. The dashboard shows the imported bin names, plant areas, material types and marked simulated readings. Its Scenario lab remains a read-only planning preview.
 
 Open Stop-Mac.command to stop only this demo's containers. It keeps MongoDB, MQTT state, Python history and drafts. Open Status-Mac.command to inspect container and pipeline status without changing bin values.
 
@@ -49,8 +51,7 @@ bash macos/status.sh
 
 | Tool | Browser address | Purpose |
 | --- | --- | --- |
-| Warehouse dashboard | http://127.0.0.1:4321/ | Current Thing values, alerts and Scenario lab |
-| Separate spoofer | http://127.0.0.1:4318/ | Set a bin's weight and send an MQTT reading |
+| Aluminium plant dashboard | http://127.0.0.1:4321/ | Simulated Thing values, alerts and Scenario lab |
 | Thing-history metrics | http://127.0.0.1:4322/api/metrics | JSON counts, collector status and query timings |
 | Stored latest Things | http://127.0.0.1:4322/api/latest?include_thing=true | Original Thing data and prepared feature rows |
 | Model-run results | http://127.0.0.1:4322/api/model-runs | Recorded Python adapter runs |
@@ -60,13 +61,11 @@ For Ditto Explorer choose the local environment. Its public sample credentials a
 
 ## A five-minute demonstration
 
-### Send one bin reading
+### Send the aluminium demo readings
 
-1. Open the spoofer. Setup connects it to the MQTT broker; if it shows disconnected, use its Connect control.
-2. Choose Warehouse B, then bin-002. Its demo capacity is 50 kg.
-3. Move the weight slider to 30 kg and press Send reading. Slider movement previews a value; Send reading publishes it.
-4. Open the warehouse dashboard. Within the normal refresh interval it should show 30 kg and 60% of rated weight for bin-002.
-5. Select that bin to inspect its capacity, warehouse, MQTT source and timestamps. The history service records the new Ditto revision as well.
+Setup sends one initial batch of nine fictional readings. To publish that same demo batch again over MQTT, open `Send-Aluminium-Demo.command` or run `bash macos/publish-demo.sh` from Terminal. The command checks each Thing is marked illustrative. Values appear in Ditto and the dashboard after MQTT processing; the collector stores the Ditto changes in its SQLite history database.
+
+The fixture is in `ontology/aluminium-foundry/demo-readings.json`. It includes normal, attention and over-capacity examples. The 85% threshold and readings are illustrative demo assumptions, not measured plant data.
 
 On a first installation the seeded fleet has three bins at 40%, three at 85% and three at 110%. These are illustrative load levels, including overload cases, not measurements from physical hardware. Percentages describe rated weight, not occupied volume.
 
@@ -82,7 +81,7 @@ One shared team is simulated while all bins continue changing. Fixed route, thre
 
 ## Stored Things and Python models
 
-The data path is spoofer > MQTT > Ditto Thing > history database > Python adapter > stored result. History reads post-Ditto change notifications and complete Thing snapshots, not the MQTT stream. It stores original JSON, warehouse/capacity context, revisions and timestamps. Connection gaps are recorded; offline periods cannot be assumed to contain complete history.
+The data path is demo publisher > MQTT > Ditto Thing > history database > Python adapter > stored result. History reads post-Ditto change notifications and complete Thing snapshots, not the MQTT stream. It stores original JSON, plant-area/capacity context, revisions and timestamps. Connection gaps are recorded; offline periods cannot be assumed to contain complete history.
 
 The current history service also saves a timed observation every 30 seconds, even if a weight is unchanged. `sampled_at` is the observation time; `reading_at` retains the original load-reading receipt time. Failed polls are logged, never backfilled. Fetch stored model inputs with `bash macos/python.sh fetch --output /exports/all-bins.json`, or add `--format csv`. The read-only Python function, interval configuration and sample-based model-run options are documented in history/README.md.
 
@@ -101,8 +100,8 @@ Other useful commands:
 bash macos/python.sh latest --include-thing
 
 # Export one bin's observed history to the visible exports folder.
-bash macos/python.sh export --thing-id smartbin:bin-002 \
-  --format csv --output /exports/bin-002.csv
+bash macos/python.sh export --thing-id smartbin:DEMO-BIN-02 \
+  --format csv --output /exports/DEMO-BIN-02.csv
 
 # Optional benchmark: synthetic data is separate from live history.
 bash macos/python.sh benchmark --bins 100 --revisions 1000 \
@@ -115,9 +114,9 @@ Exported files appear in SmartBinDemo/exports on the Mac. Benchmark timings are 
 
 | Data | Location |
 | --- | --- |
-| Ditto Things and policies | Named Docker volume smartbin-mac_mongo-data |
-| MongoDB configuration | Named Docker volume smartbin-mac_mongo-config |
-| MQTT session persistence | Named Docker volume smartbin-mac_mqtt-data |
+| Ditto Things and policies | This folder's Compose project MongoDB volume |
+| MongoDB configuration | This folder's Compose project MongoDB config volume |
+| MQTT session persistence | This folder's Compose project MQTT volume |
 | Thing history and Python results | SmartBinDemo/history/.data/things.sqlite3 |
 | Scenario drafts | SmartBinDemo/dashboard/.data/scenarios.json |
 | Exports | SmartBinDemo/exports |
@@ -161,7 +160,7 @@ bash macos/logs.sh mqtt
 
 **After editing OWL or app source.** Rerun Install-Mac.command. It rebuilds only affected runtime images and reapplies provisioning when its inputs changed or the live check fails, preserving telemetry, policy references and saved history. Guide-only edits do not rebuild the runtimes. Adding the boss's real model may require extra Python libraries in the container image; that integration is a later step.
 
-**Validation scope.** The portable importer was checked against the existing 12 Things without changing them; its mapping matches the Windows importer. Shell syntax, generated Compose configuration and Linux container runtimes are checked on the development machine. Mocked Docker tests cover existing/running and stopped installations, custom app locations, CLI-only and missing installations, cached-image reuse, changed-runtime builds, missing Compose, remote contexts and another folder's existing stack. The native macOS installer and its GUI approval steps require the target Mac; they cannot be fully exercised on this Windows workstation.
+**Validation scope.** The Mac mapper imports only bins and plant areas explicitly labeled illustrative in the aluminium example. It does not read or imply access to real plant sensors. MQTT broker acknowledgement and downstream Ditto/history persistence are reported as separate checks. Docker Desktop installation and its GUI prompts still need to be completed on the target Mac.
 
 ## Official references
 

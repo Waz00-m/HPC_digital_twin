@@ -77,7 +77,7 @@ Review these items with the boss before using the model for real operations:
 1. **“Stablerolling” / “Stable rolling”:** retained as `UnresolvedRollingOperation`. It has not been silently mapped to another technical process or inserted into a route.
 2. **Two “ColdRolling” labels:** one class represents the shared concept. The model does not invent two distinct real stages or machines from the repeated label.
 3. **Casting and area boundaries:** making casting explicit is a proposed addition. Several area classes are inferred from process names, so actual layout needs confirmation.
-4. **Bins:** IDs, locations, rated loads, volume capacities, thresholds, material permissions and the meaning of differing quantities need real values. Six example bins do not imply the real plant has six bins.
+4. **Bins:** IDs, locations, rated loads, volume capacities, thresholds, material permissions and the meaning of differing quantities need real values. Nine example bins do not imply the real plant has nine bins.
 5. **Materials and compatibility:** actual alloy grades, contamination rules and whether materials may mix have not been supplied. An absent compatibility list means **unknown**. It does not mean all materials are allowed.
 6. **Collection/replenishment:** actual collection destinations, transport methods, service times and handling limits remain unknown. The vehicle concept does not commit the project to drones or any other technology.
 7. **Signals:** clarify how bin contents and machine states are identified. A fixed location or material type may be configuration or manual input, not a sensor measurement.
@@ -99,7 +99,7 @@ The validation script executes nine competency questions and writes their answer
 
 | Question | Illustrative answer |
 | --- | --- |
-| Which bins are installed within this plant, and what are their configured capacities? | Six example bins, reached through their areas and spatial containment links. |
+| Which bins are installed within this plant, and what are their configured capacities? | Nine example bins, reached through their areas and spatial containment links. |
 | Which milling scrap batch is planned for collection and remelting? | Scrap batch 17, from the milling bin to the remelting input bin. |
 | Can a bin be both smart and used for scrap? | Three example bins have both types. |
 | What readings exist, when, in which units and from what mode? | Five readings: mass, volume fill, temperature, machine state and reported location; all simulated. |
@@ -129,7 +129,7 @@ Validation checks declared vocabulary and evidence annotations, class hierarchy 
 
 ## Relation to the existing project and future simulator
 
-This is a separate domain ontology. The existing `../smartbin-demo.owl`, its warehouse IDs and its importer have not been changed. The current importer understands the earlier Warehouse/SmartBin schema and does not automatically map this foundry namespace. No Ditto Things, MQTT messages, live configurations or runtime state are created by these files.
+This ontology remains the source for the aluminium demo. The Mac setup maps only its nine illustrative SmartBin individuals and their seven plant areas into the existing Ditto SmartBin API, then sends the separate fictional readings in `demo-readings.json` over MQTT. MQTT payloads carry `simulated: true`; the Ditto mapper stores the demo source and mode with each load reading. Other ontology individuals and process relationships are not yet imported into Ditto. No real plant telemetry or measurements are included.
 
 An optional `externalTwinId` property is available for a later mapping. The schema can provide shared names and relationships for a future plant simulator, optimizer or game-like interface. It does not implement process physics, mass balance, forecast models, machine control, route selection, schedule feasibility, dispatch or a simulator game. The next concrete step is to review this vocabulary and one real plant example, then supply confirmed inventory and rules.
 

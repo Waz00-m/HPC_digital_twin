@@ -15,6 +15,7 @@ import xml.etree.ElementTree as ET
 
 RDF = "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
 OWL = "http://www.w3.org/2002/07/owl#"
+RDFS = "http://www.w3.org/2000/01/rdf-schema#"
 XML = "http://www.w3.org/XML/1998/namespace"
 
 
@@ -140,6 +141,121 @@ def parse_ontology(path, namespace="smartbin"):
     return sorted(targets, key=lambda target: (target["attributes"]["type"] != "Warehouse", target["thingId"]))
 
 
+def parse_aluminium_demo(path, namespace="smartbin"):
+    """Map the fictional aluminium foundry example into the existing SmartBin API."""
+    identifier(namespace)
+    path = Path(path).resolve()
+    text = path.read_text(encoding="utf-8-sig")
+    if "<!DOCTYPE" in text.upper() or "<!ENTITY" in text.upper():
+        raise ValueError("DTD/entity declarations are not supported.")
+    root = ET.fromstring(text)
+    if root.tag != "{" + RDF + "}RDF" or root.findall(".//{" + OWL + "}imports"):
+        raise ValueError("Use a self-contained aluminium example ontology in RDF/XML.")
+    bases = {}
+    def walk(element, base):
+        base = urljoin(base, element.get("{" + XML + "}base", ""))
+        bases[id(element)] = base
+        for child in element:
+            walk(child, base)
+    walk(root, path.as_uri())
+    def iri(element, attribute="about"):
+        value = element.get("{" + RDF + "}" + attribute)
+        if value is None and attribute == "about":
+            value = "#" + element.get("{" + RDF + "}ID") if element.get("{" + RDF + "}ID") else None
+        if value is None:
+            raise ValueError("Expected a named RDF resource.")
+        return urljoin(bases[id(element)], value)
+    prefix = "https://example.org/aluminium-foundry#"
+    records = {}
+    for element in root:
+        if element.get("{" + RDF + "}about") is None and element.get("{" + RDF + "}ID") is None:
+            continue
+        subject = iri(element)
+        record = records.setdefault(subject, {"elements": [], "types": set()})
+        record["elements"].append(element)
+        record["types"].update(iri(child, "resource") for child in element.findall("{" + RDF + "}type"))
+    def values(record, name, resource=False):
+        result = set()
+        for element in record["elements"]:
+            for child in element.findall("{" + prefix + "}" + name):
+                if resource:
+                    result.add(iri(child, "resource"))
+                else:
+                    result.add((child.text or "").strip())
+        return result
+    def labels(record):
+        return {(child.text or "").strip() for element in record["elements"]
+                for child in element.findall("{" + RDFS + "}label") if (child.text or "").strip()}
+    def one(record, name, resource=False, optional=False):
+        result = values(record, name, resource)
+        if optional and not result:
+            return None
+        if len(result) != 1 or "" in result:
+            raise ValueError("Expected exactly one explicit " + name + ".")
+        return next(iter(result))
+    def number(value, name):
+        try:
+            parsed = float(Decimal(value))
+        except (InvalidOperation, ValueError, OverflowError):
+            raise ValueError(name + " must be a positive finite decimal.") from None
+        if not math.isfinite(parsed) or parsed <= 0:
+            raise ValueError(name + " must be a positive finite decimal.")
+        return parsed
+    areas, bins, targets = {}, [], []
+    for subject, record in records.items():
+        if prefix + "SmartBin" not in record["types"]:
+            continue
+        if one(record, "evidenceStatus") != "illustrative":
+            raise ValueError("The aluminium demo importer accepts illustrative bins only.")
+        identity = identifier(one(record, "identifier"))
+        area_iri = one(record, "locatedIn", resource=True)
+        capacity = number(one(record, "capacityKg"), "capacityKg")
+        threshold_text = one(record, "alertThresholdPercent", optional=True)
+        # This explicitly illustrative demo default lets the sample exercise
+        # Normal/attention/over-capacity states without affecting real models.
+        threshold = number(threshold_text, "alertThresholdPercent") if threshold_text is not None else 85.0
+        if threshold is not None and threshold > 100:
+            raise ValueError("alertThresholdPercent must not exceed 100.")
+        area_id = re.sub(r"(?<!^)(?=[A-Z])", "-", area_iri.rsplit("#", 1)[-1]).lower()
+        if not re.fullmatch(r"[a-z0-9_.-]+", area_id):
+            raise ValueError("Invalid plant area identity.")
+        areas[area_iri] = area_id
+        bins.append((subject, record, identity, area_iri, area_id, capacity, threshold))
+    if not bins:
+        raise ValueError("The aluminium example contains no SmartBin individuals.")
+    for area_iri, area_id in areas.items():
+        area = records.get(area_iri)
+        if not area:
+            raise ValueError("A demo bin references an area missing from the ontology.")
+        if one(area, "evidenceStatus") != "illustrative":
+            raise ValueError("The aluminium demo importer accepts illustrative plant areas only.")
+        area_labels = labels(area)
+        if len(area_labels) != 1 or not next(iter(area_labels)).startswith("DEMO "):
+            raise ValueError("Each illustrative bin area must have one explicit DEMO label.")
+        targets.append({"thingId": namespace + ":" + area_id, "attributes": {
+            "type": "Warehouse", "warehouseId": area_id, "areaName": next(iter(area_labels)),
+            "isDemo": True, "evidenceStatus": "illustrative", "ontologyIri": prefix[:-1] + "/demo",
+            "ontologyIndividualIri": area_iri}})
+    for subject, record, identity, area_iri, area_id, capacity, threshold in bins:
+        local = lambda value: value.rsplit("#", 1)[-1]
+        material = one(record, "acceptsMaterialType", resource=True)
+        label = labels(record)
+        if len(label) != 1 or not next(iter(label)).startswith("DEMO "):
+            raise ValueError("Each illustrative bin must have one explicit DEMO label.")
+        attrs = {"type": "SmartBin", "binId": identity, "warehouseId": area_id,
+            "warehouseThingId": namespace + ":" + area_id, "areaName": next(iter(labels(records[area_iri]))),
+            "displayName": next(iter(label)), "capacityKg": capacity,
+            "mqttTopic": "smartbin/" + area_id + "/" + identity + "/weight",
+            "alertThresholdPercent": threshold, "materialType": local(material), "isDemo": True,
+            "evidenceStatus": "illustrative", "ontologyIri": prefix[:-1] + "/demo",
+            "ontologyIndividualIri": subject, "ontologyClassIri": prefix + "SmartBin"}
+        targets.append({"thingId": namespace + ":" + identity, "attributes": attrs})
+    ids = [target["thingId"] for target in targets]
+    if len(set(ids)) != len(ids):
+        raise ValueError("Duplicate Thing identity in aluminium demo ontology.")
+    return sorted(targets, key=lambda target: (target["attributes"]["type"] != "Warehouse", target["thingId"]))
+
+
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, *_):
         return None
@@ -197,8 +313,10 @@ if __name__ == "__main__":
     parser.add_argument("--url", default=os.getenv("DITTO_URL", "http://127.0.0.1:8090"))
     parser.add_argument("--preview", action="store_true")
     parser.add_argument("--demo", action="store_true", help="Use the public local sample credentials when no environment overrides are set")
+    parser.add_argument("--aluminium-demo", action="store_true", help="Map only illustrative bins from the aluminium foundry example ontology")
     args = parser.parse_args()
-    records = parse_ontology(args.ontology, args.namespace)
+    records = (parse_aluminium_demo(args.ontology, args.namespace) if args.aluminium_demo
+               else parse_ontology(args.ontology, args.namespace))
     if args.preview:
         print(json.dumps(records, indent=2))
     else:

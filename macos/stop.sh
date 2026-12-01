@@ -1,6 +1,6 @@
 #!/bin/bash
 set -euo pipefail
-if [ "${1:-}" = --help ]; then printf 'Run on a Mac: bash macos/stop.sh\nStops only the smartbin-mac project, preserving database volumes and host data.\n'; exit 0; fi
+if [ "${1:-}" = --help ]; then printf 'Run on a Mac: bash macos/stop.sh\nStops only this folder’s SmartBin Compose project, preserving database volumes and host data.\n'; exit 0; fi
 source "$(cd "$(dirname "$0")" && pwd -P)/common.sh"
 require_mac
 [ -f "$COMPOSE_FILE" ] || die 'No Mac demo installation was found.'

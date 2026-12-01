@@ -208,6 +208,42 @@
     <af:identifier>DEMO-BIN-06</af:identifier>
     <af:containsBatch rdf:resource="https://example.org/aluminium-foundry/demo#PackagingStock"/>
   </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry/demo#ExtraScrapBin">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#SmartBin"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#ScrapBin"/>
+    <af:identifier>DEMO-BIN-07</af:identifier>
+    <af:locatedIn rdf:resource="https://example.org/aluminium-foundry/demo#ScrapCollection"/>
+    <af:isFixed rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</af:isFixed>
+    <af:capacityKg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">700.0</af:capacityKg>
+    <af:acceptsMaterialType rdf:resource="https://example.org/aluminium-foundry#AluminiumScrap"/>
+    <af:evidenceStatus>illustrative</af:evidenceStatus>
+    <rdfs:label xml:lang="en">DEMO additional scrap buffer bin</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry/demo#ExtraRemeltBin">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#SmartBin"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#MaterialInputBin"/>
+    <af:identifier>DEMO-BIN-08</af:identifier>
+    <af:locatedIn rdf:resource="https://example.org/aluminium-foundry/demo#Remelting"/>
+    <af:isFixed rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</af:isFixed>
+    <af:capacityKg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1000.0</af:capacityKg>
+    <af:acceptsMaterialType rdf:resource="https://example.org/aluminium-foundry#AluminiumScrap"/>
+    <af:evidenceStatus>illustrative</af:evidenceStatus>
+    <rdfs:label xml:lang="en">DEMO additional remelting input bin</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/aluminium-foundry/demo#HotRollingInputBin">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#SmartBin"/>
+    <rdf:type rdf:resource="https://example.org/aluminium-foundry#MaterialInputBin"/>
+    <af:identifier>DEMO-BIN-09</af:identifier>
+    <af:locatedIn rdf:resource="https://example.org/aluminium-foundry/demo#HotRolling"/>
+    <af:isFixed rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</af:isFixed>
+    <af:capacityKg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1000.0</af:capacityKg>
+    <af:acceptsMaterialType rdf:resource="https://example.org/aluminium-foundry#AluminiumIngot"/>
+    <af:evidenceStatus>illustrative</af:evidenceStatus>
+    <rdfs:label xml:lang="en">DEMO hot rolling input bin</rdfs:label>
+  </rdf:Description>
   <rdf:Description rdf:about="https://example.org/aluminium-foundry/demo#Plant01">
     <af:identifier>DEMO-PLANT-01</af:identifier>
     <af:evidenceStatus>illustrative</af:evidenceStatus>

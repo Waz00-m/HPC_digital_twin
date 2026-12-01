@@ -6,14 +6,14 @@ For a weak laptop, use the Docker-free laptop mode in the [deployment guide](dep
 
 ## MacBook setup from a clean machine
 
-Use the supplied SmartBin-Mac-Demo.zip and [illustrated Word guide](docs/SmartBin-MacBook-Guide.docx), or the [copyable MacBook instructions](docs/MACBOOK-GUIDE.md). Extract the SmartBinDemo folder into your Home folder, open Terminal, and run:
+Use the supplied SmartBin-Mac-Demo.zip and [copyable MacBook instructions](docs/MACBOOK-GUIDE.md). Extract the SmartBinDemo folder into your Home folder, open Terminal, and run:
 
 ~~~bash
 cd "$HOME/SmartBinDemo"
 bash macos/setup.sh
 ~~~
 
-The Mac edition is Docker-only: it installs Docker Desktop when needed and runs all Node/Python dependencies in native Apple Silicon/Intel containers. Complete Docker's first-run terms and macOS prompts when shown. No separate Git, Homebrew, Node, Python or PowerShell installation is required. Later use Start-Mac.command, Stop-Mac.command and Status-Mac.command. The isolated smartbin-mac stack preserves MongoDB, MQTT, history and drafts and exposes only loopback ports. The Windows setup below remains available separately.
+The Mac edition is Docker-only: it installs Docker Desktop when needed and runs all Node/Python dependencies in native Apple Silicon/Intel containers. It imports the fictional aluminium foundry model and publishes explicitly simulated bin readings through MQTT, Ditto and the Python history service. Complete Docker's first-run terms and macOS prompts when shown. No separate Git, Homebrew, Node, Python or PowerShell installation is required. Later use Start-Mac.command, Stop-Mac.command, Status-Mac.command and Send-Aluminium-Demo.command. Each project folder gets its own Docker Compose project and database volumes. The stack exposes only loopback ports; stop another SmartBin stack before installing this copy if it uses the same ports. Stopping preserves its data. The Windows setup below remains available separately.
 
 Repeating setup reuses existing Docker, cached images and unchanged app builds. It opens an installed but stopped Docker Desktop and skips healthy, unchanged OWL/MQTT provisioning. Apple Silicon/Intel and normal or registered custom Docker app locations are detected automatically. Incomplete installations produce a repair message; remote Docker contexts and stacks belonging to another source folder are left in place.
 

@@ -9,7 +9,7 @@ def fingerprint(root, target, images):
     root = Path(root)
     if target == "node":
         paths = [root / folder for folder in ("simulator", "dashboard", "shared", "simulation", "mqtt")]
-        paths += [root / "macos/check.mjs", root / "macos/history-readiness.mjs", root / "macos/Dockerfile", root / "package.json"]
+        paths += [root / "macos/check.mjs", root / "macos/history-readiness.mjs", root / "macos/Dockerfile", root / "ontology/aluminium-foundry/demo-readings.json", root / "package.json"]
         extensions = {".js", ".mjs", ".json", ".css", ".html"}
         bases = ("node:24-bookworm-slim",)
     elif target == "python":
@@ -17,7 +17,7 @@ def fingerprint(root, target, images):
         extensions = {".py", ".toml", ".owl", ".json"}
         bases = ("python:3.12-slim-bookworm",)
     elif target == "provision":
-        paths = [root / name for name in ("ontology/smartbin-demo.owl", "ontology/import_ontology.py", "mqtt/configure-ditto.mjs", "mqtt/incoming-mapping.js", "shared/ditto-client.mjs", "macos/check.mjs")]
+        paths = [root / name for name in ("ontology/aluminium-foundry/example-plant.owl", "ontology/aluminium-foundry/demo-readings.json", "ontology/import_ontology.py", "mqtt/configure-ditto.mjs", "mqtt/incoming-mapping.js", "simulator/publish-aluminium-demo.mjs", "shared/ditto-client.mjs", "macos/check.mjs")]
         extensions, bases = {".owl", ".py", ".mjs", ".js"}, ()
     else:
         raise ValueError("Unknown fingerprint target.")
