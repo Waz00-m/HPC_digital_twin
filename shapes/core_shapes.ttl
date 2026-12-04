@@ -1,0 +1,185 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ind:  <http://industrial-twin.org/ontology/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# =============================================================================
+# Layer 1 Universal SHACL Shapes (Frozen v1.0.0 — Closed-World Gate 1)
+# Automatically applies to all Layer 1 classes AND their Layer 2A subclasses.
+# Uses sh:or where real-world factories support recursive nesting (SubSections,
+# SubAssets) or area-level instrumentation (Section-level Sensors/Controllers).
+# =============================================================================
+
+ind:EntityIdentityShape
+    a sh:NodeShape ;
+    rdfs:label "Universal Entity Identity Shape" ;
+    sh:targetClass ind:Industry ,
+                   ind:Site ,
+                   ind:ManufacturingUnit ,
+                   ind:Section ,
+                   ind:Asset ,
+                   ind:Device ;
+    sh:property [
+        sh:path ind:entityId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^[A-Za-z0-9_.-]+$" ;
+        sh:message "Every structural entity, asset, and device must have exactly one valid entityId (letters, digits, '.', '_', '-')." ;
+    ] .
+
+ind:SiteShape
+    a sh:NodeShape ;
+    rdfs:label "Site Hierarchy Shape" ;
+    sh:targetClass ind:Site ;
+    sh:property [
+        sh:path ind:belongsToIndustry ;
+        sh:class ind:Industry ;
+        sh:minCount 1 ;
+        sh:message "Every Site must belong to at least one Industry via ind:belongsToIndustry." ;
+    ] .
+
+ind:ManufacturingUnitShape
+    a sh:NodeShape ;
+    rdfs:label "Manufacturing Unit Hierarchy Shape" ;
+    sh:targetClass ind:ManufacturingUnit ;
+    sh:property [
+        sh:path ind:partOfSite ;
+        sh:class ind:Site ;
+        sh:message "If provided, ind:partOfSite on a ManufacturingUnit must reference an ind:Site." ;
+    ] .
+
+ind:SectionShape
+    a sh:NodeShape ;
+    rdfs:label "Section & Nested Sub-Section Hierarchy Shape" ;
+    sh:targetClass ind:Section ;
+    sh:or (
+        [
+            sh:property [
+                sh:path ind:partOfUnit ;
+                sh:class ind:ManufacturingUnit ;
+                sh:minCount 1 ;
+            ]
+        ]
+        [
+            sh:property [
+                sh:path ind:partOfSection ;
+                sh:class ind:Section ;
+                sh:minCount 1 ;
+            ]
+        ]
+    ) ;
+    sh:message "Every Section must belong either to a ManufacturingUnit (ind:partOfUnit) or to a parent Section (ind:partOfSection)." .
+
+ind:AssetShape
+    a sh:NodeShape ;
+    rdfs:label "Asset & Sub-Asset Structural & Engineering Shape" ;
+    sh:targetClass ind:Asset ;
+    sh:or (
+        [
+            sh:property [
+                sh:path ind:locatedInSection ;
+                sh:class ind:Section ;
+                sh:minCount 1 ;
+            ]
+        ]
+        [
+            sh:property [
+                sh:path ind:partOfAsset ;
+                sh:class ind:Asset ;
+                sh:minCount 1 ;
+            ]
+        ]
+    ) ;
+    sh:message "Every Asset must be located in a Section (ind:locatedInSection) or nested inside a parent Asset (ind:partOfAsset)." ;
+    sh:property [
+        sh:path ind:ratedCapacity ;
+        sh:minExclusive 0 ;
+        sh:message "If provided, ind:ratedCapacity must be strictly greater than 0." ;
+    ] ;
+    sh:property [
+        sh:path ind:alertThresholdPercent ;
+        sh:minExclusive 0 ;
+        sh:maxInclusive 100 ;
+        sh:message "If provided, ind:alertThresholdPercent must be in (0, 100]." ;
+    ] .
+
+ind:SensorShape
+    a sh:NodeShape ;
+    rdfs:label "Sensor Attachment Shape (Asset or Area/Section)" ;
+    sh:targetClass ind:Sensor ;
+    sh:or (
+        [
+            sh:property [
+                sh:path ind:monitorsAsset ;
+                sh:class ind:Asset ;
+                sh:minCount 1 ;
+            ]
+        ]
+        [
+            sh:property [
+                sh:path ind:monitorsSection ;
+                sh:class ind:Section ;
+                sh:minCount 1 ;
+            ]
+        ]
+    ) ;
+    sh:message "Every Sensor must monitor at least one Asset (ind:monitorsAsset) or Section (ind:monitorsSection)." ;
+    sh:property [
+        sh:path ind:samplingIntervalSec ;
+        sh:minExclusive 0 ;
+        sh:message "If provided, ind:samplingIntervalSec must be strictly greater than 0." ;
+    ] .
+
+ind:ControlSystemShape
+    a sh:NodeShape ;
+    rdfs:label "Control System Attachment Shape (Asset or Section)" ;
+    sh:targetClass ind:ControlSystem ;
+    sh:or (
+        [
+            sh:property [
+                sh:path ind:controlsAsset ;
+                sh:class ind:Asset ;
+                sh:minCount 1 ;
+            ]
+        ]
+        [
+            sh:property [
+                sh:path ind:controlsSection ;
+                sh:class ind:Section ;
+                sh:minCount 1 ;
+            ]
+        ]
+    ) ;
+    sh:message "Every ControlSystem must govern at least one Asset (ind:controlsAsset) or Section (ind:controlsSection)." .
+
+ind:MQTTEndpointShape
+    a sh:NodeShape ;
+    rdfs:label "MQTT Endpoint Topic Safety Shape" ;
+    sh:targetClass ind:MQTTEndpoint ;
+    sh:property [
+        sh:path ind:mqttTopic ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:pattern "^[^+#\\s]+$" ;
+        sh:message "Every MQTTEndpoint must define a concrete ind:mqttTopic without whitespace or MQTT wildcards (+ or #)." ;
+    ] ;
+    sh:property [
+        sh:path ind:qosLevel ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 2 ;
+        sh:message "If provided, MQTT ind:qosLevel must be 0, 1, or 2." ;
+    ] .
+
+ind:TwinMetadataShape
+    a sh:NodeShape ;
+    rdfs:label "Digital Twin Metadata Shape" ;
+    sh:targetClass ind:TwinMetadata ;
+    sh:property [
+        sh:path ind:dittoThingId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^[A-Za-z0-9_.-]+:[A-Za-z0-9_.-]+$" ;
+        sh:message "Every TwinMetadata must define a valid ind:dittoThingId in '<namespace>:<id>' format." ;
+    ] .

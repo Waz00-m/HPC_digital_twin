@@ -1,0 +1,291 @@
+@prefix al: <http://industrial-twin.org/ontology/domains/aluminium#> .
+@prefix ind: <http://industrial-twin.org/ontology/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix swrl: <http://www.w3.org/2003/11/swrl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://industrial-twin.org/ontology/domains/aluminium> a owl:Ontology ;
+    rdfs:label "Aluminium Foundry & Rolling Domain Ontology (Layer 2A)"^^xsd:string ;
+    rdfs:comment "Industry-specific Layer 2A domain extension for Aluminium Foundry, ReMelting, Ingot Casting, Hot/Cold Rolling, AGC/AFC Gauge & Flatness Control, Finishing, and Smart/Scrap/Consumable/Packaging Bins. Imports frozen Layer 1 v1.0.0."^^xsd:string ;
+    owl:imports <http://industrial-twin.org/ontology/core> ;
+    owl:versionInfo "1.0.0"^^xsd:string .
+
+al:AGCControlledMill a owl:Class ;
+    rdfs:label "AGC/AFC Controlled Mill"^^xsd:string ;
+    rdfs:comment "Inferred class: any rolling Equipment governed by an AGCAFCController."^^xsd:string ;
+    rdfs:subClassOf ind:Equipment ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( ind:Equipment [ a owl:Restriction ;
+                        owl:onProperty ind:controlledBy ;
+                        owl:someValuesFrom al:AGCAFCController ] ) ] .
+
+al:AluminiumCoil a owl:Class ;
+    rdfs:label "Aluminium Coil"^^xsd:string ;
+    rdfs:comment "Finished rolled aluminium strip wound into coil."^^xsd:string ;
+    rdfs:subClassOf ind:FinishedProduct .
+
+al:AluminiumIngot a owl:Class ;
+    rdfs:label "Aluminium Ingot"^^xsd:string ;
+    rdfs:comment "Cast aluminium ingot/slab awaiting hot rolling or remelt."^^xsd:string ;
+    rdfs:subClassOf ind:WorkInProgress .
+
+al:AluminiumScrap a owl:Class ;
+    rdfs:label "Aluminium Scrap"^^xsd:string ;
+    rdfs:comment "Recyclable aluminium edge trim, swarf, or process scrap."^^xsd:string ;
+    rdfs:subClassOf ind:ScrapMaterial .
+
+al:ColdRollingMill a owl:Class ;
+    rdfs:label "Cold Rolling Mill"^^xsd:string ;
+    rdfs:comment "Cold reduction mill achieving final strip gauge and surface finish."^^xsd:string ;
+    rdfs:subClassOf ind:Equipment .
+
+al:ColdRollingProcess a owl:Class ;
+    rdfs:label "Cold Rolling Process"^^xsd:string ;
+    rdfs:comment "Ambient-temperature precision gauge reduction."^^xsd:string ;
+    rdfs:subClassOf ind:ProductionProcess .
+
+al:ConsumableBin a owl:Class ;
+    rdfs:label "Consumable Bin"^^xsd:string ;
+    rdfs:comment "Bin storing process consumables (lubricants, rolls, spooling supplies, flux)."^^xsd:string ;
+    rdfs:subClassOf ind:StorageUnit .
+
+al:DieCastingMachine a owl:Class ;
+    rdfs:label "Die Casting Machine"^^xsd:string ;
+    rdfs:comment "High-pressure or gravity aluminium casting machine."^^xsd:string ;
+    rdfs:subClassOf ind:Equipment .
+
+al:FinishingProcess a owl:Class ;
+    rdfs:label "Finishing & Packaging Process"^^xsd:string ;
+    rdfs:comment "Final slitting, inspection, and packaging."^^xsd:string ;
+    rdfs:subClassOf ind:LogisticsProcess .
+
+al:FinishingSection a owl:Class ;
+    rdfs:label "Finishing Section"^^xsd:string ;
+    rdfs:comment "Packaging, inspection, dispatch, or waste collection area."^^xsd:string ;
+    rdfs:subClassOf ind:Section .
+
+al:FoundrySection a owl:Class ;
+    rdfs:label "Foundry Section"^^xsd:string ;
+    rdfs:comment "Casting, remelting, scrap collection, or sawing bay."^^xsd:string ;
+    rdfs:subClassOf ind:Section .
+
+al:HoldingFurnace a owl:Class ;
+    rdfs:label "Holding Furnace"^^xsd:string ;
+    rdfs:comment "Heated molten-aluminium holding vessel (hybrid Equipment + StorageUnit)."^^xsd:string ;
+    rdfs:subClassOf ind:Equipment,
+        ind:StorageUnit .
+
+al:HotRollingMill a owl:Class ;
+    rdfs:label "Hot Rolling Mill"^^xsd:string ;
+    rdfs:comment "Hot breakdown or finishing rolling mill stand."^^xsd:string ;
+    rdfs:subClassOf ind:Equipment .
+
+al:HotRollingProcess a owl:Class ;
+    rdfs:label "Hot Rolling Process"^^xsd:string ;
+    rdfs:comment "High-temperature slab rolling into transfer coil."^^xsd:string ;
+    rdfs:subClassOf ind:ProductionProcess .
+
+al:LoadCell a owl:Class ;
+    rdfs:label "Load Cell"^^xsd:string ;
+    rdfs:comment "Weight/load measurement sensor mounted on bins, cranes, or furnaces."^^xsd:string ;
+    rdfs:subClassOf ind:Sensor .
+
+al:MaterialInputBin a owl:Class ;
+    rdfs:label "Material Input Bin"^^xsd:string ;
+    rdfs:comment "Charge/feedstock bin supplying raw alloy or scrap into remelting."^^xsd:string ;
+    rdfs:subClassOf ind:StorageUnit .
+
+al:MillingAndSawingMachine a owl:Class ;
+    rdfs:label "Milling & Sawing Machine"^^xsd:string ;
+    rdfs:comment "Scalping, milling, or ingot/slab sawing equipment."^^xsd:string ;
+    rdfs:subClassOf ind:Equipment .
+
+al:MillingAndSawingProcess a owl:Class ;
+    rdfs:label "Milling & Sawing Process"^^xsd:string ;
+    rdfs:comment "Slab scalping, edge trimming, and ingot sawing."^^xsd:string ;
+    rdfs:subClassOf ind:ProductionProcess .
+
+al:PackagingBin a owl:Class ;
+    rdfs:label "Packaging Bin"^^xsd:string ;
+    rdfs:comment "Bin holding packaging consumables (straps, stretch film, interleaving paper, pallets)."^^xsd:string ;
+    rdfs:subClassOf ind:StorageUnit .
+
+al:PackagingConsumable a owl:Class ;
+    rdfs:label "Packaging Consumable"^^xsd:string ;
+    rdfs:comment "Packaging straps, interleaving paper, stretch film, and pallets."^^xsd:string ;
+    rdfs:subClassOf ind:ConsumableMaterial .
+
+al:PowerMeter a owl:Class ;
+    rdfs:label "Power Meter"^^xsd:string ;
+    rdfs:comment "Electrical energy and power demand sensor."^^xsd:string ;
+    rdfs:subClassOf ind:Sensor .
+
+al:ReMeltingProcess a owl:Class ;
+    rdfs:label "Re-Melting Process"^^xsd:string ;
+    rdfs:comment "Remelting scrap and alloy charge into molten aluminium."^^xsd:string ;
+    rdfs:subClassOf ind:ProductionProcess .
+
+al:RollingSection a owl:Class ;
+    rdfs:label "Rolling Section"^^xsd:string ;
+    rdfs:comment "Hot rolling, cold rolling, stable rolling, or spooling shop."^^xsd:string ;
+    rdfs:subClassOf ind:Section .
+
+al:ScrapBin a owl:Class ;
+    rdfs:label "Scrap Bin"^^xsd:string ;
+    rdfs:comment "Container collecting aluminium trimmings, sawing swarf, or rolling scrap."^^xsd:string ;
+    rdfs:subClassOf ind:StorageUnit .
+
+al:SmartBin a owl:Class ;
+    rdfs:label "Smart Bin"^^xsd:string ;
+    rdfs:comment "Sensor- and MQTT-equipped industrial bin tracking weight/fill level in real time."^^xsd:string ;
+    rdfs:subClassOf ind:StorageUnit .
+
+al:SpoolingMachine a owl:Class ;
+    rdfs:label "Spooling Machine"^^xsd:string ;
+    rdfs:comment "Coil winding/spooling machine (hybrid Equipment + MaterialHandlingAsset)."^^xsd:string ;
+    rdfs:subClassOf ind:Equipment,
+        ind:MaterialHandlingAsset .
+
+al:SpoolingProcess a owl:Class ;
+    rdfs:label "Spooling Process"^^xsd:string ;
+    rdfs:comment "Winding rolled strip onto spools/coils."^^xsd:string ;
+    rdfs:subClassOf ind:LogisticsProcess .
+
+al:StableRollingMill a owl:Class ;
+    rdfs:label "Stable Rolling Mill"^^xsd:string ;
+    rdfs:comment "Stabilizing/temper rolling stand."^^xsd:string ;
+    rdfs:subClassOf ind:Equipment .
+
+al:StorageArea a owl:Class ;
+    rdfs:label "Storage Area"^^xsd:string ;
+    rdfs:comment "Dedicated material/ingot/scrap/waste staging zone (e.g., IngotLocation, ScrapCollectionArea)."^^xsd:string ;
+    rdfs:subClassOf ind:Section .
+
+al:Thermocouple a owl:Class ;
+    rdfs:label "Thermocouple"^^xsd:string ;
+    rdfs:comment "High-temperature molten metal or furnace thermocouple sensor."^^xsd:string ;
+    rdfs:subClassOf ind:Sensor .
+
+al:ThicknessGauge a owl:Class ;
+    rdfs:label "Thickness Gauge"^^xsd:string ;
+    rdfs:comment "X-ray/laser strip thickness gauge for hot and cold rolling."^^xsd:string ;
+    rdfs:subClassOf ind:Sensor .
+
+al:WasteCollectionProcess a owl:Class ;
+    rdfs:label "Waste Collection Process"^^xsd:string ;
+    rdfs:comment "Plant scrap and industrial waste segregation/collection."^^xsd:string ;
+    rdfs:subClassOf ind:WasteManagementProcess .
+
+al:alloyGrade a owl:DatatypeProperty ;
+    rdfs:label "alloy grade"^^xsd:string ;
+    rdfs:comment "Aluminium alloy designation (e.g., AA1050, AA5052, AA6061, AA8011)."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range xsd:string .
+
+al:maxTempC a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "max operating temp (°C)"^^xsd:string ;
+    rdfs:comment "Upper safe equipment temperature in degrees Celsius."^^xsd:string ;
+    rdfs:domain ind:Equipment ;
+    rdfs:range xsd:decimal .
+
+al:moltenCapacityKg a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "molten capacity (kg)"^^xsd:string ;
+    rdfs:comment "Rated molten aluminium holding/melting capacity in kilograms."^^xsd:string ;
+    rdfs:domain ind:Equipment ;
+    rdfs:range xsd:decimal .
+
+al:rollForceKn a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "roll force (kN)"^^xsd:string ;
+    rdfs:comment "Nominal rolling separating force in kilonewtons."^^xsd:string ;
+    rdfs:domain ind:Equipment ;
+    rdfs:range xsd:decimal .
+
+al:scrapCategory a owl:DatatypeProperty ;
+    rdfs:label "scrap category"^^xsd:string ;
+    rdfs:comment "Scrap classification (e.g., clean_trim, swarf, dross, mixed_alloy)."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range xsd:string .
+
+al:targetGaugeMm a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "target gauge (mm)"^^xsd:string ;
+    rdfs:comment "Target exit strip thickness in millimeters."^^xsd:string ;
+    rdfs:domain ind:Equipment ;
+    rdfs:range xsd:decimal .
+
+al:AGCAFCController a owl:Class ;
+    rdfs:label "AGC/AFC Controller"^^xsd:string ;
+    rdfs:comment "Automatic Gauge Control (AGC) and Automatic Flatness Control (AFC) closed-loop rolling mill controller."^^xsd:string ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty ind:controlsAsset ;
+            owl:someValuesFrom ind:Equipment ],
+        ind:ControlSystem .
+
+al:HighCapacityBin a owl:Class ;
+    rdfs:label "High-Capacity Bin"^^xsd:string ;
+    rdfs:comment "Classified automatically by Pellet SWRL rule when ratedCapacity > 300 kg."^^xsd:string ;
+    rdfs:subClassOf ind:StorageUnit .
+
+al:HighTempCriticalEquipment a owl:Class ;
+    rdfs:label "High-Temperature Critical Equipment"^^xsd:string ;
+    rdfs:comment "Classified automatically by Pellet SWRL rule when targetMeltTempC > 700 °C."^^xsd:string ;
+    rdfs:subClassOf ind:Equipment .
+
+al:MeltingFurnace a owl:Class ;
+    rdfs:label "Melting Furnace"^^xsd:string ;
+    rdfs:comment "Primary or remelting aluminium furnace."^^xsd:string ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty ind:locatedInSection ;
+            owl:someValuesFrom ind:Section ],
+        ind:Equipment .
+
+al:targetMeltTempC a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "target melt temp (°C)"^^xsd:string ;
+    rdfs:comment "Configured nominal melting/holding temperature in degrees Celsius."^^xsd:string ;
+    rdfs:domain ind:Equipment ;
+    rdfs:range xsd:decimal .
+
+<urn:swrl#c> a swrl:Variable .
+
+<urn:swrl#t> a swrl:Variable .
+
+<urn:swrl#b> a swrl:Variable .
+
+<urn:swrl#f> a swrl:Variable .
+
+[] a swrl:Imp ;
+    rdfs:label "High-Capacity Storage Bin Rule"^^xsd:string ;
+    rdfs:comment "Classifies any StorageUnit with ratedCapacity > 300 as HighCapacityBin."^^xsd:string ;
+    swrl:body ( [ a swrl:ClassAtom ;
+                swrl:argument1 <urn:swrl#b> ;
+                swrl:classPredicate ind:StorageUnit ] [ a swrl:DatavaluedPropertyAtom ;
+                swrl:argument1 <urn:swrl#b> ;
+                swrl:argument2 <urn:swrl#c> ;
+                swrl:propertyPredicate ind:ratedCapacity ] [ a swrl:BuiltinAtom ;
+                swrl:arguments ( <urn:swrl#c> 300.0 ) ;
+                swrl:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ) ;
+    swrl:head ( [ a swrl:ClassAtom ;
+                swrl:argument1 <urn:swrl#b> ;
+                swrl:classPredicate al:HighCapacityBin ] ) .
+
+[] a swrl:Imp ;
+    rdfs:label "Aluminium High-Temp Furnace Criticality Rule"^^xsd:string ;
+    rdfs:comment "Flags any MeltingFurnace operating above 700 °C as HighTempCriticalEquipment."^^xsd:string ;
+    swrl:body ( [ a swrl:ClassAtom ;
+                swrl:argument1 <urn:swrl#f> ;
+                swrl:classPredicate al:MeltingFurnace ] [ a swrl:DatavaluedPropertyAtom ;
+                swrl:argument1 <urn:swrl#f> ;
+                swrl:argument2 <urn:swrl#t> ;
+                swrl:propertyPredicate al:targetMeltTempC ] [ a swrl:BuiltinAtom ;
+                swrl:arguments ( <urn:swrl#t> 700.0 ) ;
+                swrl:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ) ;
+    swrl:head ( [ a swrl:ClassAtom ;
+                swrl:argument1 <urn:swrl#f> ;
+                swrl:classPredicate al:HighTempCriticalEquipment ] ) .
+

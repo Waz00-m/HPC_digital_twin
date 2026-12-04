@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "industrial-twin-engine"
+version = "0.1.0"
+description = "Universal OWL 2 DL ontology, reasoning (HermiT/Pellet), SHACL validation, 19-model Digital Twin business logic, and Eclipse Ditto / SQL / GraphDB provisioning engine."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "owlready2>=0.46,<0.50",  # 0.51 compiles Pellet JAR for Java 25 only; 0.49 supports Java 11-25
+    "rdflib>=7.0.0",
+    "pyshacl>=0.26.0",
+    "openpyxl>=3.1.2",
+    "pydantic>=2.7.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "python-multipart>=0.0.9",
+    "paho-mqtt>=2.1.0",
+    "streamlit>=1.40.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "httpx>=0.27.0",
+]
+
+[project.scripts]
+ite-build-core = "industrial_twin_engine.ontology.builder:main"
+ite-build-aluminium = "industrial_twin_engine.ontology.domains.aluminium_builder:main"
+ite-listener = "industrial_twin_engine.connectors.listeners:main"
+ite-export-snapshot = "industrial_twin_engine.connectors.graph_connector:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v"

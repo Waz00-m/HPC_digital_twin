@@ -1,0 +1,437 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://industrial-twin.org/ontology/domains/aluminium"
+         xmlns="http://industrial-twin.org/ontology/domains/aluminium#"
+         xmlns:swrl="http://www.w3.org/2003/11/swrl#">
+
+<owl:Ontology rdf:about="http://industrial-twin.org/ontology/domains/aluminium">
+  <owl:imports rdf:resource="http://industrial-twin.org/ontology/core"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Aluminium Foundry &amp; Rolling Domain Ontology (Layer 2A)</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Industry-specific Layer 2A domain extension for Aluminium Foundry, ReMelting, Ingot Casting, Hot/Cold Rolling, AGC/AFC Gauge &amp; Flatness Control, Finishing, and Smart/Scrap/Consumable/Packaging Bins. Imports frozen Layer 1 v1.0.0.</rdfs:comment>
+  <owl:versionInfo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1.0.0</owl:versionInfo>
+</owl:Ontology>
+
+<owl:DatatypeProperty rdf:about="#alloyGrade">
+  <rdfs:domain rdf:resource="http://industrial-twin.org/ontology/core#IndustrialEntity"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">alloy grade</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Aluminium alloy designation (e.g., AA1050, AA5052, AA6061, AA8011).</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#targetMeltTempC">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="http://industrial-twin.org/ontology/core#Equipment"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">target melt temp (°C)</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Configured nominal melting/holding temperature in degrees Celsius.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#maxTempC">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="http://industrial-twin.org/ontology/core#Equipment"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">max operating temp (°C)</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Upper safe equipment temperature in degrees Celsius.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#moltenCapacityKg">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="http://industrial-twin.org/ontology/core#Equipment"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">molten capacity (kg)</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rated molten aluminium holding/melting capacity in kilograms.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#targetGaugeMm">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="http://industrial-twin.org/ontology/core#Equipment"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">target gauge (mm)</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Target exit strip thickness in millimeters.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#rollForceKn">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="http://industrial-twin.org/ontology/core#Equipment"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">roll force (kN)</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Nominal rolling separating force in kilonewtons.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#scrapCategory">
+  <rdfs:domain rdf:resource="http://industrial-twin.org/ontology/core#IndustrialEntity"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">scrap category</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Scrap classification (e.g., clean_trim, swarf, dross, mixed_alloy).</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#FoundrySection">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#Section"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Foundry Section</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Casting, remelting, scrap collection, or sawing bay.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#RollingSection">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#Section"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rolling Section</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hot rolling, cold rolling, stable rolling, or spooling shop.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#FinishingSection">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#Section"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Finishing Section</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Packaging, inspection, dispatch, or waste collection area.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#StorageArea">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#Section"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Storage Area</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dedicated material/ingot/scrap/waste staging zone (e.g., IngotLocation, ScrapCollectionArea).</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#SmartBin">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#StorageUnit"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Smart Bin</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sensor- and MQTT-equipped industrial bin tracking weight/fill level in real time.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#ScrapBin">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#StorageUnit"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Scrap Bin</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Container collecting aluminium trimmings, sawing swarf, or rolling scrap.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#MaterialInputBin">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#StorageUnit"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Material Input Bin</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Charge/feedstock bin supplying raw alloy or scrap into remelting.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#ConsumableBin">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#StorageUnit"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Consumable Bin</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bin storing process consumables (lubricants, rolls, spooling supplies, flux).</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#PackagingBin">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#StorageUnit"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Packaging Bin</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bin holding packaging consumables (straps, stretch film, interleaving paper, pallets).</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#MeltingFurnace">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#Equipment"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="http://industrial-twin.org/ontology/core#locatedInSection"/>
+      <owl:someValuesFrom rdf:resource="http://industrial-twin.org/ontology/core#Section"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Melting Furnace</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Primary or remelting aluminium furnace.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#HoldingFurnace">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#Equipment"/>
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#StorageUnit"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Holding Furnace</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Heated molten-aluminium holding vessel (hybrid Equipment + StorageUnit).</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#MillingAndSawingMachine">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#Equipment"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Milling &amp; Sawing Machine</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Scalping, milling, or ingot/slab sawing equipment.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#HotRollingMill">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#Equipment"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hot Rolling Mill</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hot breakdown or finishing rolling mill stand.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#ColdRollingMill">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#Equipment"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cold Rolling Mill</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cold reduction mill achieving final strip gauge and surface finish.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#StableRollingMill">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#Equipment"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Stable Rolling Mill</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Stabilizing/temper rolling stand.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#SpoolingMachine">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#Equipment"/>
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#MaterialHandlingAsset"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Spooling Machine</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Coil winding/spooling machine (hybrid Equipment + MaterialHandlingAsset).</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#DieCastingMachine">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#Equipment"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Die Casting Machine</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">High-pressure or gravity aluminium casting machine.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#AGCAFCController">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#ControlSystem"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="http://industrial-twin.org/ontology/core#controlsAsset"/>
+      <owl:someValuesFrom rdf:resource="http://industrial-twin.org/ontology/core#Equipment"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">AGC/AFC Controller</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Automatic Gauge Control (AGC) and Automatic Flatness Control (AFC) closed-loop rolling mill controller.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#Thermocouple">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#Sensor"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Thermocouple</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">High-temperature molten metal or furnace thermocouple sensor.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#LoadCell">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#Sensor"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Load Cell</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Weight/load measurement sensor mounted on bins, cranes, or furnaces.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#ThicknessGauge">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#Sensor"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Thickness Gauge</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">X-ray/laser strip thickness gauge for hot and cold rolling.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#PowerMeter">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#Sensor"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Power Meter</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Electrical energy and power demand sensor.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#ReMeltingProcess">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#ProductionProcess"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Re-Melting Process</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Remelting scrap and alloy charge into molten aluminium.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#MillingAndSawingProcess">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#ProductionProcess"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Milling &amp; Sawing Process</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Slab scalping, edge trimming, and ingot sawing.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#HotRollingProcess">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#ProductionProcess"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hot Rolling Process</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">High-temperature slab rolling into transfer coil.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#ColdRollingProcess">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#ProductionProcess"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cold Rolling Process</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ambient-temperature precision gauge reduction.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#SpoolingProcess">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#LogisticsProcess"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Spooling Process</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Winding rolled strip onto spools/coils.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#FinishingProcess">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#LogisticsProcess"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Finishing &amp; Packaging Process</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Final slitting, inspection, and packaging.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#WasteCollectionProcess">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#WasteManagementProcess"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Waste Collection Process</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Plant scrap and industrial waste segregation/collection.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#AluminiumIngot">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#WorkInProgress"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Aluminium Ingot</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cast aluminium ingot/slab awaiting hot rolling or remelt.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#AluminiumCoil">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#FinishedProduct"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Aluminium Coil</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Finished rolled aluminium strip wound into coil.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#AluminiumScrap">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#ScrapMaterial"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Aluminium Scrap</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Recyclable aluminium edge trim, swarf, or process scrap.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#PackagingConsumable">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#ConsumableMaterial"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Packaging Consumable</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Packaging straps, interleaving paper, stretch film, and pallets.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#AGCControlledMill">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#Equipment"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="http://industrial-twin.org/ontology/core#Equipment"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="http://industrial-twin.org/ontology/core#controlledBy"/>
+          <owl:someValuesFrom rdf:resource="#AGCAFCController"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">AGC/AFC Controlled Mill</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Inferred class: any rolling Equipment governed by an AGCAFCController.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#HighTempCriticalEquipment">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#Equipment"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">High-Temperature Critical Equipment</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Classified automatically by Pellet SWRL rule when targetMeltTempC &gt; 700 °C.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#HighCapacityBin">
+  <rdfs:subClassOf rdf:resource="http://industrial-twin.org/ontology/core#StorageUnit"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">High-Capacity Bin</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Classified automatically by Pellet SWRL rule when ratedCapacity &gt; 300 kg.</rdfs:comment>
+</owl:Class>
+
+<swrl:Variable rdf:about="urn:swrl#f"/>
+
+<swrl:Variable rdf:about="urn:swrl#t"/>
+
+<swrl:Variable rdf:about="urn:swrl#b"/>
+
+<swrl:Variable rdf:about="urn:swrl#c"/>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="http://industrial-twin.org/ontology/core#StorageUnit"/>
+          <swrl:argument1 rdf:resource="urn:swrl#b"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="http://industrial-twin.org/ontology/core#ratedCapacity"/>
+              <swrl:argument1 rdf:resource="urn:swrl#b"/>
+              <swrl:argument2 rdf:resource="urn:swrl#c"/>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:BuiltinAtom>
+                  <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThan"/>
+                  <swrl:arguments>
+                    <rdf:Description>
+                      <rdf:first rdf:resource="urn:swrl#c"/>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                          <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">300.0</rdf:first>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </swrl:arguments>
+                </swrl:BuiltinAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#HighCapacityBin"/>
+          <swrl:argument1 rdf:resource="urn:swrl#b"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">High-Capacity Storage Bin Rule</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Classifies any StorageUnit with ratedCapacity &gt; 300 as HighCapacityBin.</rdfs:comment>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#MeltingFurnace"/>
+          <swrl:argument1 rdf:resource="urn:swrl#f"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#targetMeltTempC"/>
+              <swrl:argument1 rdf:resource="urn:swrl#f"/>
+              <swrl:argument2 rdf:resource="urn:swrl#t"/>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:BuiltinAtom>
+                  <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThan"/>
+                  <swrl:arguments>
+                    <rdf:Description>
+                      <rdf:first rdf:resource="urn:swrl#t"/>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                          <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">700.0</rdf:first>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </swrl:arguments>
+                </swrl:BuiltinAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#HighTempCriticalEquipment"/>
+          <swrl:argument1 rdf:resource="urn:swrl#f"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Aluminium High-Temp Furnace Criticality Rule</rdfs:label>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Flags any MeltingFurnace operating above 700 °C as HighTempCriticalEquipment.</rdfs:comment>
+</swrl:Imp>
+
+
+</rdf:RDF>

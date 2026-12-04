@@ -1,0 +1,51 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ind:  <http://industrial-twin.org/ontology/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# =============================================================================
+# Stage 5 — Runtime SHACL Gate 2 Shapes (Slide 2, Layer 4 Python Backend)
+# Validates live incoming telemetry / Ditto events BEFORE persisting to SQL /
+# TimescaleDB / GraphDB or raising operational alerts on the Frontend.
+# =============================================================================
+
+ind:RuntimeTelemetryEventShape
+    a sh:NodeShape ;
+    rdfs:label "Runtime Telemetry Observation Shape (Gate 2)" ;
+    sh:targetClass ind:TelemetryEvent ;
+    sh:property [
+        sh:path ind:dittoThingId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^[A-Za-z0-9_.-]+:[A-Za-z0-9_.-]+$" ;
+        sh:message "TelemetryEvent must reference a valid ind:dittoThingId in '<namespace>:<id>' format." ;
+    ] ;
+    sh:property [
+        sh:path ind:lastReadingAt ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}" ;
+        sh:message "TelemetryEvent must include an ISO-8601 UTC timestamp in ind:lastReadingAt." ;
+    ] ;
+    sh:property [
+        sh:path ind:lastNumericValue ;
+        sh:datatype xsd:double ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "TelemetryEvent must carry a finite numeric ind:lastNumericValue." ;
+    ] ;
+    sh:property [
+        sh:path ind:qualityFlag ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:pattern "^(valid|stale|simulated|suspect|out_of_range)$" ;
+        sh:message "TelemetryEvent ind:qualityFlag must be one of: valid, stale, simulated, suspect, out_of_range." ;
+    ] ;
+    sh:property [
+        sh:path ind:mqttTopic ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[^+#\\s]+$" ;
+        sh:message "If provided, TelemetryEvent ind:mqttTopic must be a concrete topic without wildcards (+ or #)." ;
+    ] .

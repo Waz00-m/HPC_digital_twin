@@ -1,0 +1,273 @@
+name: industrial-twin-engine
+
+# Self-contained 7-Layer Digital Twin Docker Stack strictly inside industrial_twin_engine/
+# All host ports are bound to 127.0.0.1 and offset from the legacy SmartBin stack
+# (UI=8501-8504, MQTT=1885, API=8085, TimescaleDB=5433, GraphDB/Fuseki=3030, Ditto=8095).
+#
+# Quickstart (Core Stack: MQTT + TimescaleDB + GraphDB + API + Live MQTT Listener):
+#   docker compose -f docker/docker-compose.yml up -d --build
+#
+# Full Stack including Eclipse Ditto (Layer 3):
+#   docker compose -f docker/docker-compose.yml --profile ditto up -d --build
+
+services:
+  # Layer 2: MQTT Broker (Eclipse Mosquitto — ~15 MB RAM)
+  ite-mqtt:
+    image: eclipse-mosquitto:2.0
+    restart: unless-stopped
+    mem_limit: 64m
+    ports:
+      - "127.0.0.1:${ITE_MQTT_HOST_PORT:-1885}:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ite_mqtt_data:/mosquitto/data
+
+  # Layer 5a: PostgreSQL + TimescaleDB (Time-Series & Asset Catalog)
+  ite-timescaledb:
+    image: timescale/timescaledb:latest-pg16
+    restart: unless-stopped
+    mem_limit: 384m
+    environment:
+      POSTGRES_DB: ${ITE_PG_DB:-industrial_twins}
+      POSTGRES_USER: ${ITE_PG_USER:-ite_admin}
+      POSTGRES_PASSWORD: ${ITE_PG_PASSWORD:-change_me_local_dev}
+    ports:
+      - "127.0.0.1:${ITE_PG_HOST_PORT:-5433}:5432"
+    volumes:
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ite_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${ITE_PG_USER:-ite_admin} -d ${ITE_PG_DB:-industrial_twins}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Layer 5b: Semantic Triple Store (Apache Jena Fuseki — W3C SPARQL 1.1 Graph Store)
+  ite-graphdb:
+    image: stain/jena-fuseki:5.1.0
+    restart: unless-stopped
+    mem_limit: 384m
+    environment:
+      ADMIN_PASSWORD: ${ITE_GRAPHDB_PASSWORD:-change_me_local_dev}
+      FUSEKI_DATASET_1: industrial_twins
+      JVM_ARGS: "-Xmx256m"
+    ports:
+      - "127.0.0.1:${ITE_GRAPHDB_HOST_PORT:-3030}:3030"
+    volumes:
+      - ite_graphdb_data:/fuseki
+
+  # Layer 4 & 7: Industrial Twin Engine API (OWL + Pellet/HermiT + rdflib + pySHACL + Business Logic)
+  ite-api:
+    image: industrial-twin-engine:local
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    mem_limit: 512m
+    environment:
+      ITE_SQLITE_PATH: /app/.runtime/industrial_twins.sqlite3
+      ITE_MQTT_HOST: ite-mqtt
+      ITE_MQTT_PORT: "1883"
+      ITE_GRAPHDB_URL: http://ite-graphdb:3030/industrial_twins/data
+    ports:
+      - "127.0.0.1:${ITE_API_HOST_PORT:-8085}:8000"
+    volumes:
+      - ite_runtime:/app/.runtime
+      - ite_instances:/app/ontologies/instances
+    depends_on:
+      - ite-mqtt
+      - ite-timescaledb
+      - ite-graphdb
+
+  # Layer 7: Dedicated-Port Streamlit UI Services
+  # (Overview=:8501, Onboarding=:8502, Telemetry=:8503, Operations=:8504)
+  ite-ui:
+    image: industrial-twin-engine:local
+    restart: unless-stopped
+    mem_limit: 384m
+    command: ["streamlit", "run", "streamlit_app/views/overview.py", "--server.address=0.0.0.0", "--server.port=8501", "--client.showSidebarNavigation=false"]
+    environment:
+      ITE_SQLITE_PATH: /app/.runtime/industrial_twins.sqlite3
+      ITE_MQTT_HOST: ite-mqtt
+      ITE_MQTT_PORT: "1883"
+      ITE_OVERVIEW_PORT: "${ITE_OVERVIEW_PORT:-8501}"
+      ITE_ONBOARDING_PORT: "${ITE_ONBOARDING_PORT:-8502}"
+      ITE_TELEMETRY_PORT: "${ITE_TELEMETRY_PORT:-8503}"
+      ITE_OPERATIONS_PORT: "${ITE_OPERATIONS_PORT:-8504}"
+    ports:
+      - "127.0.0.1:${ITE_OVERVIEW_PORT:-8501}:8501"
+    volumes:
+      - ite_runtime:/app/.runtime
+      - ite_instances:/app/ontologies/instances
+    depends_on:
+      - ite-mqtt
+      - ite-api
+
+  ite-ui-onboarding:
+    image: industrial-twin-engine:local
+    restart: unless-stopped
+    mem_limit: 512m
+    command: ["streamlit", "run", "streamlit_app/pages/1_Onboarding_Studio.py", "--server.address=0.0.0.0", "--server.port=8502", "--client.showSidebarNavigation=false"]
+    environment:
+      ITE_SQLITE_PATH: /app/.runtime/industrial_twins.sqlite3
+      ITE_MQTT_HOST: ite-mqtt
+      ITE_MQTT_PORT: "1883"
+      ITE_OVERVIEW_PORT: "${ITE_OVERVIEW_PORT:-8501}"
+      ITE_ONBOARDING_PORT: "${ITE_ONBOARDING_PORT:-8502}"
+      ITE_TELEMETRY_PORT: "${ITE_TELEMETRY_PORT:-8503}"
+      ITE_OPERATIONS_PORT: "${ITE_OPERATIONS_PORT:-8504}"
+    ports:
+      - "127.0.0.1:${ITE_ONBOARDING_PORT:-8502}:8502"
+    volumes:
+      - ite_runtime:/app/.runtime
+      - ite_instances:/app/ontologies/instances
+    depends_on:
+      - ite-mqtt
+      - ite-api
+
+  ite-ui-telemetry:
+    image: industrial-twin-engine:local
+    restart: unless-stopped
+    mem_limit: 384m
+    command: ["streamlit", "run", "streamlit_app/pages/2_Telemetry_Simulator.py", "--server.address=0.0.0.0", "--server.port=8503", "--client.showSidebarNavigation=false"]
+    environment:
+      ITE_SQLITE_PATH: /app/.runtime/industrial_twins.sqlite3
+      ITE_MQTT_HOST: ite-mqtt
+      ITE_MQTT_PORT: "1883"
+      ITE_OVERVIEW_PORT: "${ITE_OVERVIEW_PORT:-8501}"
+      ITE_ONBOARDING_PORT: "${ITE_ONBOARDING_PORT:-8502}"
+      ITE_TELEMETRY_PORT: "${ITE_TELEMETRY_PORT:-8503}"
+      ITE_OPERATIONS_PORT: "${ITE_OPERATIONS_PORT:-8504}"
+    ports:
+      - "127.0.0.1:${ITE_TELEMETRY_PORT:-8503}:8503"
+    volumes:
+      - ite_runtime:/app/.runtime
+      - ite_instances:/app/ontologies/instances
+    depends_on:
+      - ite-mqtt
+      - ite-api
+
+  ite-ui-operations:
+    image: industrial-twin-engine:local
+    restart: unless-stopped
+    mem_limit: 384m
+    command: ["streamlit", "run", "streamlit_app/pages/3_Live_Operations_Dashboard.py", "--server.address=0.0.0.0", "--server.port=8504", "--client.showSidebarNavigation=false"]
+    environment:
+      ITE_SQLITE_PATH: /app/.runtime/industrial_twins.sqlite3
+      ITE_MQTT_HOST: ite-mqtt
+      ITE_MQTT_PORT: "1883"
+      ITE_OVERVIEW_PORT: "${ITE_OVERVIEW_PORT:-8501}"
+      ITE_ONBOARDING_PORT: "${ITE_ONBOARDING_PORT:-8502}"
+      ITE_TELEMETRY_PORT: "${ITE_TELEMETRY_PORT:-8503}"
+      ITE_OPERATIONS_PORT: "${ITE_OPERATIONS_PORT:-8504}"
+    ports:
+      - "127.0.0.1:${ITE_OPERATIONS_PORT:-8504}:8504"
+    volumes:
+      - ite_runtime:/app/.runtime
+      - ite_instances:/app/ontologies/instances
+    depends_on:
+      - ite-mqtt
+      - ite-api
+
+  # Layer 4: Live 24/7 Runtime MQTT Telemetry Listener Daemon (Gate 2 SHACL -> SQL)
+  ite-listener:
+    image: industrial-twin-engine:local
+    restart: unless-stopped
+    mem_limit: 256m
+    command: ["ite-listener", "--mode", "mqtt", "--mqtt-host", "ite-mqtt", "--mqtt-port", "1883", "--db-path", "/app/.runtime/industrial_twins.sqlite3"]
+    environment:
+      ITE_LISTENER_MODE: mqtt
+      ITE_SQLITE_PATH: /app/.runtime/industrial_twins.sqlite3
+      ITE_MQTT_HOST: ite-mqtt
+      ITE_MQTT_PORT: "1883"
+    volumes:
+      - ite_runtime:/app/.runtime
+    depends_on:
+      - ite-mqtt
+      - ite-api
+
+  # ===========================================================================
+  # Optional Layer 3: Eclipse Ditto Full Microservices Stack (`--profile ditto`)
+  # JVM heaps capped (`-Xmx192m`) so it runs safely on 8 GB laptops.
+  # ===========================================================================
+  ite-mongodb:
+    image: mongo:7.0
+    profiles: ["ditto"]
+    restart: unless-stopped
+    mem_limit: 256m
+    command: ["mongod", "--storageEngine", "wiredTiger", "--wiredTigerCacheSizeGB", "0.25", "--noscripting"]
+    volumes:
+      - ite_mongo_data:/data/db
+
+  ite-ditto-policies:
+    image: eclipse/ditto-policies:${DITTO_VERSION:-3.6.0}
+    profiles: ["ditto"]
+    restart: unless-stopped
+    mem_limit: 320m
+    environment:
+      MONGO_DB_HOSTNAME: ite-mongodb
+      BIND_HOSTNAME: 0.0.0.0
+      JAVA_TOOL_OPTIONS: "-Xms64m -Xmx192m"
+    depends_on:
+      - ite-mongodb
+
+  ite-ditto-things:
+    image: eclipse/ditto-things:${DITTO_VERSION:-3.6.0}
+    profiles: ["ditto"]
+    restart: unless-stopped
+    mem_limit: 320m
+    environment:
+      MONGO_DB_HOSTNAME: ite-mongodb
+      BIND_HOSTNAME: 0.0.0.0
+      JAVA_TOOL_OPTIONS: "-Xms64m -Xmx192m"
+    depends_on:
+      - ite-ditto-policies
+
+  ite-ditto-things-search:
+    image: eclipse/ditto-things-search:${DITTO_VERSION:-3.6.0}
+    profiles: ["ditto"]
+    restart: unless-stopped
+    mem_limit: 320m
+    environment:
+      MONGO_DB_HOSTNAME: ite-mongodb
+      BIND_HOSTNAME: 0.0.0.0
+      JAVA_TOOL_OPTIONS: "-Xms64m -Xmx192m"
+    depends_on:
+      - ite-ditto-things
+
+  ite-ditto-connectivity:
+    image: eclipse/ditto-connectivity:${DITTO_VERSION:-3.6.0}
+    profiles: ["ditto"]
+    restart: unless-stopped
+    mem_limit: 320m
+    environment:
+      MONGO_DB_HOSTNAME: ite-mongodb
+      BIND_HOSTNAME: 0.0.0.0
+      JAVA_TOOL_OPTIONS: "-Xms64m -Xmx192m"
+    depends_on:
+      - ite-ditto-things
+
+  ite-ditto-gateway:
+    image: eclipse/ditto-gateway:${DITTO_VERSION:-3.6.0}
+    profiles: ["ditto"]
+    restart: unless-stopped
+    mem_limit: 320m
+    environment:
+      BIND_HOSTNAME: 0.0.0.0
+      JAVA_TOOL_OPTIONS: "-Xms64m -Xmx192m"
+      DITTO_GATEWAY_AUTHENTICATION_DEVOPS_PASSWORD: ${ITE_DITTO_DEVOPS_PASSWORD:-foobar}
+    ports:
+      - "127.0.0.1:${ITE_DITTO_HOST_PORT:-8095}:8080"
+    depends_on:
+      - ite-ditto-policies
+      - ite-ditto-things
+      - ite-ditto-things-search
+      - ite-ditto-connectivity
+
+volumes:
+  ite_mqtt_data:
+  ite_pg_data:
+  ite_graphdb_data:
+  ite_runtime:
+  ite_instances:
+  ite_mongo_data:

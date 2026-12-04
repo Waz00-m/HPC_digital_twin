@@ -1,0 +1,1165 @@
+@prefix ind: <http://industrial-twin.org/ontology/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://industrial-twin.org/ontology/core> a owl:Ontology ;
+    rdfs:label "Universal Industrial Digital Twin Core Ontology (Layer 1)"^^xsd:string ;
+    rdfs:comment "Frozen industry-agnostic OWL 2 DL upper ontology (Layer 1 universal template) built on the 6-level industrial containment ladder (Industry -> Site -> ManufacturingUnit -> Section [recursive] -> Asset [recursive] -> Device [Sensor / Actuator / ControlSystem / EdgeGateway]) together with universal Operational, Material/Storage, Capability, Batch Genealogy, Telemetry, Constraint, Event, and Digital Twin concepts. All industry-specific classes extend this template in Layer 2A without modifying Layer 1."^^xsd:string ;
+    owl:versionInfo "1.0.0"^^xsd:string .
+
+ind:ActuatedAsset a owl:Class ;
+    rdfs:label "Actuated Asset"^^xsd:string ;
+    rdfs:comment "Inferred class: any Asset driven by at least one Actuator."^^xsd:string ;
+    rdfs:subClassOf ind:Asset ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( ind:Asset [ a owl:Restriction ;
+                        owl:onProperty ind:hasActuator ;
+                        owl:someValuesFrom ind:Actuator ] ) ] .
+
+ind:AlertEvent a owl:Class ;
+    rdfs:label "Alert Event"^^xsd:string ;
+    rdfs:comment "Threshold breach or operational warning/alarm event."^^xsd:string ;
+    rdfs:subClassOf ind:Event .
+
+ind:AnomalyEvent a owl:Class ;
+    rdfs:label "Anomaly Event"^^xsd:string ;
+    rdfs:comment "AI/ML or rule-detected deviation from nominal behavior."^^xsd:string ;
+    rdfs:subClassOf ind:Event .
+
+ind:CapacityConstraint a owl:Class ;
+    rdfs:label "Capacity Constraint"^^xsd:string ;
+    rdfs:comment "Maximum or minimum load, volume, throughput, or storage limit."^^xsd:string ;
+    rdfs:subClassOf ind:OperationalConstraint .
+
+ind:CompositeAsset a owl:Class ;
+    rdfs:label "Composite Asset"^^xsd:string ;
+    rdfs:comment "Inferred class: any Asset containing at least one sub-asset via hasComponent."^^xsd:string ;
+    rdfs:subClassOf ind:Asset ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( ind:Asset [ a owl:Restriction ;
+                        owl:onProperty ind:hasComponent ;
+                        owl:someValuesFrom ind:Asset ] ) ] .
+
+ind:ConstrainedAsset a owl:Class ;
+    rdfs:label "Constrained Asset"^^xsd:string ;
+    rdfs:comment "Inferred class: any Asset governed by at least one OperationalConstraint."^^xsd:string ;
+    rdfs:subClassOf ind:Asset ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( ind:Asset [ a owl:Restriction ;
+                        owl:onProperty ind:hasConstraint ;
+                        owl:someValuesFrom ind:OperationalConstraint ] ) ] .
+
+ind:ConsumableMaterial a owl:Class ;
+    rdfs:label "Consumable Material"^^xsd:string ;
+    rdfs:comment "Process or packaging consumables (e.g., packaging film, straps, pallets, lubricants, flux, filters)."^^xsd:string ;
+    rdfs:subClassOf ind:Material .
+
+ind:ControlledAsset a owl:Class ;
+    rdfs:label "Controlled Asset"^^xsd:string ;
+    rdfs:comment "Inferred class: any Asset governed by a closed-loop ControlSystem (e.g., PLC, AGC/AFC)."^^xsd:string ;
+    rdfs:subClassOf ind:Asset ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( ind:Asset [ a owl:Restriction ;
+                        owl:onProperty ind:controlledBy ;
+                        owl:someValuesFrom ind:ControlSystem ] ) ] .
+
+ind:EnergyConstraint a owl:Class ;
+    rdfs:label "Energy Constraint"^^xsd:string ;
+    rdfs:comment "Power demand cap or energy efficiency target."^^xsd:string ;
+    rdfs:subClassOf ind:OperationalConstraint .
+
+ind:EnvironmentalConstraint a owl:Class ;
+    rdfs:label "Environmental Constraint"^^xsd:string ;
+    rdfs:comment "Emissions, ambient, noise, waste, or environmental compliance limit."^^xsd:string ;
+    rdfs:subClassOf ind:OperationalConstraint .
+
+ind:Equipment a owl:Class ;
+    rdfs:label "Equipment"^^xsd:string ;
+    rdfs:comment "Production, transformation, or processing machinery (e.g., furnace, rolling mill, casting machine, press, reactor, CNC, turbine)."^^xsd:string ;
+    rdfs:subClassOf ind:Asset .
+
+ind:FinishedProduct a owl:Class ;
+    rdfs:label "Finished Product"^^xsd:string ;
+    rdfs:comment "Completed sellable product or final packaged assembly."^^xsd:string ;
+    rdfs:subClassOf ind:Material .
+
+ind:HTTPWebhookEndpoint a owl:Class ;
+    rdfs:label "HTTP Webhook Endpoint"^^xsd:string ;
+    rdfs:comment "REST/HTTP telemetry or event webhook endpoint."^^xsd:string ;
+    rdfs:subClassOf ind:TelemetryEndpoint .
+
+ind:LogisticsProcess a owl:Class ;
+    rdfs:label "Logistics Process"^^xsd:string ;
+    rdfs:comment "Material transport, storage, picking, packaging, or dispatch process."^^xsd:string ;
+    rdfs:subClassOf ind:Process .
+
+ind:MQTTEndpoint a owl:Class ;
+    rdfs:label "MQTT Endpoint"^^xsd:string ;
+    rdfs:comment "Concrete MQTT topic and broker endpoint for live telemetry/commands."^^xsd:string ;
+    rdfs:subClassOf ind:TelemetryEndpoint .
+
+ind:MaintenanceEvent a owl:Class ;
+    rdfs:label "Maintenance Event"^^xsd:string ;
+    rdfs:comment "Recorded inspection, repair, calibration, or part replacement."^^xsd:string ;
+    rdfs:subClassOf ind:Event .
+
+ind:MaintenanceProcess a owl:Class ;
+    rdfs:label "Maintenance Process"^^xsd:string ;
+    rdfs:comment "Preventive, predictive, or corrective maintenance activity."^^xsd:string ;
+    rdfs:subClassOf ind:Process .
+
+ind:MaterialHandlingAsset a owl:Class ;
+    rdfs:label "Material Handling Asset"^^xsd:string ;
+    rdfs:comment "Asset that moves materials or workpieces (e.g., crane, conveyor, forklift, AGV, hoist, spooler)."^^xsd:string ;
+    rdfs:subClassOf ind:Asset .
+
+ind:ModbusEndpoint a owl:Class ;
+    rdfs:label "Modbus Endpoint"^^xsd:string ;
+    rdfs:comment "Modbus TCP/RTU register binding."^^xsd:string ;
+    rdfs:subClassOf ind:TelemetryEndpoint .
+
+ind:OPCUAEndpoint a owl:Class ;
+    rdfs:label "OPC-UA Endpoint"^^xsd:string ;
+    rdfs:comment "OPC-UA server and NodeId binding."^^xsd:string ;
+    rdfs:subClassOf ind:TelemetryEndpoint .
+
+ind:ProductionProcess a owl:Class ;
+    rdfs:label "Production Process"^^xsd:string ;
+    rdfs:comment "Value-adding transformation, melting, rolling, machining, or assembly process."^^xsd:string ;
+    rdfs:subClassOf ind:Process .
+
+ind:QualityConstraint a owl:Class ;
+    rdfs:label "Quality Constraint"^^xsd:string ;
+    rdfs:comment "Process or product tolerance required to meet quality specification."^^xsd:string ;
+    rdfs:subClassOf ind:OperationalConstraint .
+
+ind:QualityInspection a owl:Class ;
+    rdfs:label "Quality Inspection"^^xsd:string ;
+    rdfs:comment "Measurement, laboratory testing, or compliance verification activity."^^xsd:string ;
+    rdfs:subClassOf ind:Process .
+
+ind:RawMaterial a owl:Class ;
+    rdfs:label "Raw Material"^^xsd:string ;
+    rdfs:comment "Unprocessed input feedstock, alloy, ore, or chemical precursor."^^xsd:string ;
+    rdfs:subClassOf ind:Material .
+
+ind:SafetyAsset a owl:Class ;
+    rdfs:label "Safety Asset"^^xsd:string ;
+    rdfs:comment "Industrial safety or environmental protection equipment (e.g., emergency interlock, fire suppression, gas scrubber)."^^xsd:string ;
+    rdfs:subClassOf ind:Asset .
+
+ind:SafetyConstraint a owl:Class ;
+    rdfs:label "Safety Constraint"^^xsd:string ;
+    rdfs:comment "Safety limit whose breach requires immediate intervention or interlock trip."^^xsd:string ;
+    rdfs:subClassOf ind:OperationalConstraint .
+
+ind:ScrapMaterial a owl:Class ;
+    rdfs:label "Scrap Material"^^xsd:string ;
+    rdfs:comment "Recyclable scrap, trimmings, runner/riser metal, or rejected material."^^xsd:string ;
+    rdfs:subClassOf ind:Material .
+
+ind:SmartAsset a owl:Class ;
+    rdfs:label "Smart Asset"^^xsd:string ;
+    rdfs:comment "Inferred intersection class (MonitoredAsset and ConnectedAsset): any Asset that has both a Sensor and a TelemetryEndpoint."^^xsd:string ;
+    rdfs:subClassOf ind:Asset ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( ind:MonitoredAsset ind:ConnectedAsset ) ] .
+
+ind:StorageUnit a owl:Class ;
+    rdfs:label "Storage Unit"^^xsd:string ;
+    rdfs:comment "Physical container or buffer holding materials/batches (e.g., smart bin, scrap bin, consumable bin, silo, tank, hopper, rack, ladle)."^^xsd:string ;
+    rdfs:subClassOf ind:Asset .
+
+ind:TelemetryEnabledSensor a owl:Class ;
+    rdfs:label "Telemetry-Enabled Sensor"^^xsd:string ;
+    rdfs:comment "Inferred class: any Sensor bound to a TelemetryEndpoint."^^xsd:string ;
+    rdfs:subClassOf ind:Sensor ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( ind:Sensor [ a owl:Restriction ;
+                        owl:onProperty ind:hasEndpoint ;
+                        owl:someValuesFrom ind:TelemetryEndpoint ] ) ] .
+
+ind:TelemetryEvent a owl:Class ;
+    rdfs:label "Telemetry Event"^^xsd:string ;
+    rdfs:comment "Periodic or change-driven sensor observation event."^^xsd:string ;
+    rdfs:subClassOf ind:Event .
+
+ind:TwinReadyAsset a owl:Class ;
+    rdfs:label "Twin-Ready Asset"^^xsd:string ;
+    rdfs:comment "Inferred class: any Asset linked to Digital Twin (Ditto) TwinMetadata."^^xsd:string ;
+    rdfs:subClassOf ind:Asset ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( ind:Asset [ a owl:Restriction ;
+                        owl:onProperty ind:hasTwinMetadata ;
+                        owl:someValuesFrom ind:TwinMetadata ] ) ] .
+
+ind:UtilityResource a owl:Class ;
+    rdfs:label "Utility Resource"^^xsd:string ;
+    rdfs:comment "Consumed energy or utility medium (electricity, natural gas, compressed air, steam, cooling water)."^^xsd:string ;
+    rdfs:subClassOf ind:Material .
+
+ind:UtilitySystem a owl:Class ;
+    rdfs:label "Utility System"^^xsd:string ;
+    rdfs:comment "Plant-supporting infrastructure (e.g., transformer, cooling tower, compressor, boiler, HVAC, water treatment, dust collector)."^^xsd:string ;
+    rdfs:subClassOf ind:Asset .
+
+ind:WasteManagementProcess a owl:Class ;
+    rdfs:label "Waste Management Process"^^xsd:string ;
+    rdfs:comment "Scrap collection, recycling, segregation, or waste/effluent handling process."^^xsd:string ;
+    rdfs:subClassOf ind:Process .
+
+ind:WorkInProgress a owl:Class ;
+    rdfs:label "Work In Progress"^^xsd:string ;
+    rdfs:comment "Partially processed intermediate material (e.g., molten metal, ingot, coil, sub-assembly)."^^xsd:string ;
+    rdfs:subClassOf ind:Material .
+
+ind:alertThresholdPercent a owl:DatatypeProperty ;
+    rdfs:label "alert threshold (%)"^^xsd:string ;
+    rdfs:comment "Percentage of rated capacity (0-100) triggering an alert."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range xsd:decimal .
+
+ind:assetTag a owl:DatatypeProperty ;
+    rdfs:label "asset tag"^^xsd:string ;
+    rdfs:comment "Plant P&ID or ERP asset tag code."^^xsd:string ;
+    rdfs:domain ind:PhysicalEntity ;
+    rdfs:range xsd:string .
+
+ind:assignedToAsset a owl:ObjectProperty ;
+    rdfs:label "assigned to asset"^^xsd:string ;
+    rdfs:comment "Links a WorkOrder to the target Asset."^^xsd:string ;
+    rdfs:domain ind:WorkOrder ;
+    rdfs:range ind:Asset .
+
+ind:batchCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "batch code"^^xsd:string ;
+    rdfs:comment "Unique lot, melt, heat, or coil identifier."^^xsd:string ;
+    rdfs:domain ind:Batch ;
+    rdfs:range xsd:string .
+
+ind:brokerUrl a owl:DatatypeProperty ;
+    rdfs:label "broker URL"^^xsd:string ;
+    rdfs:comment "Telemetry broker or server URL (e.g., mqtt://broker:1883)."^^xsd:string ;
+    rdfs:domain ind:TelemetryEndpoint ;
+    rdfs:range xsd:string .
+
+ind:capacityUnit a owl:DatatypeProperty ;
+    rdfs:label "capacity unit"^^xsd:string ;
+    rdfs:comment "Engineering unit for ratedCapacity (e.g., kg, ton, L, units/hr)."^^xsd:string ;
+    rdfs:domain ind:Asset ;
+    rdfs:range xsd:string .
+
+ind:connectedTo a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "connected to"^^xsd:string ;
+    rdfs:comment "Symmetric physical, electrical, piping, or network connection between two Assets."^^xsd:string ;
+    rdfs:domain ind:Asset ;
+    rdfs:range ind:Asset .
+
+ind:consumesMaterial a owl:ObjectProperty ;
+    rdfs:label "consumes material"^^xsd:string ;
+    rdfs:comment "Links a Process or Asset to an input Material or UtilityResource."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range ind:Material .
+
+ind:criticalThreshold a owl:DatatypeProperty ;
+    rdfs:label "critical threshold"^^xsd:string ;
+    rdfs:comment "Numeric value triggering a critical alarm."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range xsd:decimal .
+
+ind:criticalityLevel a owl:DatatypeProperty ;
+    rdfs:label "criticality level"^^xsd:string ;
+    rdfs:comment "Operational criticality tier (low, medium, high, critical)."^^xsd:string ;
+    rdfs:domain ind:PhysicalEntity ;
+    rdfs:range xsd:string .
+
+ind:customTags a owl:DatatypeProperty ;
+    rdfs:label "custom tags"^^xsd:string ;
+    rdfs:comment "Optional comma-separated metadata tags for filtering without schema edits."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range xsd:string .
+
+ind:derivedFromBatch a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "derived from batch"^^xsd:string ;
+    rdfs:comment "Transitive lot/batch genealogy link tracing downstream coils/parts back to upstream melts/raw lots."^^xsd:string ;
+    rdfs:domain ind:Batch ;
+    rdfs:range ind:Batch .
+
+ind:description a owl:DatatypeProperty ;
+    rdfs:label "description"^^xsd:string ;
+    rdfs:comment "Free-text engineering or operational description."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range xsd:string .
+
+ind:displayName a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "display name"^^xsd:string ;
+    rdfs:comment "Human-readable name shown in dashboards and reports."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range xsd:string .
+
+ind:dittoNamespace a owl:DatatypeProperty ;
+    rdfs:label "Ditto namespace"^^xsd:string ;
+    rdfs:comment "Eclipse Ditto namespace for grouping twins."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range xsd:string .
+
+ind:dittoPolicyId a owl:DatatypeProperty ;
+    rdfs:label "Ditto policy ID"^^xsd:string ;
+    rdfs:comment "Eclipse Ditto access control policy identifier."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range xsd:string .
+
+ind:dittoThingId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "Ditto Thing ID"^^xsd:string ;
+    rdfs:comment "Canonical Eclipse Ditto Thing identifier (<namespace>:<entityId>)."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range xsd:string .
+
+ind:entityId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "entity ID"^^xsd:string ;
+    rdfs:comment "Unique stable business identifier (used for Thing IDs, URLs, and MQTT paths)."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range xsd:string .
+
+ind:floorAreaSqm a owl:DatatypeProperty ;
+    rdfs:label "floor area (sqm)"^^xsd:string ;
+    rdfs:comment "Usable floor area in square meters."^^xsd:string ;
+    rdfs:domain ind:StructuralHierarchyEntity ;
+    rdfs:range xsd:decimal .
+
+ind:hasOperationalState a owl:ObjectProperty ;
+    rdfs:label "has operational state"^^xsd:string ;
+    rdfs:comment "Links an Asset or Device to its current or nominal OperationalState."^^xsd:string ;
+    rdfs:domain ind:PhysicalEntity ;
+    rdfs:range ind:OperationalState .
+
+ind:hasSimulationModel a owl:ObjectProperty ;
+    rdfs:label "has simulation model"^^xsd:string ;
+    rdfs:comment "Links an Asset, Section, or Process to a registered Business Logic / HPC SimulationModel."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range ind:SimulationModel .
+
+ind:hasUnit a owl:ObjectProperty ;
+    rdfs:label "has unit"^^xsd:string ;
+    rdfs:comment "Links a Sensor or OperationalConstraint to its MeasurementUnit."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range ind:MeasurementUnit .
+
+ind:installDate a owl:DatatypeProperty ;
+    rdfs:label "install date"^^xsd:string ;
+    rdfs:comment "ISO-8601 installation or commissioning date."^^xsd:string ;
+    rdfs:domain ind:PhysicalEntity ;
+    rdfs:range xsd:string .
+
+ind:isSynthetic a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "is synthetic"^^xsd:string ;
+    rdfs:comment "True when the record is generated for simulation or scale benchmarking."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range xsd:boolean .
+
+ind:lastMaintenanceAt a owl:DatatypeProperty ;
+    rdfs:label "last maintenance at"^^xsd:string ;
+    rdfs:comment "ISO-8601 timestamp of the last maintenance action."^^xsd:string ;
+    rdfs:domain ind:PhysicalEntity ;
+    rdfs:range xsd:string .
+
+ind:lastNumericValue a owl:DatatypeProperty ;
+    rdfs:label "last numeric value"^^xsd:string ;
+    rdfs:comment "Most recent observed numeric reading (snapshot export only)."^^xsd:string ;
+    rdfs:domain ind:PhysicalEntity ;
+    rdfs:range xsd:decimal .
+
+ind:lastReadingAt a owl:DatatypeProperty ;
+    rdfs:label "last reading at"^^xsd:string ;
+    rdfs:comment "ISO-8601 UTC timestamp of the last observed reading."^^xsd:string ;
+    rdfs:domain ind:PhysicalEntity ;
+    rdfs:range xsd:string .
+
+ind:latitude a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "latitude"^^xsd:string ;
+    rdfs:comment "WGS84 geographic latitude in decimal degrees."^^xsd:string ;
+    rdfs:domain ind:StructuralHierarchyEntity ;
+    rdfs:range xsd:decimal .
+
+ind:lifecyclePhase a owl:DatatypeProperty ;
+    rdfs:label "lifecycle phase"^^xsd:string ;
+    rdfs:comment "Asset lifecycle stage (commissioned, operational, degraded, decommissioned)."^^xsd:string ;
+    rdfs:domain ind:PhysicalEntity ;
+    rdfs:range xsd:string .
+
+ind:longitude a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "longitude"^^xsd:string ;
+    rdfs:comment "WGS84 geographic longitude in decimal degrees."^^xsd:string ;
+    rdfs:domain ind:StructuralHierarchyEntity ;
+    rdfs:range xsd:decimal .
+
+ind:manufacturer a owl:DatatypeProperty ;
+    rdfs:label "manufacturer"^^xsd:string ;
+    rdfs:comment "Equipment or device manufacturer/OEM."^^xsd:string ;
+    rdfs:domain ind:PhysicalEntity ;
+    rdfs:range xsd:string .
+
+ind:maxSafeValue a owl:DatatypeProperty ;
+    rdfs:label "max safe value"^^xsd:string ;
+    rdfs:comment "Upper safe operating limit."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range xsd:decimal .
+
+ind:minSafeValue a owl:DatatypeProperty ;
+    rdfs:label "min safe value"^^xsd:string ;
+    rdfs:comment "Lower safe operating limit."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range xsd:decimal .
+
+ind:modelIdentifier a owl:DatatypeProperty ;
+    rdfs:label "model identifier"^^xsd:string ;
+    rdfs:comment "Registered identifier of a Business Logic / Simulation model (19-model catalog)."^^xsd:string ;
+    rdfs:domain ind:SimulationModel ;
+    rdfs:range xsd:string .
+
+ind:modelNumber a owl:DatatypeProperty ;
+    rdfs:label "model number"^^xsd:string ;
+    rdfs:comment "Equipment or device catalog model identifier."^^xsd:string ;
+    rdfs:domain ind:PhysicalEntity ;
+    rdfs:range xsd:string .
+
+ind:modelVersion a owl:DatatypeProperty ;
+    rdfs:label "model version"^^xsd:string ;
+    rdfs:comment "Semantic version of the bound SimulationModel."^^xsd:string ;
+    rdfs:domain ind:SimulationModel ;
+    rdfs:range xsd:string .
+
+ind:mqttTopic a owl:DatatypeProperty ;
+    rdfs:label "MQTT topic"^^xsd:string ;
+    rdfs:comment "Concrete MQTT publish/subscribe topic without wildcards (+ or #)."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range xsd:string .
+
+ind:nextMaintenanceDueAt a owl:DatatypeProperty ;
+    rdfs:label "next maintenance due at"^^xsd:string ;
+    rdfs:comment "ISO-8601 timestamp of the next scheduled maintenance."^^xsd:string ;
+    rdfs:domain ind:PhysicalEntity ;
+    rdfs:range xsd:string .
+
+ind:nominalCycleTimeSec a owl:DatatypeProperty ;
+    rdfs:label "nominal cycle time (s)"^^xsd:string ;
+    rdfs:comment "Expected standard cycle time in seconds."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range xsd:decimal .
+
+ind:observesProperty a owl:ObjectProperty ;
+    rdfs:label "observes property"^^xsd:string ;
+    rdfs:comment "Links a Sensor to the ObservableProperty it measures."^^xsd:string ;
+    rdfs:domain ind:Sensor ;
+    rdfs:range ind:ObservableProperty .
+
+ind:ontologyVersion a owl:DatatypeProperty ;
+    rdfs:label "ontology version"^^xsd:string ;
+    rdfs:comment "Semantic schema version string."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range xsd:string .
+
+ind:operatesInIndustry a owl:ObjectProperty ;
+    rdfs:label "operates in industry"^^xsd:string ;
+    rdfs:comment "Links an Organization to an Industry sector."^^xsd:string ;
+    rdfs:domain ind:Organization ;
+    rdfs:range ind:Industry .
+
+ind:operationalStatus a owl:DatatypeProperty ;
+    rdfs:label "operational status"^^xsd:string ;
+    rdfs:comment "Current or default textual operating status (active, standby, maintenance, fault)."^^xsd:string ;
+    rdfs:domain ind:PhysicalEntity ;
+    rdfs:range xsd:string .
+
+ind:payloadFormat a owl:DatatypeProperty ;
+    rdfs:label "payload format"^^xsd:string ;
+    rdfs:comment "Expected telemetry payload format (json, numeric, sparkplug-b)."^^xsd:string ;
+    rdfs:domain ind:TelemetryEndpoint ;
+    rdfs:range xsd:string .
+
+ind:processesBatch a owl:ObjectProperty ;
+    rdfs:label "processes batch"^^xsd:string ;
+    rdfs:comment "Links an Asset or Process to a traceable Batch being processed."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range ind:Batch .
+
+ind:producesMaterial a owl:ObjectProperty ;
+    rdfs:label "produces material"^^xsd:string ;
+    rdfs:comment "Links a Process or Asset to an output Material."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range ind:Material .
+
+ind:protocol a owl:DatatypeProperty ;
+    rdfs:label "protocol"^^xsd:string ;
+    rdfs:comment "Transport protocol identifier (MQTT, OPC-UA, Modbus, HTTP)."^^xsd:string ;
+    rdfs:domain ind:TelemetryEndpoint ;
+    rdfs:range xsd:string .
+
+ind:qosLevel a owl:DatatypeProperty ;
+    rdfs:label "MQTT QoS level"^^xsd:string ;
+    rdfs:comment "MQTT Quality of Service level (0, 1, or 2)."^^xsd:string ;
+    rdfs:domain ind:TelemetryEndpoint ;
+    rdfs:range xsd:integer .
+
+ind:qualityFlag a owl:DatatypeProperty ;
+    rdfs:label "quality flag"^^xsd:string ;
+    rdfs:comment "Data quality status (valid, stale, out_of_range, missing)."^^xsd:string ;
+    rdfs:domain ind:PhysicalEntity ;
+    rdfs:range xsd:string .
+
+ind:quantityUnit a owl:DatatypeProperty ;
+    rdfs:label "quantity unit"^^xsd:string ;
+    rdfs:comment "Unit for quantityValue (e.g., kg, ton, pcs, m)."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range xsd:string .
+
+ind:quantityValue a owl:DatatypeProperty ;
+    rdfs:label "quantity value"^^xsd:string ;
+    rdfs:comment "Numeric quantity for a Material, Batch, or WorkOrder."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range xsd:decimal .
+
+ind:ratedCapacity a owl:DatatypeProperty ;
+    rdfs:label "rated capacity"^^xsd:string ;
+    rdfs:comment "Configured maximum operating capacity (weight, volume, throughput, or energy)."^^xsd:string ;
+    rdfs:domain ind:Asset ;
+    rdfs:range xsd:decimal .
+
+ind:ratedPowerKw a owl:DatatypeProperty ;
+    rdfs:label "rated power (kW)"^^xsd:string ;
+    rdfs:comment "Nominal electrical power rating in kilowatts."^^xsd:string ;
+    rdfs:domain ind:Asset ;
+    rdfs:range xsd:decimal .
+
+ind:responsibleFor a owl:ObjectProperty ;
+    rdfs:label "responsible for"^^xsd:string ;
+    rdfs:comment "Links a PersonnelRole to a Section, Asset, or Process it oversees."^^xsd:string ;
+    rdfs:domain ind:PersonnelRole ;
+    rdfs:range ind:IndustrialEntity .
+
+ind:samplingIntervalSec a owl:DatatypeProperty ;
+    rdfs:label "sampling interval (s)"^^xsd:string ;
+    rdfs:comment "Nominal telemetry acquisition or publish interval in seconds."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range xsd:decimal .
+
+ind:serialNumber a owl:DatatypeProperty ;
+    rdfs:label "serial number"^^xsd:string ;
+    rdfs:comment "OEM hardware serial number."^^xsd:string ;
+    rdfs:domain ind:PhysicalEntity ;
+    rdfs:range xsd:string .
+
+ind:siteAddress a owl:DatatypeProperty ;
+    rdfs:label "site address"^^xsd:string ;
+    rdfs:comment "Postal or campus address of a Site."^^xsd:string ;
+    rdfs:domain ind:Site ;
+    rdfs:range xsd:string .
+
+ind:sourceRecordId a owl:DatatypeProperty ;
+    rdfs:label "source record ID"^^xsd:string ;
+    rdfs:comment "Row ID or external key in the source system for traceability."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range xsd:string .
+
+ind:sourceSystem a owl:DatatypeProperty ;
+    rdfs:label "source system"^^xsd:string ;
+    rdfs:comment "Originating data source (e.g., Excel, SAP, ERP, SCADA, MES)."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range xsd:string .
+
+ind:targetSetpoint a owl:DatatypeProperty ;
+    rdfs:label "target setpoint"^^xsd:string ;
+    rdfs:comment "Desired nominal operating target value."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range xsd:decimal .
+
+ind:timezone a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "timezone"^^xsd:string ;
+    rdfs:comment "IANA timezone identifier (e.g., Asia/Kolkata, UTC)."^^xsd:string ;
+    rdfs:domain ind:Site ;
+    rdfs:range xsd:string .
+
+ind:unitSymbol a owl:DatatypeProperty ;
+    rdfs:label "unit symbol"^^xsd:string ;
+    rdfs:comment "Standard engineering unit symbol (e.g., °C, kg, mm, bar, kW)."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range xsd:string .
+
+ind:warningThreshold a owl:DatatypeProperty ;
+    rdfs:label "warning threshold"^^xsd:string ;
+    rdfs:comment "Numeric value triggering a warning/attention state."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range xsd:decimal .
+
+ind:ConnectedAsset a owl:Class ;
+    rdfs:label "Connected Asset"^^xsd:string ;
+    rdfs:comment "Inferred class: any Asset directly bound to a TelemetryEndpoint."^^xsd:string ;
+    rdfs:subClassOf ind:Asset ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( ind:Asset [ a owl:Restriction ;
+                        owl:onProperty ind:hasEndpoint ;
+                        owl:someValuesFrom ind:TelemetryEndpoint ] ) ] .
+
+ind:MonitoredAsset a owl:Class ;
+    rdfs:label "Monitored Asset"^^xsd:string ;
+    rdfs:comment "Inferred class: any Asset monitored by at least one Sensor."^^xsd:string ;
+    rdfs:subClassOf ind:Asset ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( ind:Asset [ a owl:Restriction ;
+                        owl:onProperty ind:hasSensor ;
+                        owl:someValuesFrom ind:Sensor ] ) ] .
+
+ind:actuatesAsset a owl:ObjectProperty ;
+    rdfs:label "actuates asset"^^xsd:string ;
+    rdfs:comment "Links an Actuator to the Asset it drives."^^xsd:string ;
+    rdfs:domain ind:Actuator ;
+    rdfs:range ind:Asset ;
+    rdfs:subPropertyOf ind:attachedToAsset ;
+    owl:inverseOf ind:hasActuator .
+
+ind:batchStoredIn a owl:ObjectProperty ;
+    rdfs:label "batch stored in"^^xsd:string ;
+    rdfs:comment "Inverse of storesBatch."^^xsd:string ;
+    rdfs:domain ind:Batch ;
+    rdfs:range ind:IndustrialEntity ;
+    owl:inverseOf ind:storesBatch .
+
+ind:belongsToIndustry a owl:ObjectProperty ;
+    rdfs:label "belongs to industry"^^xsd:string ;
+    rdfs:comment "Links a Site to its parent Industry vertical."^^xsd:string ;
+    rdfs:domain ind:Site ;
+    rdfs:range ind:Industry ;
+    rdfs:subPropertyOf ind:locatedIn ;
+    owl:inverseOf ind:hasSite .
+
+ind:capabilityOf a owl:ObjectProperty ;
+    rdfs:label "capability of"^^xsd:string ;
+    rdfs:comment "Inverse of hasCapability."^^xsd:string ;
+    rdfs:domain ind:Capability ;
+    rdfs:range ind:PhysicalEntity ;
+    owl:inverseOf ind:hasCapability .
+
+ind:constrainsEntity a owl:ObjectProperty ;
+    rdfs:label "constrains entity"^^xsd:string ;
+    rdfs:comment "Inverse of hasConstraint."^^xsd:string ;
+    rdfs:domain ind:OperationalConstraint ;
+    rdfs:range ind:IndustrialEntity ;
+    owl:inverseOf ind:hasConstraint .
+
+ind:controlsAsset a owl:ObjectProperty ;
+    rdfs:label "controls asset"^^xsd:string ;
+    rdfs:comment "Links a ControlSystem (e.g., PLC, AGC/AFC, PID loop) to the Asset it governs."^^xsd:string ;
+    rdfs:domain ind:ControlSystem ;
+    rdfs:range ind:Asset ;
+    rdfs:subPropertyOf ind:attachedToAsset ;
+    owl:inverseOf ind:controlledBy .
+
+ind:controlsSection a owl:ObjectProperty ;
+    rdfs:label "controls section"^^xsd:string ;
+    rdfs:comment "Links a line/zone ControlSystem (e.g., DCS, SCADA controller) to the Section it governs."^^xsd:string ;
+    rdfs:domain ind:ControlSystem ;
+    rdfs:range ind:Section ;
+    rdfs:subPropertyOf ind:locatedInSection ;
+    owl:inverseOf ind:sectionControlledBy .
+
+ind:endpointOf a owl:ObjectProperty ;
+    rdfs:label "endpoint of"^^xsd:string ;
+    rdfs:comment "Inverse of hasEndpoint."^^xsd:string ;
+    rdfs:domain ind:TelemetryEndpoint ;
+    rdfs:range ind:PhysicalEntity ;
+    owl:inverseOf ind:hasEndpoint .
+
+ind:eventForEntity a owl:ObjectProperty ;
+    rdfs:label "event for entity"^^xsd:string ;
+    rdfs:comment "Inverse of generatesEvent."^^xsd:string ;
+    rdfs:domain ind:Event ;
+    rdfs:range ind:IndustrialEntity ;
+    owl:inverseOf ind:generatesEvent .
+
+ind:executedByEntity a owl:ObjectProperty ;
+    rdfs:label "executed by entity"^^xsd:string ;
+    rdfs:comment "Links a Process to the Asset or Section executing it."^^xsd:string ;
+    rdfs:domain ind:Process ;
+    rdfs:range ind:IndustrialEntity ;
+    owl:inverseOf ind:executesProcess .
+
+ind:executesProcess a owl:ObjectProperty ;
+    rdfs:label "executes process"^^xsd:string ;
+    rdfs:comment "Links an Asset or Section to an industrial Process performed there."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range ind:Process ;
+    owl:inverseOf ind:executedByEntity .
+
+ind:fedBy a owl:ObjectProperty ;
+    rdfs:label "fed by"^^xsd:string ;
+    rdfs:comment "Inverse of feedsInto: links a downstream Asset to its upstream feeder Asset."^^xsd:string ;
+    rdfs:domain ind:Asset ;
+    rdfs:range ind:Asset ;
+    owl:inverseOf ind:feedsInto .
+
+ind:feedsInto a owl:ObjectProperty ;
+    rdfs:label "feeds into"^^xsd:string ;
+    rdfs:comment "Directional material, thermal, or workflow transfer from one Asset to the next downstream Asset."^^xsd:string ;
+    rdfs:domain ind:Asset ;
+    rdfs:range ind:Asset ;
+    owl:inverseOf ind:fedBy .
+
+ind:generatesEvent a owl:ObjectProperty ;
+    rdfs:label "generates event"^^xsd:string ;
+    rdfs:comment "Links an Asset, Device, or Section to a runtime Event it emitted."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range ind:Event ;
+    owl:inverseOf ind:eventForEntity .
+
+ind:hasCapability a owl:ObjectProperty ;
+    rdfs:label "has capability"^^xsd:string ;
+    rdfs:comment "Links an Asset or Device to an operational Capability it provides."^^xsd:string ;
+    rdfs:domain ind:PhysicalEntity ;
+    rdfs:range ind:Capability ;
+    owl:inverseOf ind:capabilityOf .
+
+ind:hasManufacturingUnit a owl:ObjectProperty ;
+    rdfs:label "has manufacturing unit"^^xsd:string ;
+    rdfs:comment "Links a Site to a ManufacturingUnit located on it."^^xsd:string ;
+    rdfs:domain ind:Site ;
+    rdfs:range ind:ManufacturingUnit ;
+    rdfs:subPropertyOf ind:contains ;
+    owl:inverseOf ind:partOfSite .
+
+ind:hasSection a owl:ObjectProperty ;
+    rdfs:label "has section"^^xsd:string ;
+    rdfs:comment "Links a ManufacturingUnit to a Section inside it."^^xsd:string ;
+    rdfs:domain ind:ManufacturingUnit ;
+    rdfs:range ind:Section ;
+    rdfs:subPropertyOf ind:contains ;
+    owl:inverseOf ind:partOfUnit .
+
+ind:hasSite a owl:ObjectProperty ;
+    rdfs:label "has site"^^xsd:string ;
+    rdfs:comment "Links an Industry vertical to a Site operating within it."^^xsd:string ;
+    rdfs:domain ind:Industry ;
+    rdfs:range ind:Site ;
+    rdfs:subPropertyOf ind:contains ;
+    owl:inverseOf ind:belongsToIndustry .
+
+ind:hasSubSection a owl:ObjectProperty ;
+    rdfs:label "has sub-section"^^xsd:string ;
+    rdfs:comment "Links a parent Section to a nested Sub-Section inside it."^^xsd:string ;
+    rdfs:domain ind:Section ;
+    rdfs:range ind:Section ;
+    rdfs:subPropertyOf ind:contains ;
+    owl:inverseOf ind:partOfSection .
+
+ind:hasTwinMetadata a owl:ObjectProperty ;
+    rdfs:label "has twin metadata"^^xsd:string ;
+    rdfs:comment "Links an IndustrialEntity to its Digital Twin (Eclipse Ditto) synchronization descriptor."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range ind:TwinMetadata .
+
+ind:managedByGateway a owl:ObjectProperty ;
+    rdfs:label "managed by gateway"^^xsd:string ;
+    rdfs:comment "Links a Device or Asset to its EdgeGateway."^^xsd:string ;
+    rdfs:domain ind:PhysicalEntity ;
+    rdfs:range ind:EdgeGateway ;
+    owl:inverseOf ind:managesDevice .
+
+ind:managesDevice a owl:ObjectProperty ;
+    rdfs:label "manages device"^^xsd:string ;
+    rdfs:comment "Links an EdgeGateway to the devices or assets it aggregates."^^xsd:string ;
+    rdfs:domain ind:EdgeGateway ;
+    rdfs:range ind:PhysicalEntity ;
+    owl:inverseOf ind:managedByGateway .
+
+ind:monitoredBySensor a owl:ObjectProperty ;
+    rdfs:label "monitored by sensor"^^xsd:string ;
+    rdfs:comment "Links a Section to an area/environmental Sensor monitoring it."^^xsd:string ;
+    rdfs:domain ind:Section ;
+    rdfs:range ind:Sensor ;
+    rdfs:subPropertyOf ind:hasAsset ;
+    owl:inverseOf ind:monitorsSection .
+
+ind:monitorsAsset a owl:ObjectProperty ;
+    rdfs:label "monitors asset"^^xsd:string ;
+    rdfs:comment "Links a Sensor to the specific Asset it monitors."^^xsd:string ;
+    rdfs:domain ind:Sensor ;
+    rdfs:range ind:Asset ;
+    rdfs:subPropertyOf ind:attachedToAsset,
+        ind:monitors ;
+    owl:inverseOf ind:hasSensor .
+
+ind:monitorsSection a owl:ObjectProperty ;
+    rdfs:label "monitors section"^^xsd:string ;
+    rdfs:comment "Links an ambient/area Sensor to the Section or zone it monitors."^^xsd:string ;
+    rdfs:domain ind:Sensor ;
+    rdfs:range ind:Section ;
+    rdfs:subPropertyOf ind:locatedInSection,
+        ind:monitors ;
+    owl:inverseOf ind:monitoredBySensor .
+
+ind:operatedBy a owl:ObjectProperty ;
+    rdfs:label "operated by"^^xsd:string ;
+    rdfs:comment "Links a Site to the Organization/Enterprise that operates it."^^xsd:string ;
+    rdfs:domain ind:Site ;
+    rdfs:range ind:Organization ;
+    owl:inverseOf ind:operatesSite .
+
+ind:operatesSite a owl:ObjectProperty ;
+    rdfs:label "operates site"^^xsd:string ;
+    rdfs:comment "Links an Organization to a Site it operates."^^xsd:string ;
+    rdfs:domain ind:Organization ;
+    rdfs:range ind:Site ;
+    owl:inverseOf ind:operatedBy .
+
+ind:partOfAsset a owl:ObjectProperty ;
+    rdfs:label "part of asset"^^xsd:string ;
+    rdfs:comment "Links a sub-asset or sub-assembly to its parent composite Asset."^^xsd:string ;
+    rdfs:domain ind:Asset ;
+    rdfs:range ind:Asset ;
+    rdfs:subPropertyOf ind:locatedIn ;
+    owl:inverseOf ind:hasComponent .
+
+ind:partOfSection a owl:ObjectProperty ;
+    rdfs:label "part of section"^^xsd:string ;
+    rdfs:comment "Links a nested Sub-Section (bay/zone/cell/aisle/area) to its parent Section."^^xsd:string ;
+    rdfs:domain ind:Section ;
+    rdfs:range ind:Section ;
+    rdfs:subPropertyOf ind:locatedIn ;
+    owl:inverseOf ind:hasSubSection .
+
+ind:partOfSite a owl:ObjectProperty ;
+    rdfs:label "part of site"^^xsd:string ;
+    rdfs:comment "Links a ManufacturingUnit (plant/foundry/mill/warehouse) to its parent Site."^^xsd:string ;
+    rdfs:domain ind:ManufacturingUnit ;
+    rdfs:range ind:Site ;
+    rdfs:subPropertyOf ind:locatedIn ;
+    owl:inverseOf ind:hasManufacturingUnit .
+
+ind:partOfUnit a owl:ObjectProperty ;
+    rdfs:label "part of manufacturing unit"^^xsd:string ;
+    rdfs:comment "Links a top-level Section (department/shop/bay) to its parent ManufacturingUnit."^^xsd:string ;
+    rdfs:domain ind:Section ;
+    rdfs:range ind:ManufacturingUnit ;
+    rdfs:subPropertyOf ind:locatedIn ;
+    owl:inverseOf ind:hasSection .
+
+ind:sectionControlledBy a owl:ObjectProperty ;
+    rdfs:label "section controlled by"^^xsd:string ;
+    rdfs:comment "Links a Section to a ControlSystem governing it."^^xsd:string ;
+    rdfs:domain ind:Section ;
+    rdfs:range ind:ControlSystem ;
+    rdfs:subPropertyOf ind:hasAsset ;
+    owl:inverseOf ind:controlsSection .
+
+ind:storedIn a owl:ObjectProperty ;
+    rdfs:label "stored in"^^xsd:string ;
+    rdfs:comment "Inverse of storesMaterial."^^xsd:string ;
+    rdfs:domain ind:Material ;
+    rdfs:range ind:IndustrialEntity ;
+    owl:inverseOf ind:storesMaterial .
+
+ind:storesBatch a owl:ObjectProperty ;
+    rdfs:label "stores batch"^^xsd:string ;
+    rdfs:comment "Links a StorageUnit or Section to a specific traceable Batch stored inside it."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range ind:Batch ;
+    owl:inverseOf ind:batchStoredIn .
+
+ind:storesMaterial a owl:ObjectProperty ;
+    rdfs:label "stores material"^^xsd:string ;
+    rdfs:comment "Links a StorageUnit (bin, silo, tank) or storage Section (e.g., IngotLocation) to the Material it holds."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range ind:Material ;
+    owl:inverseOf ind:storedIn .
+
+ind:suppliedByUtility a owl:ObjectProperty ;
+    rdfs:label "supplied by utility"^^xsd:string ;
+    rdfs:comment "Inverse of suppliesUtility."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range ind:Asset ;
+    owl:inverseOf ind:suppliesUtility .
+
+ind:suppliesUtility a owl:ObjectProperty ;
+    rdfs:label "supplies utility"^^xsd:string ;
+    rdfs:comment "Links a UtilitySystem (power, cooling, gas, air) to an Asset or Section it serves."^^xsd:string ;
+    rdfs:domain ind:Asset ;
+    rdfs:range ind:IndustrialEntity ;
+    owl:inverseOf ind:suppliedByUtility .
+
+ind:MeasurementUnit a owl:Class ;
+    rdfs:label "Measurement Unit"^^xsd:string ;
+    rdfs:comment "Engineering unit of measurement (e.g., degC, kg, mm, bar, kW, rpm, percent)."^^xsd:string ;
+    rdfs:subClassOf ind:DigitalTwinEntity .
+
+ind:ObservableProperty a owl:Class ;
+    rdfs:label "Observable Property"^^xsd:string ;
+    rdfs:comment "Physical quantity or quality metric observed by a Sensor (e.g., Temperature, Weight, GaugeThickness, Flatness, Pressure, Power, Vibration)."^^xsd:string ;
+    rdfs:subClassOf ind:DigitalTwinEntity .
+
+ind:OperationalState a owl:Class ;
+    rdfs:label "Operational State"^^xsd:string ;
+    rdfs:comment "Discrete lifecycle or runtime operating mode (e.g., Running, Idle, Standby, Maintenance, Fault, Offline)."^^xsd:string ;
+    rdfs:subClassOf ind:DigitalTwinEntity .
+
+ind:PersonnelRole a owl:Class ;
+    rdfs:label "Personnel Role"^^xsd:string ;
+    rdfs:comment "Operational role responsible for an asset, section, or process (e.g., Operator, PlantEngineer, SafetyOfficer)."^^xsd:string ;
+    rdfs:subClassOf ind:OperationalEntity .
+
+ind:WorkOrder a owl:Class ;
+    rdfs:label "Work Order"^^xsd:string ;
+    rdfs:comment "Scheduled production, logistics, or maintenance job assigned to assets."^^xsd:string ;
+    rdfs:subClassOf ind:OperationalEntity .
+
+ind:controlledBy a owl:ObjectProperty ;
+    rdfs:label "controlled by"^^xsd:string ;
+    rdfs:comment "Links an Asset to a ControlSystem governing it."^^xsd:string ;
+    rdfs:domain ind:Asset ;
+    rdfs:range ind:ControlSystem ;
+    rdfs:subPropertyOf ind:hasDevice ;
+    owl:inverseOf ind:controlsAsset .
+
+ind:hasActuator a owl:ObjectProperty ;
+    rdfs:label "has actuator"^^xsd:string ;
+    rdfs:comment "Links an Asset to an Actuator controlling it."^^xsd:string ;
+    rdfs:domain ind:Asset ;
+    rdfs:range ind:Actuator ;
+    rdfs:subPropertyOf ind:hasDevice ;
+    owl:inverseOf ind:actuatesAsset .
+
+ind:hasComponent a owl:ObjectProperty ;
+    rdfs:label "has component"^^xsd:string ;
+    rdfs:comment "Links a composite Asset to a constituent sub-asset."^^xsd:string ;
+    rdfs:domain ind:Asset ;
+    rdfs:range ind:Asset ;
+    rdfs:subPropertyOf ind:contains ;
+    owl:inverseOf ind:partOfAsset .
+
+ind:hasConstraint a owl:ObjectProperty ;
+    rdfs:label "has constraint"^^xsd:string ;
+    rdfs:comment "Links an Asset, Section, Sensor, or Process to an OperationalConstraint."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range ind:OperationalConstraint ;
+    owl:inverseOf ind:constrainsEntity .
+
+ind:hasSensor a owl:ObjectProperty ;
+    rdfs:label "has sensor"^^xsd:string ;
+    rdfs:comment "Links an Asset to a Sensor monitoring it."^^xsd:string ;
+    rdfs:domain ind:Asset ;
+    rdfs:range ind:Sensor ;
+    rdfs:subPropertyOf ind:hasDevice ;
+    owl:inverseOf ind:monitorsAsset .
+
+ind:monitors a owl:ObjectProperty ;
+    rdfs:label "monitors"^^xsd:string ;
+    rdfs:comment "General observation link from a Sensor to either an Asset or a Section."^^xsd:string ;
+    rdfs:domain ind:Sensor ;
+    rdfs:range ind:IndustrialEntity .
+
+ind:Capability a owl:Class ;
+    rdfs:label "Capability"^^xsd:string ;
+    rdfs:comment "Functional skill or operational capability provided by an Asset or Process (used by scheduling/optimization models)."^^xsd:string ;
+    rdfs:subClassOf ind:OperationalEntity .
+
+ind:EdgeGateway a owl:Class ;
+    rdfs:label "Edge Gateway"^^xsd:string ;
+    rdfs:comment "Industrial IoT gateway or SCADA concentrator bridging field devices to MQTT/OPC-UA/Modbus/HTTP brokers."^^xsd:string ;
+    rdfs:subClassOf ind:Device .
+
+ind:TwinMetadata a owl:Class ;
+    rdfs:label "Twin Metadata"^^xsd:string ;
+    rdfs:comment "Digital Twin identity, Eclipse Ditto Thing binding, policy reference, and synchronization provenance."^^xsd:string ;
+    rdfs:subClassOf ind:DigitalTwinEntity .
+
+ind:hasAsset a owl:ObjectProperty ;
+    rdfs:label "has physical entity"^^xsd:string ;
+    rdfs:comment "Links a Section to an Asset or standalone Device located inside it."^^xsd:string ;
+    rdfs:domain ind:Section ;
+    rdfs:range ind:PhysicalEntity ;
+    rdfs:subPropertyOf ind:contains ;
+    owl:inverseOf ind:locatedInSection .
+
+ind:hasEndpoint a owl:ObjectProperty ;
+    rdfs:label "has telemetry endpoint"^^xsd:string ;
+    rdfs:comment "Links an Asset or Device to its MQTT/OPC-UA/Modbus/HTTP TelemetryEndpoint."^^xsd:string ;
+    rdfs:domain ind:PhysicalEntity ;
+    rdfs:range ind:TelemetryEndpoint ;
+    owl:inverseOf ind:endpointOf .
+
+ind:locatedInSection a owl:ObjectProperty ;
+    rdfs:label "located in section"^^xsd:string ;
+    rdfs:comment "Links an Asset or standalone Device (e.g., area sensor, PLC cabinet, gateway) to the Section where it is installed."^^xsd:string ;
+    rdfs:domain ind:PhysicalEntity ;
+    rdfs:range ind:Section ;
+    rdfs:subPropertyOf ind:locatedIn ;
+    owl:inverseOf ind:hasAsset .
+
+ind:Actuator a owl:Class ;
+    rdfs:label "Actuator"^^xsd:string ;
+    rdfs:comment "Control element executing physical commands or setpoints on an Asset (e.g., valve, VFD drive, heater relay, damper)."^^xsd:string ;
+    rdfs:subClassOf ind:Device .
+
+ind:Industry a owl:Class ;
+    rdfs:label "Industry"^^xsd:string ;
+    rdfs:comment "Level 1: Industry vertical or sector (e.g., Aluminium Metallurgy, Iron & Steel, Automotive, Chemical, Pharma, Smart Logistics, Energy)."^^xsd:string ;
+    rdfs:subClassOf ind:StructuralHierarchyEntity .
+
+ind:Organization a owl:Class ;
+    rdfs:label "Organization"^^xsd:string ;
+    rdfs:comment "Enterprise, company, or business division operating sites within an Industry."^^xsd:string ;
+    rdfs:subClassOf ind:StructuralHierarchyEntity .
+
+ind:SimulationModel a owl:Class ;
+    rdfs:label "Simulation Model"^^xsd:string ;
+    rdfs:comment "Reference to an analytical, physics, discrete-event, ML, or HPC model bound to an entity (19-model catalog)."^^xsd:string ;
+    rdfs:subClassOf ind:DigitalTwinEntity .
+
+ind:attachedToAsset a owl:ObjectProperty ;
+    rdfs:label "attached to asset"^^xsd:string ;
+    rdfs:comment "Links a field Device (Sensor/Actuator/ControlSystem/Gateway) to its host Asset."^^xsd:string ;
+    rdfs:domain ind:Device ;
+    rdfs:range ind:Asset ;
+    rdfs:subPropertyOf ind:locatedIn ;
+    owl:inverseOf ind:hasDevice .
+
+ind:hasDevice a owl:ObjectProperty ;
+    rdfs:label "has device"^^xsd:string ;
+    rdfs:comment "Links an Asset to an attached Device."^^xsd:string ;
+    rdfs:domain ind:Asset ;
+    rdfs:range ind:Device ;
+    rdfs:subPropertyOf ind:contains ;
+    owl:inverseOf ind:attachedToAsset .
+
+ind:ManufacturingUnit a owl:Class ;
+    rdfs:label "Manufacturing Unit"^^xsd:string ;
+    rdfs:comment "Level 3: Factory building, plant, foundry, mill, refinery, substation, or warehouse within a Site."^^xsd:string ;
+    rdfs:subClassOf ind:StructuralHierarchyEntity .
+
+ind:ControlSystem a owl:Class ;
+    rdfs:label "Control System"^^xsd:string ;
+    rdfs:comment "Closed-loop automation controller or PLC/DCS subsystem governing an Asset or Section (e.g., AGC/AFC gauge/flatness control, PLC, PID controller, DCS)."^^xsd:string ;
+    rdfs:subClassOf ind:Device .
+
+ind:Batch a owl:Class ;
+    rdfs:label "Batch"^^xsd:string ;
+    rdfs:comment "Traceable lot, melt/heat number, coil ID, or production batch supporting genealogy via derivedFromBatch."^^xsd:string ;
+    rdfs:subClassOf ind:OperationalEntity .
+
+ind:Device a owl:Class ;
+    rdfs:label "Device"^^xsd:string ;
+    rdfs:comment "Level 6 parent: Electronic, sensing, actuation, control, or edge-gateway instrumentation."^^xsd:string ;
+    rdfs:subClassOf ind:PhysicalEntity .
+
+ind:Event a owl:Class ;
+    rdfs:label "Event"^^xsd:string ;
+    rdfs:comment "Timestamped runtime occurrence associated with a physical entity, section, or twin."^^xsd:string ;
+    rdfs:subClassOf ind:DigitalTwinEntity .
+
+ind:OperationalEntity a owl:Class ;
+    rdfs:label "Operational Entity"^^xsd:string ;
+    rdfs:comment "Manufacturing/logistics processes, materials, batches, work orders, capabilities, and personnel roles."^^xsd:string ;
+    rdfs:subClassOf ind:IndustrialEntity .
+
+ind:Process a owl:Class ;
+    rdfs:label "Process"^^xsd:string ;
+    rdfs:comment "An industrial, manufacturing, logistics, inspection, maintenance, or waste-handling activity executed on Assets or Sections."^^xsd:string ;
+    rdfs:subClassOf ind:OperationalEntity .
+
+ind:contains a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "contains"^^xsd:string ;
+    rdfs:comment "Inverse transitive containment relation (Industry -> Site -> ManufacturingUnit -> Section -> SubSection -> Asset -> Device)."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range ind:IndustrialEntity ;
+    owl:inverseOf ind:locatedIn .
+
+ind:locatedIn a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "located in"^^xsd:string ;
+    rdfs:comment "Universal transitive containment relation rolling up Device -> Asset -> SubSection -> Section -> ManufacturingUnit -> Site -> Industry."^^xsd:string ;
+    rdfs:domain ind:IndustrialEntity ;
+    rdfs:range ind:IndustrialEntity ;
+    owl:inverseOf ind:contains .
+
+ind:DigitalTwinEntity a owl:Class ;
+    rdfs:label "Digital Twin Entity"^^xsd:string ;
+    rdfs:comment "Cyber-physical metadata, telemetry endpoints, observable properties, units, states, constraints, events, and simulation models."^^xsd:string ;
+    rdfs:subClassOf ind:IndustrialEntity .
+
+ind:OperationalConstraint a owl:Class ;
+    rdfs:label "Operational Constraint"^^xsd:string ;
+    rdfs:comment "Safe operating envelope, capacity bound, tolerance, threshold, or SLA rule governing an asset, section, or process."^^xsd:string ;
+    rdfs:subClassOf ind:DigitalTwinEntity .
+
+ind:Site a owl:Class ;
+    rdfs:label "Site"^^xsd:string ;
+    rdfs:comment "Level 2: Physical geographic location, campus, or industrial complex belonging to an Industry/Organization."^^xsd:string ;
+    rdfs:subClassOf ind:StructuralHierarchyEntity .
+
+ind:StructuralHierarchyEntity a owl:Class ;
+    rdfs:label "Structural Hierarchy Entity"^^xsd:string ;
+    rdfs:comment "Organizational and spatial containment levels (Industry, Organization, Site, ManufacturingUnit, Section)."^^xsd:string ;
+    rdfs:subClassOf ind:IndustrialEntity .
+
+ind:Sensor a owl:Class ;
+    rdfs:label "Sensor"^^xsd:string ;
+    rdfs:comment "Level 6: Measurement device observing a physical ObservableProperty on an Asset or Section (e.g., thermocouple, load cell, vibration probe, power meter, ambient sensor)."^^xsd:string ;
+    rdfs:subClassOf ind:Device .
+
+ind:Material a owl:Class ;
+    rdfs:label "Material"^^xsd:string ;
+    rdfs:comment "Physical substance, feedstock, intermediate WIP, consumable, scrap, finished good, or utility medium."^^xsd:string ;
+    rdfs:subClassOf ind:OperationalEntity .
+
+ind:Section a owl:Class ;
+    rdfs:label "Section"^^xsd:string ;
+    rdfs:comment "Level 4: Shop floor, department, bay, production line, work cell, process zone, or storage area inside a ManufacturingUnit. Supports recursive nesting via partOfSection / hasSubSection."^^xsd:string ;
+    rdfs:subClassOf ind:StructuralHierarchyEntity .
+
+ind:TelemetryEndpoint a owl:Class ;
+    rdfs:label "Telemetry Endpoint"^^xsd:string ;
+    rdfs:comment "Communication endpoint binding a physical entity or device to a messaging/telemetry protocol."^^xsd:string ;
+    rdfs:subClassOf ind:DigitalTwinEntity .
+
+ind:PhysicalEntity a owl:Class ;
+    rdfs:label "Physical Entity"^^xsd:string ;
+    rdfs:comment "Tangible industrial assets and field/edge devices (Assets, Sensors, Actuators, ControlSystems, EdgeGateways)."^^xsd:string ;
+    rdfs:subClassOf ind:IndustrialEntity .
+
+ind:Asset a owl:Class ;
+    rdfs:label "Asset"^^xsd:string ;
+    rdfs:comment "Level 5: Physical industrial asset located in a Section or nested inside a parent Asset via partOfAsset / hasComponent."^^xsd:string ;
+    rdfs:subClassOf ind:PhysicalEntity ;
+    owl:disjointWith ind:Device .
+
+ind:IndustrialEntity a owl:Class ;
+    rdfs:label "Industrial Entity"^^xsd:string ;
+    rdfs:comment "Root class for all domain concepts in the universal industrial ontology."^^xsd:string ;
+    rdfs:subClassOf owl:Thing .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ind:Process ind:Material ind:Batch ind:WorkOrder ind:Capability ind:PersonnelRole ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ind:TelemetryEndpoint ind:ObservableProperty ind:MeasurementUnit ind:OperationalState ind:OperationalConstraint ind:TwinMetadata ind:Event ind:SimulationModel ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ind:Industry ind:Organization ind:Site ind:ManufacturingUnit ind:Section ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ind:Sensor ind:Actuator ind:ControlSystem ind:EdgeGateway ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ind:StructuralHierarchyEntity ind:PhysicalEntity ind:OperationalEntity ind:DigitalTwinEntity ) .
+

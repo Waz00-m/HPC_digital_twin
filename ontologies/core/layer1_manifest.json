@@ -1,0 +1,16 @@
+{
+  "contract": "Layer 1 Universal Industrial Core Ontology",
+  "iri": "http://industrial-twin.org/ontology/core",
+  "version": "1.0.0",
+  "frozen": true,
+  "owl_file": "industrial_ontology.owl",
+  "owl_sha256": "adcb0b3fa7fd50124ec1293b937465f5e606a8d85db116120a0d5e44bec68310",
+  "ttl_file": "industrial_ontology.ttl",
+  "ttl_sha256": "145ff8be541c8de1ec50b2de29d6f26ea5d812d73d30fd949c7615d0e3f14d59",
+  "counts": {
+    "classes": 68,
+    "object_properties": 62,
+    "data_properties": 51,
+    "triples": 1079
+  }
+}

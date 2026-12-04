@@ -1,0 +1,61 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ind:  <http://industrial-twin.org/ontology/core#> .
+@prefix al:   <http://industrial-twin.org/ontology/domains/aluminium#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# =============================================================================
+# Layer 2A Aluminium Foundry & Rolling Domain SHACL Shapes
+# Evaluated alongside Layer 1 shapes/core_shapes.ttl at Gate 1.
+# =============================================================================
+
+al:MeltingFurnaceShape
+    a sh:NodeShape ;
+    rdfs:label "Aluminium Melting Furnace Engineering Envelope" ;
+    sh:targetClass al:MeltingFurnace ;
+    sh:property [
+        sh:path al:targetMeltTempC ;
+        sh:minExclusive 500 ;
+        sh:maxInclusive 1200 ;
+        sh:message "MeltingFurnace al:targetMeltTempC must be within the physical aluminium melting range (500, 1200] °C." ;
+    ] ;
+    sh:property [
+        sh:path al:moltenCapacityKg ;
+        sh:minExclusive 0 ;
+        sh:message "If provided, al:moltenCapacityKg must be strictly greater than 0." ;
+    ] .
+
+al:RollingMillShape
+    a sh:NodeShape ;
+    rdfs:label "Aluminium Rolling Mill Gauge & Force Envelope" ;
+    sh:targetClass al:HotRollingMill ,
+                   al:ColdRollingMill ,
+                   al:StableRollingMill ;
+    sh:property [
+        sh:path al:targetGaugeMm ;
+        sh:minExclusive 0 ;
+        sh:maxInclusive 500 ;
+        sh:message "If provided, al:targetGaugeMm must be within (0, 500] mm." ;
+    ] ;
+    sh:property [
+        sh:path al:rollForceKn ;
+        sh:minExclusive 0 ;
+        sh:message "If provided, al:rollForceKn must be strictly greater than 0." ;
+    ] .
+
+al:SmartBinShape
+    a sh:NodeShape ;
+    rdfs:label "Aluminium SmartBin Telemetry & Capacity Contract" ;
+    sh:targetClass al:SmartBin ;
+    sh:property [
+        sh:path ind:ratedCapacity ;
+        sh:minCount 1 ;
+        sh:minExclusive 0 ;
+        sh:message "Every al:SmartBin must declare a positive ind:ratedCapacity." ;
+    ] ;
+    sh:property [
+        sh:path ind:hasEndpoint ;
+        sh:class ind:TelemetryEndpoint ;
+        sh:minCount 1 ;
+        sh:message "Every al:SmartBin must bind to at least one ind:TelemetryEndpoint (e.g., MQTTEndpoint)." ;
+    ] .
