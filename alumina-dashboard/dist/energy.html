@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Energy scheduling · Hexprience Center</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./engineering.css">
+  <style>html{scrollbar-width:none}html::-webkit-scrollbar{display:none}.energy-nav{padding:24px 4%;display:flex;gap:24px}</style>
+</head>
+<body>
+  <nav class="energy-nav" aria-label="Exhibit links"><a href="./index.html">Exhibit home</a><a href="./references">References</a></nav>
+  <main>
+    <section class="energy section-pad" id="energy">
+      <div class="energy-heading"><div><h2>Electricity cost<br><span>depends on timing.</span></h2></div><p>Energy demand changes across the line.<br>Explore how shifting the schedule can<br>avoid a higher electricity tariff.</p></div>
+      <div class="energy-dashboard">
+        <div class="dashboard-top"><div><h3>Energy-aware scheduling</h3><p>Illustrative batch · 8-hour planning window</p></div><span class="outlined-pill">SIMULATION</span></div>
+        <div class="schedule-controls"><div class="schedule-switch" role="group" aria-label="Schedule comparison"><button data-schedule="traditional" aria-pressed="false">Traditional</button><button class="active" data-schedule="aware" aria-pressed="true">Energy-aware</button></div><label>Peak window <select id="peak-window" aria-label="Peak window"><option value="1,3">Hour 1–3</option><option value="3,5">Hour 3–5</option></select></label></div>
+        <div class="schedule-chart"><div class="chart-key"><span><i class="key-heat"></i>Preheat</span><span><i class="key-mill"></i>Milling</span><span><i class="key-roll"></i>Rolling</span><span><i class="key-finish"></i>Finishing</span><span class="peak-key">Higher tariff zone</span></div><div id="gantt" aria-label="Batch schedule and electricity tariff"></div></div>
+        <div class="energy-metrics"><div><span>MODELLED BATCH ENERGY</span><strong id="energy-total">464 <small>kWh</small></strong><p>Identical in both schedules</p></div><div><span id="cost-title">ENERGY-AWARE COST</span><strong id="schedule-cost"></strong><p id="baseline-cost"></p></div><div><span>MODELLED COST DIFFERENCE</span><strong class="accent" id="savings"></strong><p>Compared with the traditional schedule</p></div></div>
+        <div class="rate-control"><label for="tariff">Off-peak electricity rate <strong id="rate-label">₹6.00 / kWh</strong></label><input id="tariff" type="range" min="2" max="12" step="0.5" value="6"><span>Peak rate = 2.2 × off-peak</span></div>
+        <p class="model-note">Demonstration only. Task power and durations are illustrative. The model preserves task order and chooses the lowest-cost quarter-hour slots within the window; it excludes alloy, thermal-holding and plant constraints. It does not control equipment.</p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./energy.js"></script>
+</body>
+</html>

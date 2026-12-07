@@ -1,0 +1,50 @@
+<div class="world" data-theme="light">
+  <div id="map" aria-label="India facility placement map" tabindex="0"></div>
+  <details id="atlas-controls" class="atlas-controls glass">
+    <summary>India overview <span>Satellite · offline</span></summary>
+    <div class="atlas-settings">
+      <button id="atlas-dimension" class="btn btn-sm" aria-pressed="true">Top view</button>
+      <label><input id="atlas-roads" type="checkbox" checked> Major roads</label>
+      <label><input id="atlas-labels" type="checkbox" checked> Place names</label>
+      <label class="atlas-search-label" for="atlas-search">Find a settlement</label>
+      <input id="atlas-search" class="input input-sm" type="search" placeholder="City or town name" autocomplete="off">
+      <div id="atlas-search-results" aria-live="polite"></div>
+      <p>Globe with camera tilt. Imagery: NASA, Dec 2004, ~2 km/pixel. Natural Earth roads are generalised links, not every street or transport routing.</p>
+      <p>Place names are geographic context. Published scrap evidence appears after a simulation; city waste quantities remain unknown.</p>
+    </div>
+  </details>
+  <div id="atlas-note" class="atlas-note">NASA · Dec 2004 · 2 km imagery · regional roads · <span>India overview only</span></div>
+  <header class="topbar glass">
+    <div class="identity"><span class="brand-icon" aria-hidden="true"></span><div><h1>Aluminium foundry</h1><span>India · build a daily operating scenario</span></div></div>
+    <nav aria-label="Map tools">
+      <button class="btn btn-sm btn-square toolbar-icon" data-panel="layers" data-toolbar-icon="evidence" data-after-run aria-label="Evidence" title="Evidence" hidden></button>
+      <button class="btn btn-sm btn-square toolbar-icon" data-panel="scenario" data-toolbar-icon="settings" aria-label="Assumptions" title="Assumptions"></button>
+      <a class="btn btn-sm btn-square toolbar-icon" href="?view=evidence" target="_self" data-toolbar-icon="reports" data-after-run aria-label="Reports" title="Reports" hidden></a>
+      <button id="geography-toggle" class="btn btn-sm btn-square toolbar-icon" data-toolbar-icon="map" aria-label="Hide geographic map" aria-pressed="true" title="Hide geographic map"></button>
+      <button id="migration-tool" class="btn btn-sm btn-square toolbar-icon" data-toolbar-icon="recovery" aria-label="Review recovered sites" title="Review recovered sites" hidden></button>
+    </nav>
+  </header>
+  <aside class="build-rail glass" aria-label="Place facilities"><div class="rail-title">Build</div><div class="node-counter"><span id="foundry-count">Foundries 0 / 50</span><span id="yard-count">Scrapyards 0 · unlimited</span></div><div id="tools"></div><button id="home" class="btn btn-sm" aria-label="Fit India map" title="Fit India map"></button></aside>
+  <section id="panel" class="floating-panel card glass" aria-label="Configuration" hidden>
+    <div class="panel-heading"><h2 id="panel-title"></h2><button id="close-panel" class="btn btn-sm btn-square" aria-label="Close panel" data-toolbar-icon="close"></button></div>
+    <div id="panel-content"></div>
+  </section>
+  <div id="context-legend" class="context-legend glass" aria-label="Published scrap activity context" hidden>
+    <strong>Published activity locations</strong><span>Locality anchors only · no city scrap tonnage · evidence categories can overlap</span>
+    <div class="legend-items"><span><i class="legend-dot cluster"></i>Aluminium recycling study <b>15</b></span><span><i class="legend-dot vehicle"></i>Vehicle-scrap references <b>6</b></span><span><i class="legend-dot network"></i>Non-ferrous network <b>1</b></span><span><i class="legend-region"></i>State-level evidence <b>1</b></span><span><i class="legend-dot urban"></i>Urban sample studies <b>2</b></span></div>
+    <button class="btn btn-sm" data-panel="layers">Find a place · view sources</button>
+  </div>
+  <div id="hint" class="map-hint glass" role="status">Choose a site type, then click or drag it onto the map.</div>
+  <div id="notice" class="notice glass" role="alert" hidden></div>
+  <section id="run-dock" class="run-dock glass" aria-label="Simulation controls" hidden>
+    <div><strong id="facility-count"></strong><span id="run-subtitle">Connect scrapyards to foundries for finite scrap flow</span></div>
+    <button id="run" class="btn">Run simulation</button>
+  </section>
+  <section id="playback" class="playback glass" aria-label="Simulation playback" hidden>
+    <div class="playback-head"><div><h2 id="play-status">Running one operating day</h2><span>Scenario costs · INR</span></div><button id="minimise" class="btn btn-sm" aria-label="Hide playback" data-toolbar-icon="close"></button></div>
+    <div id="cost-total">₹0</div><progress id="run-progress" class="progress" value="0" max="100"></progress>
+    <div id="current-event" role="status"></div>
+    <div class="playback-actions"><button id="pause" class="btn btn-sm">Pause</button><button id="finish" class="btn btn-sm">Skip to results</button><button id="results" class="btn btn-sm" hidden>View breakdown</button></div>
+  </section>
+  <div class="boundary-credit">India boundary: geoBoundaries / DataMeet / ECI · CC BY 2.5 IN</div>
+</div>

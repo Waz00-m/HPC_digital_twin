@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "reviewed_on": "2026-12-01",
+  "title": "Documented aluminium recycling clusters and urban scrap activity",
+  "coverage_note": "A reviewed subset of published recycling-cluster, vehicle-scrapping and non-ferrous-network evidence. These are activity locations, not measured city aluminium scrap generation, ranked supply hotspots, available inventory or confirmed feedstock offers. Missing places remain unknown. Each observation retains its own period; review date is not an observation date.",
+  "simulation_use": "Context only. No tonnage, availability multiplier or economic coefficient is inferred from these records.",
+  "coordinate_attribution": {
+    "publisher": "GeoNames",
+    "dataset": "cities15000.zip",
+    "url": "https://download.geonames.org/export/dump/cities15000.zip",
+    "license": "CC BY 4.0",
+    "license_url": "https://www.geonames.org/about.html",
+    "retrieved_on": "2026-12-01",
+    "sha256": "7fda1933c74aad8f26f54875cde372f03eb30ac89abf0c30198ab0f7e8d1d8d3",
+    "precision": "Approximate settlement anchors, not surveyed plants, scrapyards or cluster boundaries. City coordinates locate the place named by the evidence, not individual facilities."
+  },
+  "sources": {
+    "aluminium-clusters-fy2024": {
+      "title": "Jain Resource Recycling Limited — Red Herring Prospectus, industry overview",
+      "publisher": "Jain Resource Recycling Limited; cluster map credited to Industry / Crisil Intelligence",
+      "hosting_body": "SEBI (filing host, not an endorsement or an official scrap census)",
+      "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2025/1758262501785.pdf",
+      "mirror_url": "https://nsearchives.nseindia.com/corporate/FP_INE0YD401026_29SEP2025.pdf",
+      "mirror_note": "NSE mirror is the final prospectus dated 26 September 2025; the same cluster map is on PDF page 191. The reviewed hash below belongs to the SEBI RHP.",
+      "published_on": "2025-09-18",
+      "period": "FY 2023-24",
+      "page": 191,
+      "printed_page": 186,
+      "locator": "Aluminium recycling clusters in India (fiscal 2024)",
+      "sha256": "673b0862c6226e8a792bfac8f8c742d431f49fc2b10b143af89b504f011875ac",
+      "verified_on": "2026-12-01",
+      "notes": "Map visually verified. Regional percentages refer to secondary-aluminium demand in the adjacent discussion on PDF page 190; they are not city scrap-generation shares and are deliberately not mapped as supply weights. A shared callout names NCR/Uttarakhand and paired city clusters; no exact site boundaries are supplied."
+    },
+    "government-rvsf-2024": {
+      "title": "Setting up of metal scrapping centres",
+      "publisher": "Ministry of Steel / Press Information Bureau; written Lok Sabha reply",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2082771&lang=2&reg=3",
+      "published_on": "2024-12-10",
+      "period": "Reported operational on 10 December 2024",
+      "locator": "Six Mahindra MSTC Recycling facilities named in the reply",
+      "verified_on": "2026-12-01",
+      "notes": "Vehicle-scrapping infrastructure handles mixed materials. This report supplies no city aluminium recovery quantity or current stock. Operational status is retained as of the publication date, not asserted as live today."
+    },
+    "hyderabad-nonferrous-2025": {
+      "title": "JNARDDC hosts interactive meet with non-ferrous recycling stakeholders in Hyderabad",
+      "publisher": "Ministry of Mines / Press Information Bureau",
+      "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2133285&lang=2&reg=48",
+      "published_on": "2025-06-02",
+      "period": "June 2025 stakeholder event",
+      "locator": "Hyderabad meeting with recyclers, traders and aluminium industry associations",
+      "verified_on": "2026-12-01",
+      "notes": "Evidence of a local non-ferrous recycling network, not a facility count, capacity, processing output or scrap-generation measurement."
+    }
+  },
+  "places": [
+    {"id":"ncr","name":"NCR (regional anchor)","state":"Delhi / NCR","latitude":28.62137,"longitude":77.2148,"geonames_id":1261481,"geographic_scope":"Regional reference anchored at New Delhi; not an NCR boundary or a city-wide measurement","evidence":[{"kind":"aluminium_recycling_cluster","source_id":"aluminium-clusters-fy2024","source_label":"NCR, Uttarakhand"}]},
+    {"id":"sanand","name":"Sanand","state":"Gujarat","latitude":22.99227,"longitude":72.38177,"geonames_id":1257486,"geographic_scope":"Approximate city anchor for one member of a paired cluster callout","evidence":[{"kind":"aluminium_recycling_cluster","source_id":"aluminium-clusters-fy2024","source_label":"Sanand, Halol"}]},
+    {"id":"halol","name":"Halol","state":"Gujarat","latitude":22.50321,"longitude":73.47242,"geonames_id":1270474,"geographic_scope":"Approximate city anchor for one member of a paired cluster callout","evidence":[{"kind":"aluminium_recycling_cluster","source_id":"aluminium-clusters-fy2024","source_label":"Sanand, Halol"}]},
+    {"id":"aurangabad","name":"Aurangabad","state":"Maharashtra","latitude":19.87757,"longitude":75.34226,"geonames_id":1278149,"geographic_scope":"Approximate city anchor; name preserved from the source map","evidence":[{"kind":"aluminium_recycling_cluster","source_id":"aluminium-clusters-fy2024","source_label":"Aurangabad, Pune"}]},
+    {"id":"pune","name":"Pune","state":"Maharashtra","latitude":18.51957,"longitude":73.85535,"geonames_id":1259229,"geographic_scope":"Approximate city anchor for one member of a paired cluster callout","evidence":[{"kind":"aluminium_recycling_cluster","source_id":"aluminium-clusters-fy2024","source_label":"Aurangabad, Pune"}]},
+    {"id":"kolhapur","name":"Kolhapur","state":"Maharashtra","latitude":16.69563,"longitude":74.23167,"geonames_id":1266285,"geographic_scope":"Approximate city anchor for one member of a paired cluster callout","evidence":[{"kind":"aluminium_recycling_cluster","source_id":"aluminium-clusters-fy2024","source_label":"Kolhapur, Sangli"}]},
+    {"id":"sangli","name":"Sangli","state":"Maharashtra","latitude":16.85438,"longitude":74.56417,"geonames_id":1257416,"geographic_scope":"Approximate city anchor for one member of a paired cluster callout","evidence":[{"kind":"aluminium_recycling_cluster","source_id":"aluminium-clusters-fy2024","source_label":"Kolhapur, Sangli"}]},
+    {"id":"bengaluru","name":"Bengaluru","state":"Karnataka","latitude":12.97194,"longitude":77.59369,"geonames_id":1277333,"geographic_scope":"Approximate city anchor; individual facility coordinates are not given by these sources","evidence":[{"kind":"aluminium_recycling_cluster","source_id":"aluminium-clusters-fy2024","source_label":"Bengaluru"},{"kind":"vehicle_scrapping","source_id":"government-rvsf-2024","source_label":"Bengaluru"}]},
+    {"id":"coimbatore","name":"Coimbatore","state":"Tamil Nadu","latitude":11.00555,"longitude":76.96612,"geonames_id":1273865,"geographic_scope":"Approximate city anchor","evidence":[{"kind":"aluminium_recycling_cluster","source_id":"aluminium-clusters-fy2024","source_label":"Coimbatore"}]},
+    {"id":"chennai","name":"Chennai","state":"Tamil Nadu","latitude":13.08784,"longitude":80.27847,"geonames_id":1264527,"geographic_scope":"Approximate city anchor; individual facility coordinates are not given by these sources","evidence":[{"kind":"aluminium_recycling_cluster","source_id":"aluminium-clusters-fy2024","source_label":"Chennai"},{"kind":"vehicle_scrapping","source_id":"government-rvsf-2024","source_label":"Chennai"}]},
+    {"id":"noida","name":"Noida","state":"Uttar Pradesh","latitude":28.58,"longitude":77.33,"geonames_id":7279746,"geographic_scope":"Approximate city anchor, not a surveyed vehicle-scrapping facility","evidence":[{"kind":"vehicle_scrapping","source_id":"government-rvsf-2024","source_label":"Noida"}]},
+    {"id":"indore","name":"Indore","state":"Madhya Pradesh","latitude":22.71792,"longitude":75.8333,"geonames_id":1269743,"geographic_scope":"Approximate city anchor, not a surveyed vehicle-scrapping facility","evidence":[{"kind":"vehicle_scrapping","source_id":"government-rvsf-2024","source_label":"Indore"}]},
+    {"id":"ahmedabad","name":"Ahmedabad","state":"Gujarat","latitude":23.02579,"longitude":72.58727,"geonames_id":1279233,"geographic_scope":"Approximate city anchor, not a surveyed vehicle-scrapping facility","evidence":[{"kind":"vehicle_scrapping","source_id":"government-rvsf-2024","source_label":"Ahmedabad"}]},
+    {"id":"guwahati","name":"Guwahati","state":"Assam","latitude":26.1844,"longitude":91.7458,"geonames_id":1271476,"geographic_scope":"Approximate city anchor, not a surveyed vehicle-scrapping facility","evidence":[{"kind":"vehicle_scrapping","source_id":"government-rvsf-2024","source_label":"Guwahati"}]},
+    {"id":"hyderabad","name":"Hyderabad","state":"Telangana","latitude":17.38405,"longitude":78.45636,"geonames_id":1269843,"geographic_scope":"Approximate city anchor for the reported stakeholder network","evidence":[{"kind":"nonferrous_network","source_id":"hyderabad-nonferrous-2025","source_label":"Hyderabad"}]}
+  ],
+  "regions": [
+    {"id":"uttarakhand","name":"Uttarakhand","state":"Uttarakhand","geographic_scope":"State named by a regional cluster callout; no city or facility coordinate is supplied. The state outline is a locator, not a claim of activity across the entire state.","evidence":[{"kind":"aluminium_recycling_cluster","source_id":"aluminium-clusters-fy2024","source_label":"NCR, Uttarakhand"}]}
+  ]
+}

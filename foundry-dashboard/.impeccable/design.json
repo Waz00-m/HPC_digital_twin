@@ -1,0 +1,31 @@
+{
+  "product": "Aluminium foundry simulator",
+  "mode": "experience",
+  "platform": "web",
+  "framework": "Streamlit",
+  "visual_system": "Offline India globe with navy navigation, blue glass controls and an independent logical grid",
+  "tokens": {
+    "background": "#DCE8F9",
+    "surface": "rgba(232,241,255,.90)",
+    "text": "#132D56",
+    "secondary_text": "#3A5375",
+    "accent": "#225ADC",
+    "foundry": "#225ADC",
+    "scrapyard": "#B0752E",
+    "aluminium_cluster": "#315D8D",
+    "vehicle_context": "#666376",
+    "nonferrous_network": "#6A7544",
+    "urban_sample": "#7754A2",
+    "unknown": "#E9F0F3"
+  },
+  "principles": [
+    "Keep the experience-centre map and logical scene usable independently.",
+    "Limit active nodes to scrap-only foundries and scrapyards.",
+    "Cap foundries at 50; do not impose a global facility count cap.",
+    "Start without evidence markings; fade in source context, its legend and Evidence/Reports icons after a simulation completes.",
+    "Use accessible icon controls in the glass toolbar and label every marker's evidence scope.",
+    "Never convert categorical source evidence into city scrap quantities or cost multipliers.",
+    "Keep finite scenario assumptions separate from immutable evidence.",
+    "Respect keyboard access, touch input and reduced motion."
+  ]
+}

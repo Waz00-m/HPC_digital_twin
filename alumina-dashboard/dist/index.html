@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07152d">
+  <meta name="description" content="A touchscreen exhibit of the nine operations that turn aluminium scrap into finished material.">
+  <title>HEXPRIENCE CENTER · Aluminium Foundry Industry</title>
+  <link rel="stylesheet" href="./assets/daisyui-button.css">
+  <link rel="stylesheet" href="./exhibit.css?v=6">
+</head>
+<body>
+  <div id="exhibit">
+    <header class="exhibit-header">
+      <span class="header-rule" aria-hidden="true"></span>
+      <a class="btn simulation-link" id="simulation-link" href="./simulator" aria-label="Open simulation">Simulation</a>
+      <button class="btn close-exhibit" id="close-exhibit" type="button" aria-label="Return to title screen" hidden>
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <main>
+      <section id="home" class="screen intro" aria-labelledby="exhibit-title">
+        <div class="intro-title">
+          <img class="cdac-logo" src="./assets/cdac-logo.png" alt="C-DAC" width="528" height="378">
+          <h1 id="exhibit-title" tabindex="-1">HEXPRIENCE CENTER</h1>
+          <p>ALUMINIUM FOUNDRY INDUSTRY</p>
+        </div>
+        <button class="btn swipe-cue" id="start" type="button">
+          <span>Swipe down to begin</span>
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v16m-6-6 6 6 6-6"/></svg>
+        </button>
+      </section>
+      <section id="process" class="screen operation" aria-labelledby="stage-title" hidden>
+        <div id="process-scene" class="model">
+          <img class="scene-fallback" src="./assets/stage-0.svg" alt="Remelting furnace diagram">
+        </div>
+        <article class="stage-copy">
+          <h2 id="stage-title" tabindex="-1">Remelting aluminium scrap</h2>
+          <p class="stage-description" id="stage-description"></p>
+          <dl class="materials">
+            <div><dt>Input</dt><dd id="stage-input"></dd></div>
+            <div><dt>Output</dt><dd id="stage-output"></dd></div>
+          </dl>
+        </article>
+        <div class="stage-footer">
+          <span id="cycle-phase"></span>
+          <div class="stage-nav" aria-label="Process navigation">
+            <button class="btn step-control" type="button" id="previous" aria-label="Previous screen">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg>
+            </button>
+            <button class="btn step-control" type="button" id="next" aria-label="Next screen">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="advance-track" aria-hidden="true"><div id="advance-fill"></div></div>
+      </section>
+      <section id="end" class="screen finale" aria-label="End of the aluminium process" hidden>
+        <div class="final-actions">
+          <button class="btn final-action" type="button" id="replay" aria-label="Replay">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 29a21 21 0 1 1 5 18M12 15v14h14"/></svg>
+            <span class="action-ripple" aria-hidden="true"></span>
+          </button>
+          <button class="btn final-action" type="button" id="home-button" aria-label="Home">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 30 24-20 24 20M15 25v28h13V37h8v16h13V25"/></svg>
+            <span class="action-ripple" aria-hidden="true"></span>
+          </button>
+        </div>
+      </section>
+    </main>
+    <div id="fade" aria-hidden="true"></div>
+  </div>
+  <script type="module" src="./app.js?v=exhibit-7"></script>
+</body>
+</html>

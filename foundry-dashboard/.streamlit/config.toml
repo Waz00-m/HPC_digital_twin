@@ -1,0 +1,17 @@
+[server]
+address = "127.0.0.1"
+port = 8502
+headless = true
+enableStaticServing = true
+fileWatcherType = "poll"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#225ADC"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EDF3FF"
+textColor = "#132D56"
+font = "sans-serif"

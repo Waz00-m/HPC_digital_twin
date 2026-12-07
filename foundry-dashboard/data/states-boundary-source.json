@@ -1,0 +1,8 @@
+{
+  "download_url_used": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/IND/ADM1/geoBoundaries-IND-ADM1_simplified.geojson",
+  "sha256": "c9a7c06e804b1c9693953d2be6375f26f452ba5ae799a9d407641bcd71b3f2f5",
+  "retrieved_at_utc": "2026-11-30T13:57:13.689946+00:00",
+  "attribution": "geoBoundaries / DataMeet India community / Election Commission of India, CC BY 2.5 IN",
+  "license_url": "https://creativecommons.org/licenses/by/2.5/in/",
+  "display_simplification_degrees": 0.018
+}

@@ -15,3 +15,8 @@
 *.conf text eol=lf
 *.ps1 text eol=crlf
 *.cmd text eol=crlf
+
+# Offline integrity checks hash the original bytes of these data files.
+foundry-dashboard/static/geography/*.geojson -text
+foundry-dashboard/static/geography/places.json -text !eol
+shared/offline-sources/*.txt -text

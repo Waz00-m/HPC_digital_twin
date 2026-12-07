@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "title": "Urban municipal-waste study evidence",
+  "records": [
+    {
+      "id": "ujjain-household-2025",
+      "place": "Ujjain",
+      "state": "Madhya Pradesh",
+      "latitude": 23.1765,
+      "longitude": 75.7885,
+      "evidence_type": "Household sample study",
+      "scope": "215 households in two wards; seven consecutive analysis days, fieldwork February–March 2023",
+      "finding": "Aluminium cans were 0.01% of sampled household waste (rounded study value).",
+      "quantity_tonnes": null,
+      "availability": "No city-wide aluminium tonnage or currently available stock was reported.",
+      "source_title": "Quantitative assessment of household waste composition and segregation pattern in urban settings of Ujjain, Madhya Pradesh: a pick analysis/waste composition analysis study",
+      "source_url": "https://www.frontiersin.org/journals/sustainability/articles/10.3389/frsus.2025.1707300/full",
+      "published": "15 January 2026 (journal volume 2025)",
+      "coordinate_note": "Approximate city-centre marker; the study sampled two wards and does not locate all households."
+    },
+    {
+      "id": "bengaluru-msw-2008",
+      "place": "Bengaluru",
+      "state": "Karnataka",
+      "latitude": 12.9716,
+      "longitude": 77.5946,
+      "evidence_type": "Municipal-waste composition study",
+      "scope": "Eight zones; 128 households over seven days (study cited as iDeCK 2008 in a BBMP/IIMB draft report).",
+      "finding": "The cited composition table reports 1% metal. Aluminium is not separated from other metals.",
+      "quantity_tonnes": null,
+      "availability": "This is an old, broad metal-composition observation, not an aluminium-specific city tonnage or current stock.",
+      "source_title": "Study on Primary Collection of Solid Waste Management in Bengaluru — Draft Report",
+      "source_url": "https://apps.bbmp.gov.in/SWM/Home/Documents/ReportsandStudies/Study%20on%20Primary%20Collection%20of%20Solid%20Waste%20Management%20in%20Bengaluru_Draft%20Report_IIM-B.pdf",
+      "published": "2012 draft, citing 2008 field study",
+      "coordinate_note": "Approximate city-centre marker; the cited household samples cover eight zones."
+    }
+  ]
+}

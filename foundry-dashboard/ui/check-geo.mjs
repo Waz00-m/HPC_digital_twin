@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const context=vm.createContext({});vm.runInContext(fs.readFileSync(new URL('./geo.js',import.meta.url),'utf8'),context);
+const {geographicDistance,refreshDerivedDistances}=context;
+const nodes=[{id:'yard',lat:19,lng:72.8},{id:'foundry',lat:13,lng:77.6}];
+const edge={fromNodeId:'yard',toNodeId:'foundry',distance_km:0,distance_basis:'Map-pin straight-line distance; no road route',provenance:{distance_km:{kind:'derived_value'}}};
+refreshDerivedDistances(nodes,[edge],'foundry');const far=edge.distance_km;assert.ok(far>800&&far<900);
+nodes[1].lat=18;nodes[1].lng=73;refreshDerivedDistances(nodes,[edge],'foundry');assert.ok(edge.distance_km<far/5);
+assert.equal(edge.distance_km,Number(geographicDistance(nodes[0],nodes[1]).toFixed(2)));
+edge.distance_km=321;edge.provenance.distance_km.kind='scenario_assumption';nodes[1].lat=22;refreshDerivedDistances(nodes,[edge],'foundry');assert.equal(edge.distance_km,321);
+edge.provenance.distance_km.kind='derived_value';edge.distance_basis='User supplied distance';refreshDerivedDistances(nodes,[edge],'foundry');assert.equal(edge.distance_km,321);
+assert.equal(geographicDistance(nodes[0],nodes[0]),0);
+console.log('Passed: moved sites refresh map-derived distances; manual distances and custom bases are preserved.');

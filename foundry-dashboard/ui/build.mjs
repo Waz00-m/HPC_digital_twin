@@ -1,0 +1,13 @@
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+const dir = path.dirname(fileURLToPath(import.meta.url));
+mkdirSync(path.join(dir, 'dist'), {recursive:true});
+execFileSync(process.execPath, [path.join(dir, 'node_modules/@tailwindcss/cli/dist/index.mjs'), '-i', path.join(dir, 'input.css'), '-o', path.join(dir, 'dist/theme.css'), '--minify'], {cwd:dir, stdio:'inherit'});
+const leafletCss=readFileSync(path.join(dir,'node_modules/leaflet/dist/leaflet.css'),'utf8').replace(/url\(images\/([^)]+)\)/g,(_,filename)=>`url(data:image/png;base64,${readFileSync(path.join(dir,'node_modules/leaflet/dist/images',filename)).toString('base64')})`);
+writeFileSync(path.join(dir,'dist/world.css'), leafletCss + '\n' + readFileSync(path.join(dir,'node_modules/maplibre-gl/dist/maplibre-gl.css'),'utf8') + '\n' + readFileSync(path.join(dir,'dist/theme.css'),'utf8'));
+writeFileSync(path.join(dir,'dist/world.js'), readFileSync(path.join(dir,'node_modules/leaflet/dist/leaflet.js'),'utf8') + '\n' + readFileSync(path.join(dir,'node_modules/maplibre-gl/dist/maplibre-gl.js'),'utf8') + '\n' + readFileSync(path.join(dir,'geo.js'),'utf8') + '\n' + readFileSync(path.join(dir,'atlas.js'),'utf8') + '\n' + readFileSync(path.join(dir,'world.js'),'utf8'));
+writeFileSync(path.join(dir,'dist/LICENSE-MapLibre.txt'),readFileSync(path.join(dir,'node_modules/maplibre-gl/LICENSE.txt')));
+writeFileSync(path.join(dir,'dist/LICENSE-Leaflet.txt'), readFileSync(path.join(dir,'node_modules/leaflet/LICENSE')));
+for(const pkg of ['daisyui','tailwindcss']) writeFileSync(path.join(dir,`dist/LICENSE-${pkg}.txt`),readFileSync(path.join(dir,`node_modules/${pkg}/LICENSE`)));

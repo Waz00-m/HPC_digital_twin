@@ -1,0 +1,2088 @@
+Ujjain urban composition study
+Original source: https://www.frontiersin.org/journals/sustainability/articles/10.3389/frsus.2025.1707300/full
+
+Frontiers | Quantitative assessment of household waste composition and segregation pattern in urban settings of Ujjain, Madhya Pradesh: a pick analysis/waste composition analysis study
+Frontiers in
+Sustainability
+About us
+About us
+Who we are
+Mission and values
+History
+Leadership
+Awards
+Impact and progress
+Frontiers' impact
+Our annual reports
+Thought leadership
+Researcher perspectives
+Publishing model
+How we publish
+Open access
+Quality and research integrity
+Peer review
+Technology and platforms
+Research Topics
+Publish your data with  FAIR²
+Fee policy
+Services
+Societies
+National consortia
+Institutional partnerships
+Collaboration and indexation
+More from Frontiers
+Frontiers Forum
+Frontiers Planet Prize
+Press office
+Sustainability
+Career opportunities
+Contact us
+All journals
+All articles
+Submit data
+Submit manuscript
+Search
+Frontiers in
+Sustainability
+Sections
+Sections
+Alternative Materials
+Circular Economy
+Modeling and Optimization for Decision Support
+Nature-Based Solutions
+Quantitative Sustainability Assessment
+Resilience
+Sustainable Chemical Process Design
+Sustainable Consumption
+Sustainable Organizations
+Sustainable Supply Chain Management
+Waste Management
+Articles
+Research Topics
+Editorial board
+About journal
+About journal
+Scope
+Field chief editors
+Mission and scope
+Facts
+Journal sections
+Open access statement
+Copyright statement
+Quality
+For authors
+Why submit?
+Article types
+Author guidelines
+Editor guidelines
+Publishing fees
+Submission checklist
+Contact editorial office
+About us
+About us
+Who we are
+Mission and values
+History
+Leadership
+Awards
+Impact and progress
+Frontiers' impact
+Our annual reports
+Thought leadership
+Researcher perspectives
+Publishing model
+How we publish
+Open access
+Quality and research integrity
+Peer review
+Technology and platforms
+Research Topics
+Publish your data with  FAIR²
+Fee policy
+Services
+Societies
+National consortia
+Institutional partnerships
+Collaboration and indexation
+More from Frontiers
+Frontiers Forum
+Frontiers Planet Prize
+Press office
+Sustainability
+Career opportunities
+Contact us
+All journals
+All articles
+Submit data
+Submit manuscript
+Frontiers in
+Sustainability
+Sections
+Sections
+Alternative Materials
+Circular Economy
+Modeling and Optimization for Decision Support
+Nature-Based Solutions
+Quantitative Sustainability Assessment
+Resilience
+Sustainable Chemical Process Design
+Sustainable Consumption
+Sustainable Organizations
+Sustainable Supply Chain Management
+Waste Management
+Articles
+Research Topics
+Editorial board
+About journal
+About journal
+Scope
+Field chief editors
+Mission and scope
+Facts
+Journal sections
+Open access statement
+Copyright statement
+Quality
+For authors
+Why submit?
+Article types
+Author guidelines
+Editor guidelines
+Publishing fees
+Submission checklist
+Contact editorial office
+Frontiers in
+Sustainability
+Sections
+Sections
+Alternative Materials
+Circular Economy
+Modeling and Optimization for Decision Support
+Nature-Based Solutions
+Quantitative Sustainability Assessment
+Resilience
+Sustainable Chemical Process Design
+Sustainable Consumption
+Sustainable Organizations
+Sustainable Supply Chain Management
+Waste Management
+Articles
+Research Topics
+Editorial board
+About journal
+About journal
+Scope
+Field chief editors
+Mission and scope
+Facts
+Journal sections
+Open access statement
+Copyright statement
+Quality
+For authors
+Why submit?
+Article types
+Author guidelines
+Editor guidelines
+Publishing fees
+Submission checklist
+Contact editorial office
+Submit manuscript
+Search
+ORIGINAL RESEARCH article
+Front. Sustain.
+, 15 January 2026
+Sec. Waste Management
+Volume 6 - 2025 |
+https://doi.org/10.3389/frsus.2025.1707300
+Published in
+Frontiers in Sustainability
+Waste Management
+4.2
+impact factor
+6.3
+citescore
+Editor & Reviewers
+Edited by
+F
+P
+Farshid Pahlevani
+Reviewed by
+T
+R
+Thulasi Radhakrishnan
+M
+K
+Manoj Kumar
+Outline
+Abstract
+Highlights
+Introduction
+Methodology
+Results
+Discussion
+Methodological considerations
+Statements
+References
+Figures and Tables
+Figure 1
+View in article
+Figure 2
+View in article
+Table 1
+Socio-demographic characteristics of study households.
+View in article
+Table 2
+Average daily waste generation (in grams) at household and per capita level.
+View in article
+Table 3
+Daily generation of organic waste, dry waste and total waste based on different type of residence, type of house, family size and socio-economic status by individuals.
+View in article
+Table 4
+Percentage distribution of mis-sorted waste in total dry waste bin and total wet waste bin during one week.
+View in article
+Table 5
+Percentage distribution of different waste fraction (s) by the type of residence.
+View in article
+ORIGINAL RESEARCH article
+Front. Sustain.
+, 15 January 2026
+Sec. Waste Management
+Volume 6 - 2025 |
+https://doi.org/10.3389/frsus.2025.1707300
+Quantitative assessment of household waste composition and segregation pattern in urban settings of Ujjain, Madhya Pradesh: a pick analysis/waste composition analysis study
+M
+K
+Madhanraj Kalyanasundaram
+1
+†
+K
+K
+Kavya Krishnan
+2,3
+†
+D
+R
+Dharma Raj
+4
+S
+S
+Surya Singh
+2,5
+V
+P
+Vivek Parashar
+6
+D
+V
+Deepmala Vishwakarma
+2
+R
+S
+Rachna Soni
+6
+K
+C
+Krushna Chandra Sahoo
+7
+Y
+S
+Yogesh Sabde
+8,9
+A
+P
+Ashish Pathak
+6,10
+M
+P
+Manju Purohit
+6,10
+S
+A
+Salla Atkins
+11,12
+C
+S
+Cecilia Stålsby Lundborg
+10
+K
+R
+Kamran Rousta
+13
++6 more
+V
+D
+Vishal Diwan
+2,9,10
+† *
+1.
+School of Public Health, ICMR-National Institute of Epidemiology, Chennai, India
+2.
+Division of Environmental Monitoring and Exposure Assessment (Water and Soil), ICMR-National Institute for Research in Environmental Health, Bhopal, India
+3.
+Department of Public Health and Community Medicine, School of Medicine and Public Health, Central University of Kerala, Kasaragod, India
+4.
+Division of Biostatistics and Bioinformatics, ICMR-National Institute for Research in Environmental Health, Bhopal, India
+5.
+Faculty of Biological Sciences, Academy of Scientific and Innovative Research (AcSIR), Ghaziabad, India
+6.
+R D Gardi Medical College, Ujjain, India
+7.
+Department of Health Research, Ministry of Health and Family Welfare, Delhi, India
+8.
+Department of Environmental Health and Epidemiology, ICMR-National Institute for Research in Environmental Health, Bhopal, India
+9.
+Faculty of Medical Research, Academy of Scientific and Innovative Research (AcSIR), Ghaziabad, India
+10.
+Department of Global Public Health, Karolinska Institutet, Stockholm, Sweden
+11.
+Global Health and Development, Faculty of Social Sciences, Tampere University, Tampere, Finland
+12.
+WHO Collaborating Centre on Health in All Policies and Social Determinants of Health, Tampere University, Tampere, Finland
+13.
+Swedish Centre for Resource Recovery, University of Borås, Borås, Sweden
+See more
+Article metrics
+View details
+Abstract
+Introduction:
+Effective management of municipal solid waste (MSW)is a persistent challenge in India, where rapid urbanization and limited infrastructure contribute to unscientific disposal practices. Household (HH) waste constitutes the largest share of MSW, yet reliable data on its generation and composition remain scarce. This study presents a baseline assessment conducted in Ujjain, Madhya Pradesh, as part of the I-MISS intervention on HH waste segregation.
+Methodology:
+A cross-sectional survey was undertaken among 215 HHs across slum and non-slum areas. Waste was collected daily for seven consecutive days, sorted into 23 predefined fractions, and analyzed for per capita and per HH-level generation, composition, and mis-sorting.
+Results:
+Findings reveal an average daily per capita generation of 141.0 g and 146.7 g,and per HH generation of 651.4 g. Organic waste formed the largest fraction (69.1%), followed by plastics, paper, and textiles. Nearly half (48.1%) of the dry waste stream was mis-sorted, mainly due to organic and sanitary fractions being placed incorrectly. Mis-sorting was more pronounced in slum HHs, particularly for sanitary and hazardous sharp waste. Statistical analysis highlighted that family size, house type, and socio-economic status (SES) significantly influenced waste generation patterns, with smaller HHs and middle-income groups producing more waste.
+Discussion:
+The study underscores the urgent need to strengthen HH-level segregation through targeted behavioral interventions and improved infrastructure. Emphasizing composting, recycling, and the safe disposal of sanitary and hazardous waste can enhance resource recovery and reduce environmental risks. These findings provide crucial evidence to inform urban waste management policies and design locally appropriate, sustainable strategies for Indian cities.
+Highlights
+Seven days of continuous door-to-door HHwaste collection and segregation were conducted in Ujjain city.
+Average daily waste generation was 141.0 g per capita and 651.4 g per HH, with organic waste (69.1%) as the major fraction.
+Nearly 48% of dry waste was mis-sorted, mainly due to organic and sanitary waste.
+HHsize, type of house, and SES significantly influenced waste generation patterns.
+Introduction
+Effective municipal solid waste (MSW) management remains a pressing challenge in low- and middle-income countries (LMICs) (
+Vinti and Vaccari, 2022
+). India’s rapid urbanization and population growth exacerbated the waste management issue due to the limited infrastructure and resources (
+Chikowore, 2021
+;
+Goswami et al., 2024
+). According to the Central Pollution Control Board (CPCB) annual report 2020–21, India generates 62 million tonnes (Mt) per year of solid waste, of which only 50% is treated and 32% remains unaccounted (
+CPCB, 2022
+). This trend in waste generation is projected to continue rising, with India expected to surpass countries like Germany, which is currently having 4
+th
+rank in total waste generation (
+Gour and Singh, 2023
+). Household (HH) waste makes up a substantial portion of MSW in India (
+Singh et al., 2024
+), with more than half comprised of biodegradable organic fraction (
+CPCB, 2022
+). Despite the implementation of Solid Waste Management (SWM) Rules 2016 (
+Ministry of Environment, Forest and Climate change, 2016
+), most of the generated waste is unscientifically managed mainly via open dumping and unscientific landfilling in most of the regions in India (
+Farooq et al., 2024
+;
+Meena et al., 2023
+;
+Patel et al., 2023
+). Waste management is even more challenging with the diverse composition of the waste stream, consisting of food waste, plastics, papers, metals, electronics, etc. (
+Radhakrishnan et al., 2024
+). The generation, composition, and management vary with communities and regions within the country (
+Goswami et al., 2024
+).
+Thus, understanding the waste generation rate and the composition of the generated waste is of utmost importance in developing solutions for waste management issues (
+Awasthi et al., 2023
+). Precise and reliable data at the regional level is vital in planning and assessing the environmental impact of waste management (
+Saidan et al., 2017
+;
+Suthar and Singh, 2015
+). Currently, comprehensive data on waste composition is lacking in India, which is one of the factors for inadequate waste management (
+Radhakrishnan et al., 2024
+).
+Several factors, such as HH type, HH size, education level, and occupation of the family members are affecting waste generation and waste composition, which are documented by various studies (
+Awasthi et al., 2023
+;
+Deshpande et al., 2024
+;
+Goswami et al., 2024
+; T.
+Singh et al., 2024
+). Waste generators have a significant responsibility in managing the waste from the source, which was emphasized in the SWM rule 2016 (
+Ministry of Environment, Forest and Climate change, 2016
+), as their actions directly influence the quality and quantity of waste generated. Understanding the importance of waste composition analysis is essential, as it provides valuable insights into the types of waste being produced, which can inform targeted waste reduction strategies and infrastructure development. By equipping residents with knowledge about the environmental impact of improper waste disposal and the benefits of recycling, communities can foster a culture of sustainability.
+The present study represents the baseline assessment of an intervention study entitled “Effects of improved information and volunteer support on segregation of solid waste at the HHlevel in urban settings in India (I-MISS) - a cluster Randomized Control Trial (cRCT) (
+Kalyanasundaram et al., 2021
+).
+Waste composition or pick analysis is a method used to characterize and categorize the different types of materials present in a waste stream (
+Dahlén and Lagerkvist, 2008
+). This process is significant for understanding the waste composition, identifying opportunities for recycling and waste minimization, and developing effective strategies for waste management (
+Dahlén and Lagerkvist, 2008
+). Understanding the waste composition helps develop an effective waste management system (
+Bisinella et al., 2017
+). It allows municipalities and organizations to modify their strategies based on the types and quantities of waste generated. Identifying the components of waste that can be recycled or reused enables better resource recovery planning (
+Bisinella et al., 2017
+). This can contribute to developing recycling programs and various other waste management programs. Understanding waste composition provides insights into waste management behaviors and the factors influencing the waste generation and disposal practices of community members, who are the key stakeholders in SWM (
+Suthar and Singh, 2015
+). This information helps policymakers develop effective waste management strategies based on local needs (
+Suthar and Singh, 2015
+).
+The insights from the waste composition analysis, help to understand the segregation practices of the community members. Furthermore, the findings of this study can serve as a model for other communities facing similar waste management challenges, demonstrating the importance of understanding local waste generation characteristics as a foundation for effective and sustainable waste management strategies. Comprehensive waste composition analysis, therefore, serves as a cornerstone for achieving sustainable waste management goals, especially in regions where waste management systems are still developing.
+The current study is the first in India to involve continuous door-to-door waste collection and segregation over a one-week period to identify the waste composition and obtain region-specific data. The present study was conducted to estimate the per capita solid waste generation among selected slum and non-slum HHs, to understand the composition of waste from HHs in Ujjain city, to determine the proportion of misclassified or missorted waste, and to identify the socio-economic factors influencing waste generation at the HH level.
+Methodology
+Study design
+A cross-sectional survey that collects socio-demographic details of the HH members and seven days of continuous waste collection from the selected HHs.
+Study setting
+The study was conducted in Ujjain city, which has a total population of approximately half a million (
+Population Census, 2011
+). Ujjain comprises152,488 HHs, of which 120,141 people reside in slum areas. Ujjain is ranked 10
+th
+in the country under Swachh Survekshan rankings, among cities with a population ranging from 100,000 to one million, and holds the 2nd rank in the state. It was awarded the best city in “Maximum citizen participation,” and it has a 3-star rating for the Garbage Free Cities (GFC) ranking (
+Swachh Survekshan, 2022
+).
+Eight wards from 54 administrative wards under Ujjain Municipal Corporation (UMC) were selected for the I-MISS project using simple random sampling. Eight wards, comprising 880 HHs, that includes slum and non-slum HHs, were selected for the cRCT. The study setting and sampling details are provided in the protocol (
+Kalyanasundaram et al., 2021
+). The geographical map of the study setting is illustrated in
+Figure 1
+.
+Figure 1
+Geographical map of Ujjain city within the state of Madhya Pradesh, India.
+Study population
+For the present waste composition study, two of the eight I-MISS project wards were then selected by simple random sampling, and all 110 trial HHs in each of these two wards were included, resulting in a study sample of 220 HHs. Thus, although data for this analysis come from only two wards, both the ward-level selection (from the eight I-MISS project wards) and the inclusion of all trial HHs within those wards follow probabilistic procedures embedded in the published trial framework. This approach helps to reduce selection bias and provides more robust estimates of HH waste generation and segregation for the I-MISS project wards. There are1,113 members in the HHs of the selected two wards, including both slum and non-slum HHs, to ensure that the sample representation is from all socio-economic groups.
+Pilot study
+Pilot study was conducted in April 2022 to assess the feasibility of pick analysis/ waste composition, to estimate the resources (manpower, materials, and cost) required, and to understand the operational difficulties of conducting the waste composition study (
+Kalyanasundaram et al., 2023
+).
+Training
+Twenty-three volunteers, seventeen for pick analysis and six for visual inspection (non-pick analysis), were recruited for the waste composition analysis study based on their willingness to participate. Four female and thirteen male volunteers were selected for pick analysis. They were further divided into four groups (two per ward), with one supervisor assigned to each group. All volunteers were given 6 days of training along with mock practice.
+Data collection method (pick analysis)
+The waste composition, analysis, was conducted from February to March 2023 for continuous 8 days, in which the first day was considered a “trial day,” during which the waste from desired HHs was collected and taken to the segregation site for disposal to ensure that the main pick analysis did not include waste from the previous days. The sampling period was guided by both feasibility (given the intensive manual collection and sorting) and current methodological guidance for municipal solid waste composition studies. International standards (
+ASTM D5231-92, 2016
+) recommend determining mean composition from manual sorting of samples collected over at least one week, and many HH waste composition studies similarly use single multi-day campaigns to balance representativeness and logistical constraints (
+Dahlén and Lagerkvist, 2008
+). The waste was collected in the morning, between 6 and 9 a.m., before the UMC waste collection vehicle reached the HHs. The schedule of UMC vehicles was documented before the study, and accordingly, the wards were visited for waste collection. We ensured that there were no special events or festivals during data collection to prevent the routine waste generation rate of the HHs from being affected. All 220HHs were visited a day before the waste collection, and the members were informed regarding the waste collection and its purpose. The visit also served to familiarize the volunteers with the HHs and the HH members. The weighing instruments used in the study were calibrated prior to its commencement. Permission from the UMC was obtained prior to the study, and one copy of the permission was provided to all the supervisors. Additionally, approval was granted for the request to utilize the UMC-designated segregation site and the designated helpers for the segregation process. The detailed step-by-step process of waste composition analysis is as follows:
+Door-to-door waste collection: Four groups comprising a total of 17 volunteers and 4 supervisors were assigned for waste collection. For each ward, two groups were assigned that include 4–5 volunteers and a supervisor in each group. The two groups in each ward evenly divided the responsibility for collecting waste from five clusters, including in total 110 HHs. The volunteers visited the allocated HHs daily for 7 days and collected the waste generated from each HH in separate color-coded bags, with each color representing a different type of waste. Five color-coded polythene bags were used separately for dry, wet, sanitary, hazardous, and unsegregated waste. The weight of the empty polythene was recorded before waste collection and removed during the data analysis stage to ensure the accurate measurements. All the volunteers were provided with masks and gloves to ensure their safety. Special roles were assigned to each volunteer within each group. Upon visiting each house, the HH members were told to bring their HH waste, and one volunteer inspected the HH waste and asked members to tell the types of waste in their bins. Another volunteer documented the type of waste reported by the HH members, and an estimated percentage of mis-sorted waste in the bin was recorded in the field form. The third volunteer collected the waste into separate color-coded bags based on the type of waste told by the HH members. Once collected, the bags were sealed immediately, and HH IDs and cluster codes were marked on each bag. The sealed bags were then kept together in larger polythene bags according to waste types. There were three color codes for big polythene bags. One was for dry waste, which also includes sanitary and hazardous waste; the second was for organic waste, and the third was for unsegregated waste. Once the larger polythene bag was filled, it was sealed and labeled with the number of HHs and the cluster code over the bag. Each such larger polythene bag was referred to as a “lot.” Each lot comprises waste from the same cluster. The fourth volunteer shifted the sealed lots to the waste collection vehicle.
+Transportation: The collected lot of waste was transported to the UMC-designated segregation site. Two vehicles were hired for waste collection.
+Segregation site: The segregation site was organized according to the types of waste. The site was divided into two sections for each ward: one for dry waste, including dry, sanitary, hazardous, and unsegregated waste, and another for wet waste, where it was segregated into different waste fractions. Similarly, two weighing sections were arranged for each ward.
+Weighing: The waste transported to the segregation site was shifted by the volunteers to the respective weighing sections; wet waste in the wet waste weighing section and dry waste in the dry waste weighing section corresponded to the wards. Each color-coded bag from the respective lot was weighed by one volunteer and recorded in the study form by another volunteer. The weight of the polythene bag used for the waste collection was recorded before the waste collection. The weightedbags with waste were emptied into a 60 L dustbin and shifted to the respective segregation section (dry and wet section).
+Segregation: After weighing, each waste was transferred to the segregation platform. Twenty-three waste fractions were developed by the study team, under the category of wet and dry waste. The dry waste category include paper wastes (cardboards, newspapers and news prints,tetrapacks, etc.), plastic waste (packaged plastic, PET bottles and other plastic wastes), glass wastes, metal waste, textile wastes, wood waste, and those classified as sanitary and hazardous waste. The wet waste category mainly includes food waste and garden waste. The detailed list of waste fraction used in this study is given in the supplementary file 1. The segregation platform was divided into two sections: dry waste and wet waste section. In the dry waste section, twenty-two dustbins, labeled with the names of different waste fractions, were arranged. Similarly, three labeled dustbins were organized in the wet waste section, where only wet wastes were segregated. Volunteers, supervisors, and UMC-assigned waste management workers were involved in the segregation process. Personal protective items like gloves, masks, aprons, and head and foot covers were distributed to everyone involved in the segregation process to avoid the risk of exposure to harmful substances, germs, or allergens. After segregation, the different waste fractions were deposited into the respective dustbins.
+Weighing of segregated waste: The segregated waste fractions were weighed separately, and the weight was recorded in the study form. The weight of the polythene bags where wastes were deposited was recorded earlier.
+At the end of the day, all the collected and segregated waste was handed over to the municipality for further waste management. Further, the respective supervisors reviewed all the forms to ensure no mistakes in the data. Subsequently, the data forms were stored in separate files based on different clusters.
+Data entry and analysis
+The data recorded on paper forms was entered into an Excel sheet. Data was analyzed using Excel and SPSS version 25. Per capita, per HH waste generation (total/dry/wet waste), and the proportion of each waste fraction were calculated. The proportion of the misclassified waste in dry and wet waste bins was calculated. The socio-demographic variables, such as type of residence, were categorized as slum/non-slum, based on the I-MISS-cRCT protocol (
+Kalyanasundaram et al., 2023
+) that followed the definition given by the Census of India (
+Ministry of Home Affairs, Government of India, 2011
+;
+Nolan, 2015
+). The socio-economic status (SES) was determined based on the modified Kuppuswamy scale 2023 (M.
+Radhakrishnan and Nagaraja, 2023
+). This scale incorporates parameters such as the education and occupation of the HH head and the monthly family income. Based on this composite score, HHs were initially categorized into five classes: upper, upper-middle, lower-middle, upper-lower, and lower. For easier presentation and interpretation, these five categories were later consolidated into three classes: lower, upper lower, and lower middle/upper middle. The type of house; pucca, kaccha and semipucca was determined based on the criteria of the census of India (
+Ministry of Home Affairs, Government of India, 2011
+). According to census of India, pucca house refers to the house in which the roof and wall made of permanent materials such as stones, bricks, concrete, cement etc. whereas kachha house made of temporary materials such as grass, mud, bamboo, plastic sheets etc. The semi pucca houses refers to the house in which either the roof or wall, (not both) made of permanent materials and the other with temporary materials. The total number of family members were recoded as families having up to three members, 4–6 members and greater than six members (as family divide in three group). The correlation among waste generation, total number of family members, and income was calculated. Kolmogorov–Smirnov and Shapiro–Wilk tests were done to determine the normality of the data. The
+p
+value <0.05 indicates the non-normal distribution of the data and expressed in Median and Inter Quartile Range (IQR). The Mann–Whitney U test was applied for two-group comparisons (e.g., area of residence& type of house), and the Kruskal-Wallis test was used for variables with more than two categories (e.g., family size &SES). A
+p
+-value of <0.05 was considered statistically significant.
+Per capita waste generation was obtained through dividing the total waste generated by the total HH by number of family members, multiplied by the number of days [Total waste collected / (total number of family members *number of days)]. It helps understand the average waste generated individually within the study population during the study period. It offers insights into waste generation patterns across the population.
+Per HH waste generation was obtained by dividing total waste generated by the number of HHs, multiplied by the number of days [Total waste generated / (number of HHs * number of days)]. It will provide the average amount of waste generated by each HHduring the study period.
+The proportion of mis-sorted waste is calculated by determining the fraction of incorrectly sorted waste out of the total waste. It indicates the effectiveness of waste segregation practices by the HH members, in which lower values suggest better segregation.
+The proportion of each waste fraction is important for waste management planning and is calculated by dividing the total weight of a specific waste fraction by the total weight of the waste.
+Results
+In the present study, 220 HHs (176 non-slum and 44 slum HHs) from two wards under UMC were visited for waste collection, including however, waste collection was done only from 215 due to the relocation of few HHs or the members were not present in during the waste collection. The socio-demographic characteristics of the study HHs are shown in
+Table 1
+.
+Table 1
+Variables
+Category
+Non-slum (176)
+Slum (44)
+Total (220)
+N
+%
+N
+%
+N
+%
+Type of house
+Pucca
+151
+85.8
+34
+77.3
+185
+84.1
+Semi Pucca/ Kuccha
+25
+14.2
+10
+22.7
+35
+15.9
+Family size
+Up to 3 members
+41
+23.3
+7
+15.9
+48
+21.8
+4–6 members
+109
+61.9
+26
+59.1
+135
+61.4
+> 6 Members
+26
+14.8
+11
+25.0
+37
+16.8
+Socio-economic status
+Lower Class
+74
+42.1
+19
+43.2
+93
+42.3
+Upper lower
+78
+44.3
+16
+36.4
+94
+42.7
+Lower middle/ Upper middle
+24
+13.6
+9
+20.4
+33
+15.0
+Total
+176
+100.0
+44
+100.0
+220
+100.0
+Socio-demographic characteristics of study households.
+These study findings provide essential insights into the generation and composition of different types of waste produced from HHs. The study found that the average per capita waste generation was 141.0 g, whereas 651.4 g was generated per HH. The largest component of waste generated was wet waste, with an average per capita generation of 81.2 g, followed by dry waste, with 51.8 g/person/day. Similarly, at the HH level, 382.7 g of wet waste was generated, accounting for the largest portion of HH waste, and an average of237 g of dry waste was generated daily from HHs. The generation of unsegregated waste (22.8 g/HH/day) reflects the inconsistency in the segregation practices at HH.
+Table 2
+details the average daily per capita (individual) and per HH generation of different types of waste from the study HHs.
+Table 2
+Waste categories
+Household level
+Individual level
+Mean (95% CI)
+Mean (95% CI)
+Wet waste
+382.7 (331, 434.4)
+81.2 (70.1, 92.3)
+Dry waste
+237 (209.4, 264.6)
+51.8 (45, 58.6)
+Unsegregated waste
+8.6 (0, 18.7)
+2.3 (0, 5.5)
+Sanitary waste
+0.3 (0, 0.9)
+0.1 (0, 0.2)
+Hazardous waste
+22.8 (11.8, 33.9)
+5.6 (2.7, 8.5)
+Total waste
+651.4 (552.2, 752.5)
+141.0 (117.8, 165.1)
+Average daily waste generation (in grams) at household and per capita level.
+Individual waste and HHwaste were strongly correlated (
+r
+= 0.756,
+p
+< 0.001). Family size was negatively related to individual waste (
+r
+= −0.229,
+p
+< 0.001) but positively related to HHwaste (
+r
+= 0 0.327,
+p
+< 0.001), indicating that larger families generate more total waste but slightly less waste per person. Income showed weak associations with waste, displaying no meaningful correlation with individual waste (
+r
+= −0.057) and only a small positive correlation with HHwaste (
+r
+= 0.113). Income was also weakly but significantly related to family size (
+r
+= 0.129,
+p
+< 0 0.001).
+Waste generation may be influenced by various factors such as type of house, type of residence, family size, and SES. Our study highlights a significant association between waste generation and socio-demographic variables such as family size, type of house, and SES. Although the type of residence (slum/non-slum) was not statistically significant for waste generation, slum HHs had slightly higher median values than non-slum HHs. The findings from our study show that individuals residing in pucca houses generate a higher amount of waste, specifically wet waste (
+p
+= 0.047), while individuals from Semi-pucca/Kachha houses generate the lowest amount. There is no significant difference in dry waste generation and the type of house. Our study shows that family size has a significant influence on HH waste generation (wet waste-
+p
+= 0.014; dry waste-
+p
+= 0.005; total waste
+p
+= 0.001). Findings revealed an inverse relationship, in which higher per capita waste generation occurs in smaller HHs (up to 03 members), contrary to larger HHs (>6 members) which produce significantly less per capita waste. There was no statistical significance shown by SES waste generation. Although, individuals from middle economic groups produce a higher amount of waste, compared to other socioeconomic classes. The per capita daily generation of wet, dry, and total waste based on various socio-demographic variables is detailed in
+Table 3
+.
+Table 3
+Variables/category
+Wet waste
+Dry waste
+Total waste
+Median (IQR)
+p
+-value
+Median (IQR)
+p
+-value
+Median (IQR)
+p
+-value
+Type of residence*
+Non-slum
+55.1 (87.1)
+0.062
+35.9 (39.8)
+0.393
+104.1 (107.1)
+0.157
+Slum
+71.7 (92.5)
+33.9 (46.2)
+113.8 (168.6)
+Type of house*
+Pucca
+64.3 (86.7)
+0.047
+#
+34.1 (41.3)
+0.311
+105 (119.0)
+0.730
+Semi-pucca/Kachha
+38.9 (68.9)
+41.9 (37.8)
+100 (102.7)
+Family size**
+Up to 3 members
+88.6 (148.9)
+0.014
+#
+58 (58.8)
+0.005
+#
+166.9 (179.5)
+0.001
+#
+4–6 members
+54.9 (84.4)
+35.7 (39.3)
+103.1 (95.2)
+> 6 Members
+55.9 (47.9)
+28.5 (15.8)
+87.6 (77.2)
+Socio-economic status**
+Lower class
+61.1 (66.8)
+0.627
+33.6 (35)
+0.467
+100 (74.8)
+0.305
+Upper lower
+67.2 (104)
+34.5 (42.5)
+124.6 (129.3)
+Lower middle/upper
+54.9 (88.1)
+37.7 (46.1)
+103.8 (140.8)
+Daily generation of organic waste, dry waste and total waste based on different type of residence, type of house, family size and socio-economic status by individuals.
+*
+P
+value by Mann–Whitney U test, **
+p
+value by Kruskal Wallis test, #
+p
+-value<0.05 is statistically significant.
+Further analysis of each section (dry and wet) of collected waste revealed that almost half (48.1%) of the waste in the dry waste section was mis-sorted, with a higher percentage of organic waste (35.6%), followed by sanitary waste (6.5%). Though a slight difference in the proportion of mis-sorted waste between slum and non-slum HHs, a notable percentage of sanitary waste (10.5%) and sharp waste (2.9%) was found in the dry bin from slum HHs, which is comparatively higher than non-slum HHs. However, mis-sorted organic waste was higher (37.4%) in non-slum HHs. Only 6% of mis-sorted waste was found in the wet waste section. The percentage distribution of mis-sorted waste in dry and wet waste bins slum and non-slumHHs is shown in
+Table 4
+.
+Table 4
+Type of mis-sorted waste
+Total HH
+Non slum
+Slum
+Wt (g)
+%
+Wt (g)
+%
+Wt (g)
+%
+(I) Mis-sorted waste in dry waste bin
+Organic food waste
+1,15,640
+35.6
+91,370
+37.5
+24,270
+29.9
+Garden waste
+12,210
+3.8
+8,710
+3.6
+3,500
+4.3
+Sanitary waste
+21,180
+6.5
+12,660
+5.2
+8,520
+10.5
+Hazardous
+7,235
+2.2
+4,145
+1.7
+3,090
+3.8
+Total mis-sorted waste
+1,56,265
+48.1
+1,16,885
+47.9
+39,380
+48.6
+Total Dry waste
+3,24,915
+100.0
+2,43,815
+100.0
+81,100
+100.0
+(II) Mis-sorted waste in wet waste bin
+Other dry wastes
+30,640
+6.0
+22,965
+5.9
+7,675
+6.3
+Total wet waste
+5,09,040
+100.0
+3,86,925
+100.0
+1,22,115
+100.0
+Percentage distribution of mis-sorted waste in total dry waste bin and total wet waste bin during one week.
+The detailed segregation of the collected waste showed that the largest proportion (69%) of the waste generated was organic food waste. The other significant waste fraction that makes up a notable portion of the waste was recyclable materials, including plastic packaging (3%), other plastics (3%), paper packaging (2.5%), other paper (2.3%), and other residual waste (4%). Textile/cloth waste (3.14%) and sanitary waste (2.85%) also comprise a notable share in the total waste composition. A minor share (below 3%) of waste was represented by e-waste, hazardous pharmaceuticals, sharp, chemical, and other wood waste. Non-slum HHs generate significantly more waste across most of the categories, however, slum HHs produce a relatively higher proportion of sanitary and residual waste.
+Figure 2
+illustrates the distribution of HH waste fraction, while
+Table 5
+compares the percentage composition of waste between slum and non-slum HHs.
+Figure 2
+Proportion of waste fraction generated from all HHs.
+Table 5
+Items
+Non-slum (%)
+Slum (%)
+Overall (%)
+Organic food waste
+70.32
+65.14
+69.06
+Organic garden waste
+2.96
+3.94
+3.20
+Residual waste in organic waste bin
+3.56
+3.68
+3.59
+Plastic packaging
+3.12
+2.83
+3.05
+Other plastics
+2.86
+2.95
+2.88
+PET bottles
+0.31
+0.52
+0.36
+Paper packaging
+2.58
+2.25
+2.50
+Newspaper and newsprints
+0.93
+0.67
+0.87
+Other paper waste
+2.39
+1.97
+2.29
+Paper cardboards
+0.41
+0.24
+0.37
+Metal packaging
+0.05
+0.06
+0.05
+Aluminium cans
+0.01
+0.00
+0.01
+Other metal waste
+0.20
+0.50
+0.27
+Glass packaging
+0.29
+0.61
+0.36
+Other glass waste
+0.05
+0.03
+0.05
+Textile/all types of cloth waste
+3.40
+2.37
+3.14
+Wood packaging
+0.00
+0.00
+0.00
+Other wood waste
+0.23
+0.25
+0.24
+Sanitary waste
+2.05
+5.33
+2.85
+Hazardous chemical waste
+0.17
+0.15
+0.17
+Hazardous Sharp waste
+0.14
+1.13
+0.38
+Hazardous e-waste
+0.08
+0.05
+0.07
+Medicinal/pharmaceutical waste
+0.34
+0.17
+0.29
+Residual waste in dry waste bin
+3.55
+5.16
+3.95
+Total waste
+100.00
+100.00
+100.00
+Percentage distribution of different waste fraction (s) by the type of residence.
+Discussion
+Understanding the waste generation patterns of HHs, along with analyzing the key factors influencing waste generation, is important for framing the best interventions to improve waste management. This study examines the waste generation and segregation patterns of 215 HHs, highlighting the key factors influencing HH waste generation and segregation, and understanding the key differences across residence type (slum/non-slum), family size, SES, and house type.
+The average daily per capita waste generation was 141 g, which was less compared to the daily per capita waste generation of UMC of 440.5 g/person/day (
+Sahoo et al., 2024
+). Our findings are slightly higher than the national average of 123.45 g/person/day and the state average of <100 g/person/day (
+CPCB, 2021
+). It also aligns with the daily per capita waste generation of other Indian cities such as Nashik (190 g), Imphal (190 g), Rajkot (210 g), and Guwahati (200 g) (
+Meena et al., 2023
+). In our study, more than half of the total waste is organic waste (69%), followed by plastic and paper waste. Similar findings of higher organic waste generation were observed in studies by
+Ramachandra et al. (2018)
+,
+Phuong et al. (2021)
+, and
+Suthar and Singh (2015)
+. The findings suggest that most of the waste generated can be effectively managed through proper segregation practices. The higher amount of organic waste creates an opportunity to promote composting and biogas techniques, which were successfully implemented in cities like Indore (
+Samuel et al., 2024
+), Bobbili, Mysuru, and Vengurla (
+Atin and Subhasish, 2021
+). Dry waste comprises the second major portion of the waste composition, which mainly includes recyclables such as plastic (6.3%), paper (6.3%), and textiles (3.8%). The plastic waste generation was similar to the study done in Dehradun (~7%) (
+Suthar and Singh, 2015
+) and Puducherry (10.4%) (
+Pattnaik and Reddy, 2010
+), whereas a higher percentage of plastic waste (22%) was observed in a Varanasi study (
+Srivastava et al., 2014
+). It opens the opportunity to encourage recycling, which not only benefits the environment but also creates employment opportunities (
+Asanousi Lamma, 2021
+).
+The substantial amount of unsegregated waste (23.4 g/HH/day) and almost half (48.1%) of the mis-sorted waste in the dry waste bin highlight the inadequacy in the HH segregation practices. The mis-sorted waste in our study was mainly comprised of a significant share of organic waste, followed by sanitary waste, which is less than the Swedish study (
+Rousta and Ekström, 2013
+), where approximately 53% of the waste was found to be mis-sorted. Specifically, our study shows a notable proportion of sanitary and hazardous sharp waste. In addition, these concerns are significantly higher in slum areas, necessitating interventions that focus more on slum HHs. The reason for the presence of mis-sorted waste in slum HHs may be the use of single dustbins, misguided waste disposal practices, lack of segregation practices, and lack of awareness on segregation and disposal practices (
+Farooq et al., 2024
+;
+Kihila et al., 2021
+;
+Meena et al., 2023
+;
+Yoada et al., 2014
+).
+As identified by various studies (
+Awasthi et al., 2023
+;
+Deshpande et al., 2024
+;
+Goswami et al., 2024
+;
+Saran et al., 2024
+; T.
+Singh et al., 2024
+), socio-demographic conditions play a significant role in HHwaste generation. In our study, factors such as family size, type of house, and SEShave a notable influence on waste generation. The current study shows that per capita waste generation is higher in small HHs (<6 members), which is supported by
+Sujauddin et al. (2008)
+, in which per capita waste generation decreases with increased family size. Various other studies have supported the negative relationship between waste generation and family size (
+Gharagozloo and Ghazizade, 2023
+;
+Miezah et al., 2015
+). In contrast, several studies have documented a positive correlation between waste generation and family size (
+Khan et al., 2016
+;
+Noufal et al., 2020
+;
+Saran et al., 2024
+;
+Suthar and Singh, 2015
+). Higher per capita in smaller HHs could be attributable to inefficient resource utilization, more wastage per person, etc. In comparison, in larger HHs, resource consumption is shared, and they tend to utilize resources better. Similarly, kachha houses comparatively generate more waste, particularly wet waste, than pucca or semipucca houses.
+Rakesh et al. (2024)
+revealed a lack of awareness on waste segregation and disposal practices among HHs in the kachha type.
+Vetter-Gindele et al. (2019)
+explained a contrast result from our study, which identified higher wet waste generation from larger buildings. Similar findings were observed in a study conducted in Greater Accra (
+Chapman-Wardy et al., 2021
+). Considering the association of SES with waste generation, middle-classHHs generate more waste, especially organic/wet waste. The findings were corroborated by the study reported by
+Ramachandra et al. (2018)
+, which found that middle-income HHs tend to generate more waste compared to lower- and higher-income HHs. A survey-based study in Chennai highlighted contrasting findings in which lower economic groups produce more waste (
+Deshpande et al., 2024
+), whereas our study revealed lesser waste generation in lower economic groups compared to other groups. Our study identified that median total and wet waste generation was higher in slum HHs than in non-slum HHs, although statistically not significant to explain the difference. However, the presence of a higher amount of sanitary and sharp waste in slum HHs suggests giving more priority to these areas while designing the interventions.
+Overall, our findings explicitly suggest the strong need for public awareness of different waste types and their disposal methods. The study recommends considering family size, SES, and type of house to ensure the effectiveness of the interventions, since they have a significant role in determining HH waste generation.
+Methodological considerations
+This study presents the waste composition analysis/pick analysis that quantitatively measures and categorizes HH solid waste generated from 215 HHs of Ujjain city. The physical sorting of the collected waste provides detailed information on the composition of waste, segregation efficiency, opportunities for recycling and composting, and developing effective strategies for waste management.
+Strength
+This is the first study in India that involves seven days of continuous door-to-door waste collection and segregation to understand the region-specific data of waste composition to develop effective strategies to improve waste management. It revealed the actual HH waste segregation behavior of the residents in the study setting. Moreover, the method uncovered the socio-economic disparities in waste generation and segregation, which indicates the relevance of socio-economic factors to be considered in waste management planning and policy decisions.
+Limitations
+This study has certain limitations. This analysis is based on HHs from two randomly selected wards within the I-MISS project trial area, which may limit the generalizability of findings to other urban contexts with different socio-cultural and infrastructural conditions. Waste collection and segregation were carried out continuously for seven days in one season, without accounting for seasonal or event-related variations in waste generation. However, as a part of the cRCT, there will be a follow-up assessments at different time points (midline, endline and post intervention), which will provide additional data on changes in HH waste generation and segregation behavior over time. The resource- and labor-intensive nature of the methodology, along with reliance on manual sorting, may have introduced minor classification or weighing errors. The per capita waste generation was calculated using the baseline number of HH members, and we did not record day-to-day presence or temporary visitors during the 7-day collection period. This may have led to some inaccuracy in PCG estimates, with possible underestimation when HH members were away but still included in the denominator, and overestimation when visitors or relatives staying with the HH contributed to waste generation but were not accounted for in the HH count. HH awareness of being observed could also have influenced segregation behavior. Finally, while the study focused on quantitative weight-based composition and mis-sorting, it did not capture qualitative aspects such as recyclability quality or underlying behavioral reasons for incorrect segregation.
+Recommendations
+The present study delves into the HH waste generation and composition patterns based on different socio-demographic conditions in an urban setting in India, suggesting the need for strengthening segregation behavior at HHs. The study findings recommend that policymakers promote composting, biogas, and recycling techniques, especially in remote areas, which help create a clean environment and also offer wealth opportunities to the community. The higher proportion of sanitary and sharp waste from the slum areas projects a lack of awareness and the underlying scarcity of infrastructure for proper disposal in these areas. This indicates to reinforce the public awareness programs, behavioral change communication interventions to promote waste segregation behavior, and improve waste disposal infrastructure, especially in remote areas.
+Statements
+Data availability statement
+The original contributions presented in the study are included in the article/
+Supplementary material
+, further inquiries can be directed to the corresponding authors.
+Ethics statement
+The studies involving humans were approved by the study was approved by the Institutional Ethical Committee of ICMR – National Institute for Research in Environmental Health, Bhopal (NIREH/BPL/IEC/2020–21/41 dated April 21, 2020) and Institutional ethics committee of R D Gardi Medical College, Ujjain (03/2020 dated March 12, 2020). The studies were conducted in accordance with the local legislation and institutional requirements. The participants provided their written informed consent to participate in this study.
+Author contributions
+MK: Conceptualization, Data curation, Formal analysis, Investigation, Methodology, Supervision, Validation, Writing – original draft. KK: Data curation, Formal analysis, Methodology, Validation, Writing – original draft, Project administration, Visualization. DR: Formal analysis, Methodology, Investigation, Software, Validation, Writing – review & editing. SS: Validation, Writing – review & editing, Conceptualization, Data curation, Methodology, Supervision, Visualization. VP: Data curation, Methodology, Supervision, Writing – review & editing, Project administration. DV: Data curation, Writing – review & editing, Formal analysis, Visualization. RS: Data curation, Writing – review & editing, Methodology, Project administration, Supervision, Validation. KS: Methodology, Supervision, Validation, Writing – review & editing, Conceptualization. YS: Conceptualization, Methodology, Supervision, Writing – review & editing, Project administration, Visualization. AP: Conceptualization, Methodology, Project administration, Supervision, Writing – review & editing, Validation. MP: Methodology, Project administration, Supervision, Validation, Writing – review & editing. SA: Methodology, Supervision, Writing – review & editing, Conceptualization, Visualization. CS: Methodology, Supervision, Writing – review & editing, Project administration, Resources. KR: Methodology, Supervision, Writing – review & editing, Conceptualization, Investigation, Validation, Visualization. VD: Conceptualization, Investigation, Methodology, Supervision, Writing – review & editing, Data curation, Formal analysis, Funding acquisition, Project administration, Resources.
+Funding
+The author(s) declared that financial support was received for this work and/or its publication. The work was supported by the Swedish Research Council (FORMAS) for Environment, Agricultural Sciences, and Spatial Planning (grant no: 2019–00439).
+Acknowledgments
+We sincerely thank the residents of Ujjain city for their participation in this study. We also acknowledge the Ujjain Municipal Corporation for granting permission to conduct the study and for providing logistical support. We are grateful to the staff of ICMR - NIREH (Water & Soil Division) and RDGMC, Ujjain for their assistance in data collection and database management. We also thank all I-MISS project staff and data collectors for their support during the pick analysis. We are further thankful to Mr. Priyank Soni, Ms. Reena Parihar, and Mr. Giriraj Singh for their support in field supervision.
+Conflict of interest
+The author(s) declared that this work was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest.
+Generative AI statement
+The author(s) declared that Generative AI was not used in the creation of this manuscript.
+Any alternative text (alt text) provided alongside figures in this article has been generated by Frontiers with the support of artificial intelligence and reasonable efforts have been made to ensure accuracy, including review by the authors wherever possible. If you identify any issues, please contact us.
+Publisher’s note
+All claims expressed in this article are solely those of the authors and do not necessarily represent those of their affiliated organizations, or those of the publisher, the editors and the reviewers. Any product that may be evaluated in this article, or claim that may be made by its manufacturer, is not guaranteed or endorsed by the publisher.
+Supplementary material
+The Supplementary material for this article can be found online at:
+https://www.frontiersin.org/articles/10.3389/frsus.2025.1707300/full#supplementary-material
+References
+1
+Asanousi Lamma
+D. O. A.
+(
+2021
+).
+The impact of recycling in preserving the environment
+.
+International Journal of Applied Research
+,
+7
+,
+297
+–
+302
+.
+Google Scholar
+2
+ASTM D5231-92
+. (
+2016
+).
+Standard test method for determination of the composition of unprocessed municipal solid waste
+.
+ASTM International
+. doi:
+10.1520/D5231-92R16
+CrossRef
+Google Scholar
+3
+Atin
+B.
+Subhasish
+P.
+(
+2021
+).
+Waste-wise cities: Best practices in municipal solid waste management
+.
+Centre for Science and Environment and NITI Aayog, New Delhi
+.
+https://www.niti.gov.in/sites/default/files/2021-12/Waste-Wise-Cities.pdf
+Google Scholar
+4
+Awasthi
+P.
+Chataut
+G.
+Khatri
+R.
+(
+2023
+).
+Solid waste composition and its management: a case study of Kirtipur Municipality-10
+.
+Heliyon
+9
+:
+e21360
+. doi:
+10.1016/j.heliyon.2023.e21360
+,
+Pubmed Abstract
+CrossRef
+Google Scholar
+5
+Bisinella
+V.
+Götze
+R.
+Conradsen
+K.
+Damgaard
+A.
+Christensen
+T. H.
+Astrup
+T. F.
+(
+2017
+).
+Importance of waste composition for life cycle assessment of waste management solutions
+.
+J. Clean. Prod.
+164
+,
+1180
+–
+1191
+. doi:
+10.1016/j.jclepro.2017.07.013
+CrossRef
+Google Scholar
+6
+Chapman-Wardy
+C.
+Asiedu
+L.
+Doku-Amponsah
+K.
+Mettle
+F. O.
+(
+2021
+).
+Modeling the amount of waste generated by households in the Greater Accra region using artificial neural networks
+.
+J. Environ. Public Health
+2021
+,
+1
+–
+12
+. doi:
+10.1155/2021/8622105
+,
+Pubmed Abstract
+CrossRef
+Google Scholar
+7
+Chikowore
+N.
+(
+2021
+).
+Factors influencing household waste management practices in Zimbabwe
+.
+J. Mater. Cycles Waste Manag.
+23
+,
+386
+–
+393
+. doi:
+10.1007/s10163-020-01129-9
+CrossRef
+Google Scholar
+8
+CPCB
+. (
+2021
+). Annual Report 2021–2022 on Implementation of Solid Waste Management Rules, 2016. Available online at:
+https://cpcb.nic.in/uploads/MSW/MSW_AnnualReport_2021-22.pdf#page=9.11
+Google Scholar
+9
+CPCB
+. (
+2022
+). Available online at:
+https://cpcb.nic.in/rules-4/
+Google Scholar
+10
+Dahlén
+L.
+Lagerkvist
+A.
+(
+2008
+).
+Methods for household waste composition studies
+.
+Waste Manag.
+28
+,
+1100
+–
+1112
+. doi:
+10.1016/j.wasman.2007.08.014
+,
+Pubmed Abstract
+CrossRef
+Google Scholar
+11
+Deshpande
+A.
+Ramanathan
+V.
+Babu
+K.
+(
+2024
+).
+Assessing the socio-economic factors affecting household waste generation and recycling behavior in Chennai: a survey-based study
+.
+Int. J. Sci. Res. Arch.
+(Article 2)
+11
+:
+2
+. doi:
+10.30574/ijsra.2024.11.2.0487
+CrossRef
+Google Scholar
+12
+Farooq
+M.
+Thulasiraman
+A. V.
+Manzoor
+Z.
+Tripathi
+S.
+Nisa
+F. U.
+Farooq
+A.
+et al
+. (
+2024
+).
+Comprehensive characterization of unscientifically disposed municipal solid waste (MSW) in Kashmir region, India
+.
+Environ. Monit. Assess.
+196
+:(Article
+1
+–
+14
+). doi:
+10.1007/s10661-024-12581-7
+,
+Pubmed Abstract
+CrossRef
+Google Scholar
+13
+Gharagozloo
+S.
+Ghazizade
+M. J.
+(
+2023
+).
+The influence of socio-economic and psychological factors on the composition of household solid waste in Farahzad neighborhood, Tehran, Iran
+.
+Environ. Health Insights
+17
+:
+11786302231195794
+. doi:
+10.1177/11786302231195794
+,
+Pubmed Abstract
+CrossRef
+Google Scholar
+14
+Goswami
+M.
+Maurya
+P.
+Nautiyal
+S.
+Banerjee
+S.
+Gupta
+A. K.
+Premkumar
+A.
+(
+2024
+).
+Status of household solid waste in Bengaluru and its periphery: synergies and disjunctions between waste management practices and circular economy
+.
+J. Mater. Cycles Waste Manag.
+26
+,
+295
+–
+312
+. doi:
+10.1007/s10163-023-01826-1
+CrossRef
+Google Scholar
+15
+Gour
+A. A.
+Singh
+S. K.
+(
+2023
+).
+Solid waste management in India: a state-of-the-art review
+.
+Environ. Eng. Res.
+28
+:220249. doi:
+10.4491/eer.2022.249
+CrossRef
+Google Scholar
+16
+Kalyanasundaram
+M.
+Krishnan
+K.
+Diwan
+V.
+(
+2023
+).
+Review of composition analysis (pick analysis) of waste generated from household: a pilot study in Ujjain city, India, by S. Singh, K. C. Sahoo, R. Soni, V. Parashar, N. Mathankar, A. Pathak, Y. Sabde, C. Stålsby Lundborg, S. Atkins, & K. Rousta
+.
+Heliyon
+9
+:
+e19902
+. doi:
+10.1016/j.heliyon.2023.e19902
+,
+Pubmed Abstract
+CrossRef
+Google Scholar
+17
+Kalyanasundaram
+M.
+Sabde
+Y.
+Annerstedt
+K. S.
+Singh
+S.
+Sahoo
+K. C.
+Parashar
+V.
+et al
+. (
+2021
+).
+Effects of improved information and volunteer support on segregation of solid waste at the household level in urban settings in Madhya Pradesh, India (I-MISS): protocol of a cluster randomized controlled trial
+.
+BMC Public Health
+21
+:
+694
+. doi:
+10.1186/s12889-021-10693-0
+,
+Pubmed Abstract
+CrossRef
+Google Scholar
+18
+Khan
+D.
+Kumar
+A.
+Samadder
+S. R.
+(
+2016
+).
+Impact of socioeconomic status on municipal solid waste generation rate
+.
+Waste Manag.
+49
+,
+15
+–
+25
+. doi:
+10.1016/j.wasman.2016.01.019
+,
+Pubmed Abstract
+CrossRef
+Google Scholar
+19
+Kihila
+J. M.
+Wernsted
+K.
+Kaseva
+M.
+(
+2021
+).
+Waste segregation and potential for recycling -a case study in Dar es Salaam City, Tanzania
+.
+Sustainable Environment
+7
+,
+01
+–
+13
+. doi:
+10.1080/27658511.2021.1935532
+CrossRef
+Google Scholar
+20
+Meena
+M. D.
+Dotaniya
+M. L.
+Meena
+B. L.
+Rai
+P. K.
+Antil
+R. S.
+Meena
+H. S.
+et al
+. (
+2023
+).
+Municipal solid waste: opportunities, challenges and management policies in India: a review
+.
+Waste Manag. Bull.
+1
+,
+4
+–
+18
+. doi:
+10.1016/j.wmb.2023.04.001
+CrossRef
+Google Scholar
+21
+Miezah
+K.
+Obiri-Danso
+K.
+Kádár
+Z.
+Fei-Baffoe
+B.
+Mensah
+M. Y.
+(
+2015
+).
+Municipal solid waste characterization and quantification as a measure towards effective waste management in Ghana
+.
+Waste Manag.
+46
+,
+15
+–
+27
+. doi:
+10.1016/j.wasman.2015.09.009
+,
+Pubmed Abstract
+CrossRef
+Google Scholar
+22
+Ministry of Environment, Forest and Climate change
+. (
+2016
+).
+Solid Waste Management Rule 2016
+. Available online at:
+https://cpcb.nic.in/uploads/MSW/SWM_2016.pdf
+Google Scholar
+23
+Ministry of Home Affairs, Government of India
+. (
+2011
+).
+Census of India-2011
+.
+Office of the Registrar General & Census Commissioner, India
+. Available online at:
+https://censusindia.gov.in/census.website/en
+Google Scholar
+24
+Nolan
+L. B.
+(
+2015
+).
+Slum definitions in urban India: implications for the measurement of health inequalities
+.
+Popul. Dev. Rev.
+41
+,
+59
+–
+84
+. doi:
+10.1111/j.1728-4457.2015.00026.x
+,
+Pubmed Abstract
+CrossRef
+Google Scholar
+25
+Noufal
+M.
+Yuanyuan
+L.
+Maalla
+Z.
+Adipah
+S.
+(
+2020
+).
+Determinants of household solid waste generation and composition in Homs City, Syria
+.
+J. Environ. Public Health
+2020
+,
+1
+–
+15
+. doi:
+10.1155/2020/7460356
+,
+Pubmed Abstract
+CrossRef
+Google Scholar
+26
+Patel
+J.
+Mujumdar
+S.
+Srivastava
+V. K.
+(
+2023
+).
+Municipal solid waste management in India—current status, management practices, models, impacts, limitations, and challenges in future
+.
+Adv. Environ. Res.
+12
+,
+95
+–
+111
+. doi:
+10.12989/AER.2023.12.2.095
+CrossRef
+Google Scholar
+27
+Pattnaik
+S.
+Reddy
+M. V.
+(
+2010
+).
+Assessment of municipal solid waste management in Puducherry (Pondicherry), India
+.
+Resour. Conserv. Recycl.
+54
+,
+512
+–
+520
+. doi:
+10.1016/j.resconrec.2009.10.008
+CrossRef
+Google Scholar
+28
+Phuong
+N.
+Yabar
+H.
+Mizunoya
+T.
+(
+2021
+).
+Characterization and analysis of household solid waste composition to identify the optimal waste management method: a case study in Hanoi City, Vietnam
+.
+Earth
+2
+,
+1046
+–
+1058
+. doi:
+10.3390/earth2040062
+CrossRef
+Google Scholar
+29
+Population Census
+. (
+2011
+).
+Ujjain city population 2025 | literacy and Hindu Muslim population
+.
+https://www.census2011.co.in/census/city/296-ujjain.html
+Google Scholar
+30
+Radhakrishnan
+T.
+Manimekalan
+A.
+Ramaswamy
+S. P.
+Kumar
+V. N.
+Meena
+P. S.
+Pragasan
+L. A.
+(
+2024
+).
+Cognizing waste: a comprehensive quantitative and characterization analysis of municipal solid waste in Coimbatore City municipal corporation, India
+.
+J. Mater. Cycles Waste Manag.
+26
+,
+1840
+–
+1853
+. doi:
+10.1007/s10163-024-01933-7
+CrossRef
+Google Scholar
+31
+Radhakrishnan
+M.
+Nagaraja
+S. B.
+(
+2023
+).
+Modified Kuppuswamy socioeconomic scale 2023: stratification and updates
+.
+Int. J. Community Med. Public Health
+10
+,
+4415
+–
+4418
+. doi:
+10.18203/2394-6040.ijcmph20233487
+CrossRef
+Google Scholar
+32
+Rakesh
+M.
+Ravali
+A.
+Shruddha
+K.
+Kumar
+D. S.
+(
+2024
+).
+Perception and practice of household solid waste management practices in rural Mysuru district: a cross-sectional study
+.
+Int. J. Community Med. Public Health
+11
+,
+4941
+–
+4947
+. doi:
+10.18203/2394-6040.ijcmph20243667
+CrossRef
+Google Scholar
+33
+Ramachandra
+T. V.
+Bharath
+H. A.
+Kulkarni
+G.
+Han
+S. S.
+(
+2018
+).
+Municipal solid waste: generation, composition and GHG emissions in Bangalore, India
+.
+Renew. Sust. Energ. Rev.
+82
+,
+1122
+–
+1136
+. doi:
+10.1016/j.rser.2017.09.085
+CrossRef
+Google Scholar
+34
+Rousta
+K.
+Ekström
+K. M.
+(
+2013
+).
+Assessing incorrect household waste sorting in a medium-sized Swedish city
+.
+Sustainability
+5
+:
+4349
+. doi:
+10.3390/su5104349
+CrossRef
+Google Scholar
+35
+Sahoo
+K. C.
+Kalyanasundaram
+M.
+Singh
+S.
+Soni
+R.
+Parashar
+V.
+Pathak
+A.
+et al
+. (
+2024
+).
+Service providers and program managers’ perspectives on household waste segregation in Ujjain, India
+.
+Sustainable Environment
+.
+Google Scholar
+36
+Saidan
+M. N.
+Drais
+A. A.
+Al-Manaseer
+E.
+(
+2017
+).
+Solid waste composition analysis and recycling evaluation: Zaatari Syrian refugees camp, Jordan
+.
+Waste Manag.
+61
+,
+58
+–
+66
+. doi:
+10.1016/j.wasman.2016.12.026
+,
+Pubmed Abstract
+CrossRef
+Google Scholar
+37
+Samuel
+M.
+Yadav
+A.
+Warsi
+A.
+(
+2024
+).
+Cleaning an Indian City: a case of Indore municipal corporation
+.
+Emerg. Econ. Cases J.
+6
+,
+71
+–
+77
+. doi:
+10.1177/25166042231210687
+CrossRef
+Google Scholar
+38
+Saran
+M.
+Mohd
+S.
+Choubey
+V.
+Kumar
+A.
+Rajak
+A.
+Kumar
+M.
+(
+2024
+).
+An assessment of household solid waste management in Mainpuri, Uttar Pradesh, India
+.
+Eco Cities
+5
+:
+2878
+. doi:
+10.54517/ec2878
+CrossRef
+Google Scholar
+39
+Singh
+T.
+Naik
+A.
+Uppaluri
+R. V. S.
+(
+2024
+).
+Characterization of municipal solid waste generation and seasonal classification for various socio-demographic groups in Guwahati city
+.
+J. Mater. Cycles Waste Manag.
+26
+,
+1210
+–
+1230
+. doi:
+10.1007/s10163-023-01870-x
+CrossRef
+Google Scholar
+40
+Srivastava
+R.
+Krishna
+V.
+Sonkar
+I.
+(
+2014
+).
+Characterization and management of municipal solid waste: a case study of Varanasi city, India
+.
+Int. J. Curr. Res. Acad. Rev.
+2
+,
+10
+–
+16
+.
+Google Scholar
+41
+Sujauddin
+M.
+Huda
+S. M. S.
+Hoque
+A. T. M. R.
+(
+2008
+).
+Household solid waste characteristics and management in Chittagong, Bangladesh
+.
+Waste Manag.
+28
+,
+1688
+–
+1695
+. doi:
+10.1016/j.wasman.2007.06.013
+,
+Pubmed Abstract
+CrossRef
+Google Scholar
+42
+Suthar
+S.
+Singh
+P.
+(
+2015
+).
+Household solid waste generation and composition in different family size and socio-economic groups: a case study
+.
+Sustain. Cities Soc.
+14
+,
+56
+–
+63
+. doi:
+10.1016/j.scs.2014.07.004
+CrossRef
+Google Scholar
+43
+Swachh Survekshan
+.
+2022
+. Available online at:
+https://ss2022.sbmurban.org/#/scorecard
+Google Scholar
+44
+Vetter-Gindele
+J.
+Braun
+A.
+Warth
+G.
+Bui
+T. T. Q.
+Bachofer
+F.
+Eltrop
+L.
+(
+2019
+).
+Assessment of Household Solid Waste Generation and Composition by Building Type in Da Nang, Vietnam
+.
+Resources.
+8
+,
+171
+. doi:
+10.3390/resources8040171
+,
+Pubmed Abstract
+CrossRef
+Google Scholar
+45
+Vinti
+G.
+Vaccari
+M.
+(
+2022
+).
+Solid waste Management in Rural Communities of developing countries: an overview of challenges and opportunities
+.
+Clean Technologies
+4
+,
+1138
+–
+1151
+. doi:
+10.3390/cleantechnol4040069
+,
+Pubmed Abstract
+CrossRef
+Google Scholar
+46
+Yoada
+R. M.
+Chirawurah
+D.
+Adongo
+P. B.
+(
+2014
+).
+Domestic waste disposal practice and perceptions of private sector waste management in urban Accra
+.
+BMC Public Health
+14
+:
+697
+. doi:
+10.1186/1471-2458-14-697
+,
+Pubmed Abstract
+CrossRef
+Google Scholar
+Summary
+Keywords
+household waste
+,
+waste characterisation
+,
+municipal solid waste
+,
+waste segregation at source
+,
+socio-economic factors
+,
+India
+,
+pick analysis
+Citation
+Kalyanasundaram M, Krishnan K, Raj D, Singh S, Parashar V, Vishwakarma D, Soni R, Sahoo KC, Sabde Y, Pathak A, Purohit M, Atkins S, Stålsby Lundborg C, Rousta K and Diwan V (2026)
+Quantitative assessment of household waste composition and segregation pattern in urban settings of Ujjain, Madhya Pradesh: a pick analysis/waste composition analysis study
+.
+Front. Sustain.
+6:1707300. doi:
+10.3389/frsus.2025.1707300
+Received
+17 September 2025
+Revised
+01 December 2025
+Accepted
+09 December 2025
+Published
+15 January 2026
+Volume
+6 - 2025
+Edited by
+Farshid Pahlevani
+, University of New South Wales, Australia
+Reviewed by
+Manoj Kumar
+, Jawaharlal Nehru University, India
+Thulasi Radhakrishnan
+, JSS Academy of Higher Education and Research, India
+Updates
+Check for updates
+Copyright
+© 2026 Kalyanasundaram, Krishnan, Raj, Singh, Parashar, Vishwakarma, Soni, Sahoo, Sabde, Pathak, Purohit, Atkins, Stålsby Lundborg, Rousta and Diwan.
+This is an open-access article distributed under the terms of the
+Creative Commons Attribution License (CC BY)
+. The use, distribution or reproduction in other forums is permitted, provided the original author(s) and the copyright owner(s) are credited and that the original publication in this journal is cited, in accordance with accepted academic practice. No use, distribution or reproduction is permitted which does not comply with these terms.
+*
+Correspondence: Vishal Diwan,
+vishal.diwan@icmr.gov.in
+;
+vishal.diwan@ki.se
+†
+          These authors have contributed equally to this work
+Disclaimer
+All claims expressed in this article are solely those of the authors and do not necessarily represent those of their affiliated organizations, or those of the publisher, the editors and the reviewers. Any product that may be evaluated in this article or claim that may be made by its manufacturer is not guaranteed or endorsed by the publisher.
+Article metrics
+View details
+Download
+PDF
+Download other formats
+ReadCube
+epub
+XML
+Cite article
+Share article
+Our quality
+Expert judgment makes science stronger
+Behind every published article stand expert reviewers safeguarding science. Discover our rigorous approach to peer review.
+Learn about peer review
+PDF
+Download other format
+ReadCube
+epub
+XML
+Outline
+Figures
+Cite
+Share
+Metrics
+More
+Outline
+Figures
+Cite article
+Copy to clipboard
+Copy citation
+Export citation file
+BibTex
+EndNote
+Reference Manager
+Simple Text file
+Share article
+Facebook
+X
+LinkedIn
+Email
+WeChat
+Share on WeChat
+Scan with WeChat to share this article
+Article metrics
+Guidelines
+Author guidelines
+Services for authors
+Policies and publication ethics
+Editor guidelines
+Fee policy
+Explore
+Articles
+Research Topics
+Journals
+How we publish
+Outreach
+Frontiers Forum
+Frontiers Policy Labs
+Frontiers for Young Minds
+Frontiers Planet Prize
+Connect
+Help center
+Emails and alerts
+Contact us
+Submit
+Career opportunities
+Follow us
+© 2026 Frontiers Media SA. All rights reserved.
+Privacy policy
+|
+Terms and conditions
+|
+Accessibility statement

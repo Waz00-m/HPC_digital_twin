@@ -1,0 +1,232 @@
+Primetals: aluminium rolling control
+Original source: https://www.primetals.com/en/portfolio/solutions/cold-rolling/non-ferrous/aluminum/alu-tcs/
+
+ALU TCS for Aluminum Cold Rolling Mills
+Contact Us
+Aluminum
+ALU TCS for Aluminum Cold Rolling Mills
+Compact and Integrated Technological Control System for Single Aluminum Cold Rolling Mills
+Solutions
+Automation
+Cold Rolling
+ALU TCS (Technological Control System) for Single Aluminum Cold Rolling Mills
+The ALU TCS (Technological Control System) developed by Primetals Technologies is a cutting-edge solution for various types of single cold mills, designed to enhance productivity and ensure superior product quality. This system integrates seamlessly into existing operations, offering a compact and efficient solution that minimizes downtime and maximizes throughput. Its modular design allows for easy customization and upgrades, making it a versatile choice for various types of single cold mills. This control system offers exceptional precision in managing strip thickness and flatness, enabling producers of steel, aluminum, non-ferrous metals, and stainless steel to consistently meet the highest standards of quality and efficiency.
+The ALU TCS (Technological Control System) is a premier solution for single cold rolling mills due to its advanced features and robust performance. It incorporates automatic gauge and flatness control, which are crucial for maintaining tight tolerances and achieving high-quality output. The system's model-based flatness expert utilizes state-of-the-art technology to optimize all available actuators in the mill stand, ensuring optimal flatness results for the strip. This flexibility enables the control system to adapt to various mill configurations, providing the necessary adaptability to meet diverse production requirements.
+Integrating models and intelligent algorithms enables precise control, significantly reducing flatness errors and improving overall product quality. The ALU TCS (Technological Control System)'s modern human-machine interface design supports intuitive operation, guiding operators through the daily running of the mill. This system enhances operational efficiency and supports sustainable production practices by optimizing resource use and yield.
+The accuracy of the finished strip's thickness is a key quality standard. Primetals Technologies has developed a sophisticated thickness control algorithm that uses all available measurement signals and actuators in the mill to ensure high gauge quality. This enables the selection and implementation of optimal control strategies tailored to specific production needs.
+ALU TCS (Technological Control System) Features
+Advanced model-based flatness expert
+: enhanced flatness control for superior strip quality
+Automatic gauge control
+: ensure precise strip thickness management for consistent product standards
+Modular structure
+: designed for easy upgrades and customization, adapting to various mill configurations
+Compatibility
+: available for cold mill types such as foil mills, reversing mills, 4 Hi, 6 Hi, X-Hi, and Sendzimir mills
+Automatic gauge control features (depending on mill configuration)
+Feed forward / feedback controller
+: enhance response accuracy for strip thickness adjustments
+Massflow controller
+: maintain consistent material flow during rolling operations
+Thin strip rolling
+: optimize rolling processes for thin gauge materials
+Elongation controller
+: strip elongation regulation for uniformity and quality
+Coil eccentricity expert:
+address coil eccentricity issues to improve rolling stability
+Roll eccentricity expert
+: manages roll eccentricity to ensure consistent strip thickness and quality.
+ALU TCS (Technological Control System) Benefits
+High-quality production
+: precise control over strip thickness and flatness.
+Enhanced product quality
+: minimize flatness and thickness defects, enhancing customer satisfaction
+Maximized yield
+: shortens off-gauge lengths
+Increased flexibility
+: adaptability to various mill configurations for flexible operations across different setups.
+Aluminium single cold mill
+TCS PLC
+Single cold mill HMI screen
+TCS flatness HMI screen
+Aluminium single cold mill
+TCS PLC
+Single cold mill HMI screen
+TCS flatness HMI screen
+Services
+Explore Next Level Services. Now
+Services
+Consulting
+Consulting Services
+Consulting services support every stage of a plant's lifecycle, leveraging decades of expertise to benefit producers worldwide.
+Learn more
+Services
+Maintenance
+Maintenance & Repairs
+Premium equipment and exceptional technical solutions for customers worldwide.
+Learn more
+Services
+Spare Parts
+Spare Parts & Products
+Designed to extend the lifetime of steel plant equipment, ensuring timely delivery of the right components.
+Learn more
+Discover all services
+Services
+Explore Next Level Services. Now
+Discover all services
+Services
+Consulting Services
+Consulting services support every stage of a plant's lifecycle, leveraging decades of expertise to benefit producers worldwide.
+Learn more
+Services
+Maintenance & Repairs
+Premium equipment and exceptional technical solutions for customers worldwide.
+Learn more
+Services
+Spare Parts & Products
+Designed to extend the lifetime of steel plant equipment, ensuring timely delivery of the right components.
+Learn more
+Discover Related Solutions & Services
+Solutions
+Non-Ferrous
+Aluminum Foil Rolling Mills
+Enhance rolling efficiency, achieve exceptional foil quality, and ensure ultra-precise control with cutting-edge automation systems for aluminum foil rolling mills. Meet market demands with speeds of 2,000 m/min, precise flatness, and ultra-thin thickness production.
+Learn more
+Solutions
+Non-Ferrous
+Aluminum Cold Rolling Mill
+Achieve tight tolerance and exceptional flatness with aluminum cold rolling mills. Optimize yield, enhance strip quality, and boost productivity with advanced automation and proven solutions.
+Learn more
+Solutions
+Hot Rolling
+Aluminum Hot Rolling Mill
+Achieve superior aluminum sheet and plate quality with advanced hot rolling mills. Boost productivity, improve surface quality, and enhance safety with flexible, high-performance solutions.
+Learn more
+Solutions
+Automation
+The Edge Wipe: Aluminum Strip Coolant Removal
+Achieve cleaner aluminum strip edges with the Edge Wipe system. Reduce coolant contamination, enhance edge dryness, improve quality, and minimize environmental impact in aluminum rolling processes.
+Learn more
+Solutions
+Non-Ferrous
+Air Bearing Shapemeter: Flatness Measurement for Aluminium Rolling
+Ensure precise flatness in aluminum rolling with the Air Bearing Shapemeter. Achieve high-quality production, uniform tension, and efficient operation with real-time flatness measurement.
+Learn more
+Solutions
+Non-Ferrous
+Hot Edge Induction Heating for Aluminum Cold Rolling Mills
+Improve strip flatness and reduce tight edge issues with Hot Edge Induction Heating. Achieve higher speeds, energy efficiency, and fewer strip breaks.
+Learn more
+Discover Related Solutions & Services
+Solutions
+Non-Ferrous
+Aluminum Foil Rolling Mills
+Enhance rolling efficiency, achieve exceptional foil quality, and ensure ultra-precise control with cutting-edge automation systems for aluminum foil rolling mills. Meet market demands with speeds of 2,000 m/min, precise flatness, and ultra-thin thickness production.
+Learn more
+Solutions
+Non-Ferrous
+Aluminum Cold Rolling Mill
+Achieve tight tolerance and exceptional flatness with aluminum cold rolling mills. Optimize yield, enhance strip quality, and boost productivity with advanced automation and proven solutions.
+Learn more
+Solutions
+Hot Rolling
+Aluminum Hot Rolling Mill
+Achieve superior aluminum sheet and plate quality with advanced hot rolling mills. Boost productivity, improve surface quality, and enhance safety with flexible, high-performance solutions.
+Learn more
+Solutions
+Automation
+The Edge Wipe: Aluminum Strip Coolant Removal
+Achieve cleaner aluminum strip edges with the Edge Wipe system. Reduce coolant contamination, enhance edge dryness, improve quality, and minimize environmental impact in aluminum rolling processes.
+Learn more
+Solutions
+Non-Ferrous
+Air Bearing Shapemeter: Flatness Measurement for Aluminium Rolling
+Ensure precise flatness in aluminum rolling with the Air Bearing Shapemeter. Achieve high-quality production, uniform tension, and efficient operation with real-time flatness measurement.
+Learn more
+Solutions
+Non-Ferrous
+Hot Edge Induction Heating for Aluminum Cold Rolling Mills
+Improve strip flatness and reduce tight edge issues with Hot Edge Induction Heating. Achieve higher speeds, energy efficiency, and fewer strip breaks.
+Learn more
+Discover Related Solutions & Services
+Solutions
+Non-Ferrous
+Aluminum Foil Rolling Mills
+Enhance rolling efficiency, achieve exceptional foil quality, and ensure ultra-precise control with cutting-edge automation systems for aluminum foil rolling mills. Meet market demands with speeds of 2,000 m/min, precise flatness, and ultra-thin thickness production.
+Learn more
+Solutions
+Non-Ferrous
+Aluminum Cold Rolling Mill
+Achieve tight tolerance and exceptional flatness with aluminum cold rolling mills. Optimize yield, enhance strip quality, and boost productivity with advanced automation and proven solutions.
+Learn more
+Solutions
+Hot Rolling
+Aluminum Hot Rolling Mill
+Achieve superior aluminum sheet and plate quality with advanced hot rolling mills. Boost productivity, improve surface quality, and enhance safety with flexible, high-performance solutions.
+Learn more
+Solutions
+Automation
+The Edge Wipe: Aluminum Strip Coolant Removal
+Achieve cleaner aluminum strip edges with the Edge Wipe system. Reduce coolant contamination, enhance edge dryness, improve quality, and minimize environmental impact in aluminum rolling processes.
+Learn more
+Solutions
+Non-Ferrous
+Air Bearing Shapemeter: Flatness Measurement for Aluminium Rolling
+Ensure precise flatness in aluminum rolling with the Air Bearing Shapemeter. Achieve high-quality production, uniform tension, and efficient operation with real-time flatness measurement.
+Learn more
+Solutions
+Non-Ferrous
+Hot Edge Induction Heating for Aluminum Cold Rolling Mills
+Improve strip flatness and reduce tight edge issues with Hot Edge Induction Heating. Achieve higher speeds, energy efficiency, and fewer strip breaks.
+Learn more
+Solutions
+Automation
+Cold Rolling
+Non-Ferrous
+Aluminum
+Improve Product Quality
+Increase Productivity
+Data Intelligence
+Modernization
+Assistant
+Feel free to contact us anytime!
+Do you have any questions about our solutions or services? Contact us—we're here for you!
+Contact us
+With Primetals Technologies always up-to-date!
+Subscribe to the Primetals Technologies Newsletter and stay informed and ahead with our insights. Subscribe now!
+Sign up
+About us
+Who We Are
+Our Locations
+QM and EHS
+Supply Chain Management
+Compliance
+News & Insights
+Press Releases
+Metals Magazine
+References
+Events & Webinars
+Media Resources
+Careers
+Job Opportunities
+Follow Us
+Imprint, Legal Disclaimer, and Privacy Policy
+© Primetals Technologies
+Printed on
+About us
+Who We Are
+Our Locations
+QM and EHS
+Supply Chain Management
+Compliance
+News & Insights
+Press Releases
+Metals Magazine
+References
+Events & Webinars
+Media Resources
+Careers
+Job Opportunities
+Follow Us
+© Primetals Technologies
+Imprint, Legal Disclaimer, and Privacy Policy

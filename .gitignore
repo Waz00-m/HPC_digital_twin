@@ -12,6 +12,10 @@ history/.cache/
 **/.data/
 **/.results/
 **/.impeccable/
+!foundry-dashboard/.impeccable/
+!foundry-dashboard/.impeccable/design.json
+!alumina-dashboard/.impeccable/
+!alumina-dashboard/.impeccable/design.json
 *.log
 *.tmp
 

@@ -1,5 +1,7 @@
 # PARAM Shavak runbook
 
+All three project surfaces must run offline. Read [the offline deployment contract](OFFLINE.md) before transferring or installing them; it covers runtime packages, local maps/sources, service images and target acceptance.
+
 The actual HPC changes are in this directory:
 
 - `preflight.sh`: read-only Python/CPU/tool discovery.

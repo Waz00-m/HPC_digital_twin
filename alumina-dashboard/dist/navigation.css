@@ -1,0 +1,35 @@
+/* The navigation extension preserves the source dashboard's visual design. */
+.header-actions { display: flex; align-items: center; gap: 22px; }
+.simulator-link.btn {
+  --size: 42px;
+  --btn-bg: #eaf1ff;
+  --btn-fg: #073689;
+  --btn-border: transparent;
+  --btn-shadow: 0 0 0 transparent;
+  --btn-inset: 0 0 0 transparent;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+  --fx-noise: none;
+  --radius-field: 3px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: #eaf1ff;
+  color: #073689;
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 700;
+  text-shadow: none;
+  gap: 9px;
+  white-space: nowrap;
+}
+.simulator-link.btn:hover { background: #fff; color: #073689; }
+.simulator-link svg { width: 18px; height: 18px; flex-shrink: 0; }
+@media (max-width: 1100px) { .header nav { display: none; } }
+@media (max-width: 700px) {
+  .header-actions { gap: 12px; }
+  .simulator-link.btn { padding: 9px 12px; font-size: 12px; }
+  .header-actions .menu-btn { width: 28px; height: 40px; overflow: hidden; font-size: 0; gap: 0; justify-content: center; }
+  .header-actions .menu-btn .plus { font-size: 26px; }
+}
