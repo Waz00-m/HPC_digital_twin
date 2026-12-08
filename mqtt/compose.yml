@@ -8,9 +8,6 @@ services:
     volumes:
       - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
       - mqtt-data:/mosquitto/data
-    networks:
-      ditto:
-        aliases: [smartbin-mqtt]
     healthcheck:
       test: ["CMD", "mosquitto_pub", "-h", "127.0.0.1", "-t", "health/broker", "-n"]
       interval: 15s
@@ -19,7 +16,3 @@ services:
     mem_limit: 64m
 volumes:
   mqtt-data:
-networks:
-  ditto:
-    external: true
-    name: docker_default

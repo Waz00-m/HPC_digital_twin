@@ -1,16 +1,16 @@
 #!/bin/bash
-# Compatible with the Bash 3.2 shipped by macOS.
+# Helpers compatible with the Bash 3.2 shipped by macOS.
 set -euo pipefail
 MACOS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 ROOT="$(cd "$MACOS_DIR/.." && pwd -P)"
 RUNTIME="$ROOT/.runtime/mac"
-COMPOSE_FILE="$RUNTIME/compose.json"
-PROJECT=smartbin-mac
+COMPOSE_FILE="$MACOS_DIR/python-compose.yml"
+PROJECT=smartbin-python
 die() { printf '\nERROR: %s\n' "$*" >&2; exit 1; }
 say() { printf '\n== %s ==\n' "$*"; }
 require_mac() {
-  [ "$(uname -s)" = Darwin ] || die 'These launchers run on macOS. Use the existing Windows launchers on Windows.'
-  [ "$(id -u)" -ne 0 ] || die 'Run this as your normal Mac account, not with sudo. The Docker installer will request admin permission when needed.'
+  [ "$(uname -s)" = Darwin ] || die 'These launchers run on macOS. Use the Windows launcher on Windows.'
+  [ "$(id -u)" -ne 0 ] || die 'Run this as your normal Mac account, not with sudo.'
 }
 source "$MACOS_DIR/docker.sh"
 dc() {
@@ -19,70 +19,45 @@ dc() {
   docker_cli compose --project-name "$PROJECT" -f "$COMPOSE_FILE" "$@"
 }
 wait_docker() {
-  discover_docker_cli || die 'Docker Desktop is not installed. Run Install-Mac.command first.'
+  discover_docker_cli || die 'Docker CLI is unavailable. Run Install-Mac.command, or finish installing Docker Desktop.'
   require_local_engine
   if ! docker_cli info >/dev/null 2>&1; then
     DOCKER_APP="$(find_docker_app || true)"
-    [ -n "$DOCKER_APP" ] || die 'Docker CLI is installed but its local engine is stopped and no Docker Desktop app was found. Start the existing engine, then rerun; it was not replaced.'
+    [ -n "$DOCKER_APP" ] || die 'Docker Desktop is installed but stopped. Start Docker Desktop and rerun.'
     open -a "$DOCKER_APP"
-    say 'Complete Docker Desktop first-run screens, including its terms and any macOS permission prompts'
-    printf 'Leave this Terminal open. Setup resumes when the Docker engine is running.\n'
+    say 'Complete Docker Desktop first-run screens and macOS prompts'
     local deadline=$((SECONDS + 900))
     until docker_cli info >/dev/null 2>&1; do
-      [ "$SECONDS" -lt "$deadline" ] || die 'Docker did not become ready. Finish Docker Desktop setup, then run this launcher again.'
+      [ "$SECONDS" -lt "$deadline" ] || die 'Docker did not become ready. Finish Docker Desktop setup, then rerun.'
       sleep 5
     done
   fi
-  docker_cli compose version >/dev/null 2>&1 || die 'The existing Docker installation lacks Compose. Finish or repair Docker Desktop; it was not reinstalled.'
-  local version
-  version="$(docker_cli compose version --short)"; version="${version#v}"
-  [ "${version%%.*}" -ge 2 ] || die 'Docker Compose v2 or newer is required. Update the existing installation; setup did not replace it.'
-  engine_platform >/dev/null
+  docker_cli compose version >/dev/null 2>&1 || die 'Docker Compose v2 or newer is required.'
   require_project_owner
 }
 resources() {
   local memory cpus
   memory="$(docker_cli info --format '{{.MemTotal}}')"
   cpus="$(docker_cli info --format '{{.NCPU}}')"
-  [ "$memory" -ge 3500000000 ] || die 'Allocate at least 4 GB memory to Docker Desktop (6 GB preferred) in Settings > Resources, Apply & Restart, then rerun this launcher.'
-  [ "$cpus" -ge 2 ] || die 'Allocate at least 2 CPU cores to Docker Desktop, Apply & Restart, then rerun.'
+  [ "$memory" -ge 2500000000 ] || die 'Allocate at least 3 GB memory to Docker Desktop in Settings > Resources.'
+  [ "$cpus" -ge 2 ] || die 'Allocate at least 2 CPU cores to Docker Desktop.'
 }
-wait_ditto() {
-  say 'Waiting for Ditto to become healthy (first startup may take several minutes)'
-  local deadline=$((SECONDS + 900))
-  until /usr/bin/curl --fail --silent --max-time 5 http://127.0.0.1:8090/health >/dev/null; do
-    [ "$SECONDS" -lt "$deadline" ] || die 'Ditto is not healthy. Run Status-Mac.command and see the troubleshooting section in docs/MACBOOK-GUIDE.md.'
-    sleep 5
+wait_services() {
+  say 'Waiting for the Python API, dashboard and simulator'
+  local deadline=$((SECONDS + 180))
+  until /usr/bin/curl --fail --silent --max-time 4 http://127.0.0.1:4324/health >/dev/null &&
+        /usr/bin/curl --fail --silent --max-time 4 http://127.0.0.1:4321/api/fleet >/dev/null &&
+        /usr/bin/curl --fail --silent --max-time 4 http://127.0.0.1:4318/api/state >/dev/null; do
+    [ "$SECONDS" -lt "$deadline" ] || {
+      dc ps --all || true
+      dc logs --tail 60 backend dashboard simulator mqtt || true
+      die 'The Python demo did not become ready. Recent service logs are shown above.'
+    }
+    sleep 2
   done
-}
-start_apps() {
-  # A running sidecar keeps its network namespace if nginx restarts. Its
-  # container ID can stay the same, so Compose does not notice the stale join.
-  local parent parent_namespace service app app_namespace
-  parent="$(dc ps --status running --quiet nginx)"
-  [ -n "$parent" ] || die 'The nginx container is not running; cannot attach the app services.'
-  parent_namespace="$(docker_cli exec "$parent" readlink /proc/self/ns/net)" || die 'Could not inspect the running Ditto network.'
-  for service in dashboard simulator history; do
-    app="$(dc ps --status running --quiet "$service")"
-    [ -n "$app" ] || continue
-    app_namespace="$(docker_cli exec "$app" readlink /proc/self/ns/net 2>/dev/null || true)"
-    if [ "$app_namespace" != "$parent_namespace" ]; then
-      say "Rejoining $service to the current Ditto network; saved data is preserved"
-      dc up -d --no-deps --no-build --pull never --force-recreate "$service"
-    fi
-  done
-  dc up -d --no-build --pull never dashboard simulator history
-}
-check_pipeline() {
-  if dc exec -T dashboard node macos/check.mjs "$@"; then return 0; fi
-  say 'History connection diagnostics'
-  /usr/bin/curl --fail --silent --show-error --max-time 5 http://127.0.0.1:4322/health || true
-  printf '\n'
-  dc logs --no-color --tail 30 history || true
-  die 'The history pipeline is not ready. The collector error and recent history logs are shown above; saved data was not reset.'
 }
 open_tools() {
   open 'http://127.0.0.1:4321/'
   open 'http://127.0.0.1:4318/'
-  printf '\nDashboard: http://127.0.0.1:4321/\nSpoofer:   http://127.0.0.1:4318/\nHistory:   http://127.0.0.1:4322/api/metrics\nDitto:     http://127.0.0.1:8090/ui/\n'
+  printf '\nDashboard:   http://127.0.0.1:4321/\nSimulator:   http://127.0.0.1:4318/\nPython API:  http://127.0.0.1:4324/api/fleet\n'
 }

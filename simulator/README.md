@@ -1,6 +1,6 @@
 # SmartBin simulator
 
-Local browser controls for virtual bin telemetry. Production demo messages go to the standalone Docker MQTT broker and Ditto native connectivity. Aedes is used only by isolated tests. No physical ESP8266/ESP32 is required; the original V1 application remains independent.
+Local browser controls for virtual bin telemetry. Messages go to the standalone Docker MQTT broker and the Python aiomqtt subscriber. Aedes is used only by isolated tests. No physical ESP8266/ESP32 is required; the original V1 application remains independent.
 
 ## Run on Windows
 
@@ -24,23 +24,23 @@ For a group, choose **All bins in selection**. Percentage mode applies the perce
 
 For automatic behaviour, expand **Automatic scenarios**, choose a scenario and rate, and **Apply scenario to selection**. Then **Start auto-send for all bins**. Only the selected bins change scenario, but all reporting bins publish at the interval. **Pause auto-send** freezes scenario progression and automatic publishes; manual Send reading remains available.
 
-To operate 100 bins, expand **More bin controls & fleet setup**, pause first, and choose **Create 100 bins**. Replacement discards current weights and scenarios. Generating simulated bins does not add corresponding records to the ontology or Ditto.
+To operate 100 bins, expand **More bin controls & fleet setup**, pause first, and choose **Create 100 bins**. Replacement discards current weights and scenarios. Add matching bin definitions to backend/bins.yaml before sending readings for newly generated bins.
 
 The page's **How to use & controls** link opens an operating guide with variable and action tables.
 
 The built-in broker and control panel bind to loopback only. To use another broker, expand MQTT settings, enter an `mqtt://` or `mqtts://` URL, choose credentials if needed, and apply. This does not alter the physical gateway. TLS certificate validation stays enabled. Only connect to brokers you intend to use for this experiment.
 
-## Send readings into Ditto
+## Send readings to the Python backend
 
-Start the complete local demo using ../Start-DigitalTwin.ps1 after Docker Desktop is ready. The broker is now the standalone Mosquitto service in ../mqtt/compose.yml; the simulator no longer hosts the live broker.
+Start the broker with docker compose -f ../mqtt/compose.yml up -d, then run the Python backend and dashboard using the commands in the repository README.
 
 1. Connect the local broker at mqtt://127.0.0.1:1884.
 2. Choose a bin and press Send reading. The MQTT topic carries its identity; the payload is the calibrated demo weight.
-3. Open the separate warehouse dashboard at http://127.0.0.1:4321/ to see the value read from Ditto, with percentage and alert derived from its current model.
+3. Open the separate warehouse dashboard at http://127.0.0.1:4321/ to see the value read from SQLite, with percentage and alert derived from the configured model.
 
-There is no bridge:ditto command or separate MQTT-to-HTTP relay. Ditto's native connection consumes the configured topics and runs its small payload mapper internally. The raw load feature contains weightKg, unit, warehouseId, receivedAt and source mqtt-native. Percentages and alerts are calculated by the read-only dashboard API, not stored by a relay.
+The Python service subscribes to smartbin/+/+/weight, validates the topic and payload against backend/bins.yaml, then updates the latest reading in SQLite. Percentage and alert values are calculated by the read API.
 
-See ../README.md for full startup/configuration and ../mqtt/README.md for the native connection. Run npm.cmd run verify:native for the nine-bin live test; it changes the virtual readings and writes ../mqtt/native-demo-results.json. The old demo-results.json is historical evidence from the superseded bridge experiment, not the current implementation.
+See ../README.md for the Python startup and MQTT configuration.
 
 ## Variables
 
@@ -67,7 +67,7 @@ See ../README.md for full startup/configuration and ../mqtt/README.md for the na
 | `sent`, `failed` | Global broker acknowledgements and failed publish attempts | Read-only, for this server session |
 | `connection.status` | Disconnected, connecting or connected | MQTT client connection events |
 
-Capacity changes affect only simulator configuration. To keep the ontology and Ditto aligned, update the OWL capacities and rerun the ontology importer separately. The 85% highlight is a display convention; it does not suppress messages or create a Ditto alarm.
+Capacity changes affect only simulator configuration. Update backend/bins.yaml separately to change the dashboard capacity and alert model. The 85% highlight is a display convention; it does not suppress messages or create an MQTT alert.
 
 ## Actions and scope
 
@@ -112,7 +112,7 @@ Optional JSON payload:
 
 QoS 1 (at least once), retain false, clean MQTT 3.1.1 session. Duplicate readings are possible under QoS 1. The activity table records broker acknowledgements, not downstream processing. During broker outages the engine advances running scenarios but skips new publishes; it resumes with current values after reconnection. A batch already in flight may be retried by MQTT.js. There is no historical replay of skipped samples.
 
-The actual ESP32 contract has not yet been supplied. This is a proposed contract to agree before connecting physical hardware; the prefix and numeric/JSON format are configurable. The bridge maps this development contract into Ditto. No physical radio, gateway firmware, sensor calibration, or physical fault behavior is validated by software simulation.
+The actual ESP32 contract has not yet been supplied. This is a proposed contract to agree before connecting physical hardware; the prefix and numeric/JSON format are configurable. The Python subscriber maps this development contract into the local database. No physical radio, gateway firmware, sensor calibration, or physical fault behavior is validated by software simulation.
 
 ## State, ports, and tests
 

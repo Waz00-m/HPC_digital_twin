@@ -3,27 +3,25 @@ import { readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { once } from 'node:events';
-import { createDittoClient } from '../shared/ditto-client.mjs';
-import { normalizeFleet } from '../shared/fleet.mjs';
 import { previewScenario } from '../simulation/engine.mjs';
 import { createScenarioStore } from '../simulation/store.mjs';
 const root = dirname(fileURLToPath(import.meta.url));
-export async function createDashboard({ port = 4321, client = createDittoClient(), storePath = resolve(root, '.data/scenarios.json') } = {}) {
+export async function createDashboard({ port = 4321, fleetProvider = null, storePath = resolve(root, '.data/scenarios.json') } = {}) {
   const store = createScenarioStore(storePath);
   let cached, pending;
   async function fleet() {
     if (cached?.expires > Date.now()) return cached.value;
     if (pending) return pending;
     pending = (async () => {
-      const [things, connection] = await Promise.allSettled([client.readThings(), client.request('/connections/smartbin-native-mqtt/status', { admin: true })]);
-      if (things.status === 'rejected') throw things.reason;
-      const value = { ...normalizeFleet(things.value), transport: connection.status === 'fulfilled'
-        ? { available: true, status: connection.value } : { available: false, error: connection.reason.message } };
+      const response = fleetProvider ? await fleetProvider() :
+        await fetch((process.env.SMARTBIN_API_URL || 'http://127.0.0.1:4324') + '/api/fleet', { signal: AbortSignal.timeout(10000) });
+      const value = fleetProvider ? response : await response.json();
+      if (!fleetProvider && !response.ok) throw new Error(value.detail || value.error || 'Python backend is unavailable.');
       cached = { expires: Date.now() + 1500, value }; return value;
     })();
     try { return await pending; } finally { pending = null; }
   }
-  const assets = new Map([['/', ['index.html', 'text/html']], ['/app.js', ['app.js', 'text/javascript']], ['/operations.js', ['operations.js', 'text/javascript']], ['/styles.css', ['styles.css', 'text/css']]]);
+  const assets = new Map([['/', ['index.html', 'text/html']], ['/app.js', ['app.js', 'text/javascript']], ['/operations.js', ['operations.js', 'text/javascript']], ['/styles.css', ['styles.css', 'text/css']], ['/warehouse-hero.svg', ['warehouse-hero.svg', 'image/svg+xml']]]);
   function json(res, status, body) { res.writeHead(status, { 'content-type': 'application/json' }); res.end(JSON.stringify(body)); }
   const server = http.createServer(async (req, res) => {
     res.setHeader('cache-control', 'no-store'); res.setHeader('x-content-type-options', 'nosniff');

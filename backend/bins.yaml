@@ -1,0 +1,55 @@
+bins:
+  - binId: bin-001
+    warehouseId: warehouse-a
+    capacityKg: 10
+    alertThresholdPercent: 85
+    initialWeightKg: 4
+    mqttTopic: smartbin/warehouse-a/bin-001/weight
+  - binId: bin-002
+    warehouseId: warehouse-b
+    capacityKg: 50
+    alertThresholdPercent: 85
+    initialWeightKg: 45
+    mqttTopic: smartbin/warehouse-b/bin-002/weight
+  - binId: bin-003
+    warehouseId: warehouse-c
+    capacityKg: 100
+    alertThresholdPercent: 85
+    initialWeightKg: 105
+    mqttTopic: smartbin/warehouse-c/bin-003/weight
+  - binId: bin-004
+    warehouseId: warehouse-a
+    capacityKg: 10
+    alertThresholdPercent: 85
+    initialWeightKg: 4
+    mqttTopic: smartbin/warehouse-a/bin-004/weight
+  - binId: bin-005
+    warehouseId: warehouse-b
+    capacityKg: 50
+    alertThresholdPercent: 85
+    initialWeightKg: 45
+    mqttTopic: smartbin/warehouse-b/bin-005/weight
+  - binId: bin-006
+    warehouseId: warehouse-c
+    capacityKg: 100
+    alertThresholdPercent: 85
+    initialWeightKg: 105
+    mqttTopic: smartbin/warehouse-c/bin-006/weight
+  - binId: bin-007
+    warehouseId: warehouse-a
+    capacityKg: 10
+    alertThresholdPercent: 85
+    initialWeightKg: 4
+    mqttTopic: smartbin/warehouse-a/bin-007/weight
+  - binId: bin-008
+    warehouseId: warehouse-b
+    capacityKg: 50
+    alertThresholdPercent: 85
+    initialWeightKg: 45
+    mqttTopic: smartbin/warehouse-b/bin-008/weight
+  - binId: bin-009
+    warehouseId: warehouse-c
+    capacityKg: 100
+    alertThresholdPercent: 85
+    initialWeightKg: 105
+    mqttTopic: smartbin/warehouse-c/bin-009/weight

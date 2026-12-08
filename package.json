@@ -2,6 +2,7 @@
   "name": "smartbin-digital-twin", "private": true, "type": "module",
   "scripts": {
     "dashboard": "node dashboard/server.mjs",
+    "backend": "python -m uvicorn backend.app:app --host 127.0.0.1 --port 4324",
     "simulator": "node simulator/server.mjs",
     "configure:mqtt": "node mqtt/configure-ditto.mjs",
     "verify:native": "node mqtt/verify-native.mjs",

@@ -2,6 +2,12 @@
 
 The live starter demo has three warehouses and nine virtual bins. The new [laptop and scale profiles](deploy/README.md) support isolated development and a generated 150-warehouse, 22,500-bin workload. The original V1 SmartBin application remains separate.
 
+## Simple Python backend (no Ditto or ontology required)
+
+The fleet API runs on Python using FastAPI, backend/bins.yaml, SQLite and an MQTT subscriber. Install Python 3.9+ dependencies with python -m pip install -r backend/requirements.txt and simulator dependencies with npm ci --prefix simulator. Start Mosquitto with docker compose -f mqtt/compose.yml up -d, then run npm run backend, npm run dashboard, and npm --prefix simulator start in separate terminals. Send a reading from the simulator to see it on the dashboard. The YAML file replaces the model setup, and backend/.data/smartbin.sqlite3 stores the latest reading for each bin. The Node dashboard service serves the pages and existing scenario tools; it reads fleet data from FastAPI.
+
+Install-Mac.command and Start-Mac.command use the Python/MQTT flow. The Windows Start-DigitalTwin.ps1 launcher and separate Ditto/OWL tools remain the legacy Ditto setup.
+
 For a weak laptop, use the Docker-free laptop mode in the [deployment guide](deploy/README.md). For PARAM Shavak, use the [HPC runbook and Linux/Slurm/PBS launchers](deploy/hpc/README.md). The HPC path stages stored Thing data, runs bounded Python model tasks and archives reproducible results; actual hardware throughput still needs measurement on the target machine.
 
 ## MacBook setup from a clean machine
@@ -13,13 +19,17 @@ cd "$HOME/SmartBinDemo"
 bash macos/setup.sh
 ~~~
 
-The Mac edition is Docker-only: it installs Docker Desktop when needed and runs all Node/Python dependencies in native Apple Silicon/Intel containers. Complete Docker's first-run terms and macOS prompts when shown. No separate Git, Homebrew, Node, Python or PowerShell installation is required. Later use Start-Mac.command, Stop-Mac.command and Status-Mac.command. The isolated smartbin-mac stack preserves MongoDB, MQTT, history and drafts and exposes only loopback ports. The Windows setup below remains available separately.
+The Mac edition is Docker-only: it installs Docker Desktop when needed and runs Node and Python services in native Apple Silicon/Intel containers. The stack includes the FastAPI MQTT backend on port 4324. Complete Docker's first-run terms and macOS prompts when shown. No separate Git, Homebrew, Node, Python or PowerShell installation is required. Later use Start-Mac.command, Stop-Mac.command and Status-Mac.command. The isolated Mac stack preserves its databases, MQTT state, history and drafts and exposes only loopback ports. The Windows setup below remains available separately.
 
 Repeating setup reuses existing Docker, cached images and unchanged app builds. It opens an installed but stopped Docker Desktop and skips healthy, unchanged OWL/MQTT provisioning. Apple Silicon/Intel and normal or registered custom Docker app locations are detected automatically. Incomplete installations produce a repair message; remote Docker contexts and stacks belonging to another source folder are left in place.
 
 The history backend records timed Ditto observations every 30 seconds, including unchanged weights, while retaining the original sensor receipt time and immutable revision history. Use `npm run fetch:data` (Windows) or `bash macos/python.sh fetch` (Mac Docker edition) to retrieve model inputs in read-only mode. See [Python retrieval and timed samples](history/README.md#fetch-data-for-the-models) for exports, interval configuration and the supplied-model integration point.
 
-## Clone and set up a new computer
+## Legacy Ditto-based setup
+
+The instructions below start the original Ditto and OWL integration. They are optional when using the Python backend above.
+
+### Clone and set up a new computer
 
 This repository contains the digital twin demo only. Eclipse Ditto is a submodule pinned to the version used by the demo. Install Git, Node.js 20 or newer and Docker Desktop with Linux containers. Start Docker Desktop before the Docker commands.
 

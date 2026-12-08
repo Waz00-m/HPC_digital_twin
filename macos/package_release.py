@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / ".runtime/releases/SmartBin-Mac-Demo.zip"
 OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 required = ["Install-Mac.command", "Start-Mac.command", "Stop-Mac.command", "Status-Mac.command",
-            "macos/setup.sh", "macos/images.lock.json", "history/twin_history/__main__.py", "docs/SmartBin-MacBook-Guide.pdf",
+            "macos/setup.sh", "macos/python-compose.yml", "backend/app.py", "backend/bins.yaml", "backend/requirements.txt",
+            "macos/images.lock.json", "history/twin_history/__main__.py", "docs/SmartBin-MacBook-Guide.pdf",
             "docs/SmartBin-MacBook-Guide.docx", "history/fetch_smartbin_data.py", "history/twin_history/reader.py",
             "profiles/laptop.json", "profiles/offline-scale.json", "profiles/hpc.json",
             "deploy/README.md", "deploy/hpc/README.md", "deploy/hpc/run-models.sh", "deploy/laptop/start.sh",

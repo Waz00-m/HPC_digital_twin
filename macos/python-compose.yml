@@ -1,0 +1,80 @@
+name: smartbin-python
+services:
+  mqtt:
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1884:1883"
+    volumes:
+      - ../mqtt/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mqtt-data:/mosquitto/data
+    healthcheck:
+      test: ["CMD", "mosquitto_pub", "-h", "127.0.0.1", "-t", "health/broker", "-n"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    mem_limit: 64m
+
+  backend:
+    image: smartbin-python-backend:local
+    build:
+      context: ..
+      dockerfile: macos/Dockerfile
+      target: backend-app
+    restart: unless-stopped
+    environment:
+      MQTT_HOST: mqtt
+      MQTT_PORT: "1883"
+      SMARTBIN_DB: /data/smartbin.sqlite3
+    ports:
+      - "127.0.0.1:4324:4324"
+    volumes:
+      - ../backend/bins.yaml:/app/backend/bins.yaml:ro
+      - ../backend/.data:/data
+    depends_on:
+      mqtt:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:4324/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    mem_limit: 256m
+
+  dashboard:
+    image: smartbin-python-node:local
+    build:
+      context: ..
+      dockerfile: macos/Dockerfile
+      target: node-app
+    command: ["node", "dashboard/server.mjs"]
+    restart: unless-stopped
+    environment:
+      SMARTBIN_BIND_HOST: 0.0.0.0
+      SMARTBIN_API_URL: http://backend:4324
+    ports:
+      - "127.0.0.1:4321:4321"
+    volumes:
+      - ../dashboard/.data:/app/dashboard/.data
+    depends_on:
+      backend:
+        condition: service_healthy
+    mem_limit: 256m
+
+  simulator:
+    image: smartbin-python-node:local
+    command: ["node", "simulator/server.mjs"]
+    restart: unless-stopped
+    environment:
+      SMARTBIN_BIND_HOST: 0.0.0.0
+      MQTT_BROKER_URL: mqtt://mqtt:1883
+    ports:
+      - "127.0.0.1:4318:4318"
+    depends_on:
+      mqtt:
+        condition: service_healthy
+    mem_limit: 256m
+
+volumes:
+  mqtt-data:

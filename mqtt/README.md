@@ -1,6 +1,12 @@
-# Ditto native MQTT
+# MQTT broker and Ditto compatibility
 
-Start broker: docker compose up -d in this directory.
+## Python backend
+
+For the Ditto-free flow, start the local broker with docker compose up -d in this directory. The Python API subscribes to smartbin/+/+/weight on localhost:1884 and writes valid readings to its SQLite database. No Ditto connection or source configuration is needed.
+
+## Legacy Ditto native MQTT
+
+The following setup is only for the older Ditto-based path.
 
 Configure Ditto: node configure-ditto.mjs from this directory, after importing the ontology.
 

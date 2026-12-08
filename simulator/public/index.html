@@ -1,14 +1,24 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>SmartBin simulator</title><link rel="stylesheet" href="/styles.css"><script defer src="/app.js"></script>
 </head>
 <body class="bg-base-200 text-base-content">
-  <header class="bg-neutral text-neutral-content px-4 py-4 md:px-8">
+  <header class="sim-header px-4 py-4 md:px-8">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-      <div><h1 class="text-2xl font-semibold tracking-tight">SmartBin simulator</h1><p class="text-sm mt-1">Choose a bin. Set its weight. Send a reading.</p></div>
-      <nav class="flex flex-wrap gap-x-5 gap-y-2 text-sm" aria-label="On this page"><a href="#ditto-results" class="underline underline-offset-4">Ditto results</a><a href="#guide" class="underline underline-offset-4">How to use &amp; controls</a></nav>
+      <div class="sim-brand-lockup">
+        <span class="brand-logo" aria-hidden="true"><span class="lb-stage">
+          <span class="lb-box lb-base"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="lb-box lb-body"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="lb-box lb-lid"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </span><span class="lb-ring"></span></span>
+        <div><h1 class="text-2xl font-semibold tracking-tight">SmartBin <span class="simulator-title">Simulator</span></h1><p class="text-sm mt-1">Choose a bin, set its weight, and send a reading.</p></div>
+      </div>
+      <nav class="sim-header-nav flex flex-wrap gap-x-5 gap-y-2 text-sm" aria-label="On this page">
+        <a href="#ditto-results"><svg class="sim-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-4 3 2 5-6"/><circle cx="19" cy="7" r="1.5"/></svg><span>Dashboard results</span></a>
+        <a href="#guide"><svg class="sim-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5v14A2.5 2.5 0 0 1 6.5 17H20M8 7h8m-8 4h8"/></svg><span>How to use &amp; controls</span></a>
+      </nav>
     </div>
   </header>
   <main class="max-w-7xl mx-auto p-4 md:p-6">
@@ -86,7 +96,7 @@
         <p id="stats" class="text-xs muted border-t border-base-300 pt-4 mt-3 tabular-nums">No messages sent yet.</p>
       </section>
     </div>
-    <section id="ditto-results" class="bg-base-100 rounded-box p-5 md:p-6 mt-6"><h2 class="section-title">View the digital twins</h2><p class="text-sm muted">The separate dashboard reads weights and model-based alerts directly from Ditto.</p><a class="btn mt-4" href="http://127.0.0.1:4321/" target="_blank" rel="noopener">Open warehouse dashboard</a></section>
+    <section id="ditto-results" class="bg-base-100 rounded-box p-5 md:p-6 mt-6"><h2 class="section-title">View bins on the dashboard</h2><p class="text-sm muted">The dashboard reads the latest weights and configured alerts from the Python backend.</p><a class="btn mt-4" href="http://127.0.0.1:4321/" target="_blank" rel="noopener">Open warehouse dashboard</a></section>
     <section class="mt-6 grid gap-3" aria-label="Settings and activity">
       <details class="collapse collapse-arrow bg-base-100 rounded-box">
         <summary class="collapse-title font-semibold">MQTT connection settings</summary>
@@ -107,15 +117,15 @@
         <summary class="collapse-title font-semibold">More bin controls &amp; fleet setup</summary>
         <div class="collapse-content grid gap-5">
           <div><p class="text-sm font-medium mb-3">Selected bins</p><div class="flex flex-wrap gap-2"><button class="btn" id="apply-reading" data-action>Apply reading locally</button><button class="btn" id="publish" data-action>Resend current reading</button><button class="btn" id="silence" data-action>Silence selection</button><button class="btn" id="restore" data-action>Restore reporting</button></div><p class="text-sm muted mt-2">Apply locally changes simulator values without sending. Silent bins send no messages.</p></div>
-          <form id="capacity-form" class="flex flex-wrap gap-3 items-end"><label class="field">Simulator capacity (kg)<input class="input" id="capacity" type="number" min="0.001" max="1000000" step="0.001" value="10" required></label><button class="btn" type="submit" data-action>Apply capacity to selection</button><p class="text-sm muted basis-full">This changes simulator configuration. Update the ontology and reimport separately to change capacities in Ditto.</p></form>
+          <form id="capacity-form" class="flex flex-wrap gap-3 items-end"><label class="field">Simulator capacity (kg)<input class="input" id="capacity" type="number" min="0.001" max="1000000" step="0.001" value="10" required></label><button class="btn" type="submit" data-action>Apply capacity to selection</button><p class="text-sm muted basis-full">This changes simulator configuration only. Update backend/bins.yaml separately to change the dashboard model.</p></form>
           <form id="fleet-form" class="flex flex-wrap items-end gap-3 border-t border-base-300 pt-5"><label class="field">Number of bins<input class="input w-32" id="count" type="number" value="9" min="1" max="1000" step="1" required></label><button class="btn" type="submit" data-action>Replace fleet</button><button class="btn" type="button" id="hundred" data-action>Create 100 bins</button><button class="btn" type="button" id="reset" data-action>Empty all &amp; pause</button></form>
-          <p class="text-sm muted">Pause before replacing the fleet; replacement resets weights and scenarios. Empty all changes the local fleet without publishing. New simulated bins need their own Ditto import.</p>
+          <p class="text-sm muted">Pause before replacing the fleet; replacement resets weights and scenarios. Empty all changes the local fleet without publishing. Add new bins to backend/bins.yaml before sending readings for them.</p>
         </div>
       </details>
       <details class="collapse collapse-arrow bg-base-100 rounded-box">
         <summary class="collapse-title font-semibold">Sent readings &amp; MQTT activity</summary>
         <div class="collapse-content">
-          <p class="text-sm muted mb-4">Latest 60 attempts. A broker acknowledgement confirms MQTT receipt. It does not confirm a Ditto update.</p>
+          <p class="text-sm muted mb-4">Latest 60 attempts. A broker acknowledgement confirms MQTT receipt. Check the dashboard to confirm the backend stored the reading.</p>
           <p id="empty-log" class="text-sm py-4 muted">Send a reading to see its topic, payload and result here.</p>
           <div class="overflow-x-auto max-h-96"><table class="table table-sm"><caption class="sr-only">Recent MQTT publish attempts</caption><thead><tr><th>Time</th><th>Topic / payload</th><th>Result</th></tr></thead><tbody id="messages"></tbody></table></div>
         </div>
@@ -123,7 +133,7 @@
     </section>
     <section id="guide" class="bg-base-100 rounded-box p-5 md:p-6 mt-6 scroll-mt-4" aria-labelledby="guide-title">
       <h2 id="guide-title" class="section-title">How to operate the simulator</h2>
-      <ol class="list-decimal pl-5 grid gap-2 text-sm max-w-3xl"><li>Connect the local broker once. Wait for <strong>Ready to send</strong>.</li><li>Choose a warehouse and bin, or select a group.</li><li>Move the slider, choose a preset, or enter an exact value. The preview is a draft.</li><li>Press <strong>Send reading</strong>. The simulator applies the new value and sends it once over MQTT.</li><li>Open <strong>Sent readings &amp; MQTT activity</strong> to inspect what was sent. With Ditto healthy and its native MQTT connection running, the matching bin's load feature is updated.</li></ol>
+      <ol class="list-decimal pl-5 grid gap-2 text-sm max-w-3xl"><li>Connect the local broker once. Wait for <strong>Ready to send</strong>.</li><li>Choose a warehouse and bin, or select a group.</li><li>Move the slider, choose a preset, or enter an exact value. The preview is a draft.</li><li>Press <strong>Send reading</strong>. The simulator applies the new value and sends it once over MQTT.</li><li>Open <strong>Sent readings &amp; MQTT activity</strong> to inspect what was sent. With the Python backend running, the matching bin's latest reading is saved in SQLite.</li></ol>
       <p class="text-sm muted mt-4">For a group, percentage mode respects each bin's capacity: 50% gives 5 kg, 25 kg and 50 kg for 10 kg, 50 kg and 100 kg bins. These are weight percentages, not volume measurements.</p>
       <details class="collapse collapse-arrow border-t border-base-300 mt-5">
         <summary class="collapse-title px-0 font-semibold">Variables: what each value means</summary>

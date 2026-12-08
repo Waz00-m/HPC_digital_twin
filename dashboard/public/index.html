@@ -1,29 +1,59 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>SmartBin · Warehouse twins</title>
-  <link rel="stylesheet" href="/styles.css"><script defer src="/app.js"></script><script defer src="/operations.js"></script>
+  <!-- <link rel="stylesheet" href="/styles.css"><script defer src="/app.js"></script><script defer src="/operations.js"></script> -->
+   <link rel="stylesheet" href="/styles.css"><script defer src="/app.js"></script><script defer src="/operations.js"></script><script defer src="/ui-3d.js"></script>
 </head>
-<body class="bg-base-200 text-base-content">
+  <body class="bg-base-200 text-base-content">
   <header class="app-header">
     <div class="header-inner">
-      <a href="#overview" class="brand" aria-label="SmartBin warehouse twins home">
-        <svg viewBox="0 0 32 36" width="28" height="32" aria-hidden="true"><path d="M5 8h22l-2 24H7L5 8Zm-2 0h26M11 3h10l2 5M12 14v12m8-12v12" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <!-- <a href="#overview" class="brand" aria-label="SmartBin warehouse twins home">
+        <span class="brand-bin3d" aria-hidden="true">
+          <span class="bin3d-lid"><i class="bin3d-lid-top"></i><i class="bin3d-lid-front"></i><i class="bin3d-lid-side"></i><i class="bin3d-handle"></i></span>
+          <span class="bin3d-body"><i class="bin3d-front"><b class="bin3d-sensor"></b><b class="bin3d-rib rib-one"></b><b class="bin3d-rib rib-two"></b></i><i class="bin3d-side"></i><i class="bin3d-foot"></i></span>
+          <span class="bin3d-ground"></span>
+        </span>
         <span>SmartBin <span class="brand-sub">Digital twins</span></span>
+      </a> -->
+      <a href="#overview" class="brand" aria-label="SmartBin warehouse twins home">
+        <span class="brand-logo" aria-hidden="true"><span class="lb-stage">
+          <span class="lb-box lb-base"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="lb-box lb-body"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="lb-box lb-lid"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </span><span class="lb-ring"></span></span>
+        <span class="brand-text">Smart<span class="bin">Bin</span><span class="brand-sub">Digital Twins</span></span>
       </a>
-      <nav class="main-nav" aria-label="Dashboard pages"><a href="#overview" id="overview-link" aria-current="page">Warehouses</a><a href="#scenarios" id="scenario-link">Scenario lab</a></nav>
-      <a href="http://127.0.0.1:4318/" target="_blank" rel="noopener" class="simulator-link">Simulator controls</a>
+      <nav class="main-nav" aria-label="Dashboard pages">
+        <a href="#overview" id="overview-link" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5V21H3z"/><path d="M8 21v-7h8v7M7 11h.01M12 11h.01M17 11h.01"/></svg><span>Warehouses</span></a>
+        <a href="#scenarios" id="scenario-link"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-4 3 2 5-6"/><circle cx="19" cy="7" r="1.5"/></svg><span>Scenario lab</span></a>
+      </nav>
+      <a href="http://127.0.0.1:4318/" target="_blank" rel="noopener" class="simulator-link"><svg class="simulator-link-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.3 7.3 0 0 0-1.63-.95l-.36-2.54a.5.5 0 0 0-.5-.43h-3.84a.5.5 0 0 0-.5.43l-.36 2.54c-.59.23-1.14.55-1.63.95l-2.39-.96a.5.5 0 0 0-.61.22L2.56 8.84a.5.5 0 0 0 .12.64l2.03 1.58a6.4 6.4 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .61.22l2.39-.96c.49.4 1.04.72 1.63.95l.36 2.54a.5.5 0 0 0 .5.43h3.84a.5.5 0 0 0 .5-.43l.36-2.54c.59-.23 1.14-.55 1.63-.95l2.39.96a.5.5 0 0 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7"/></svg><span>Simulator controls</span></a>
     </div>
   </header>
   <main class="page-shell">
     <div id="connection-error" class="connection-error" role="alert" hidden></div>
     <section id="overview-page" aria-labelledby="page-title">
-      <div class="page-heading">
-        <div><h1 id="page-title">Warehouse overview</h1><p class="muted mt-2">Your bins, as received by Ditto. Select a bin to inspect its model.</p></div>
-        <div class="refresh-area"><p id="transport-status" class="font-semibold text-sm">Checking native MQTT…</p><p id="read-time" class="text-sm muted">Waiting for Ditto</p><button id="refresh" class="btn btn-sm" type="button">Refresh</button></div>
-      </div>
-      <div id="fleet-summary" class="fleet-summary" role="status" aria-live="polite">Loading warehouse records…</div>
+      <section class="overview-hero" aria-label="Warehouse overview and fleet summary">
+        <div class="hero-copy">
+          <p class="hero-kicker">LIVE DIGITAL TWIN OF YOUR SMART BINS</p>
+          <h1 id="page-title">Warehouse <span>Overview</span></h1>
+          <p class="hero-description">See live weight, capacity and alerts across your warehouse fleet.</p>
+          <div class="hero-controls">
+            <span class="mqtt-pill"><span class="mqtt-dot" aria-hidden="true"></span><span id="transport-status">Checking MQTT subscriber…</span></span>
+            <button id="refresh" class="btn btn-sm refresh-button" type="button">↻ <span>Refresh</span></button>
+            <span id="read-time" class="hero-updated">Waiting for Python backend</span>
+          </div>
+        </div>
+        <div class="warehouse-scene" aria-hidden="true">
+          <img src="/warehouse-hero.svg" alt="">
+        </div>
+        <section class="hero-summary" aria-labelledby="summary-title">
+          <h2 id="summary-title"><span class="summary-icon" aria-hidden="true">▥</span> Total Summary</h2>
+          <div id="fleet-summary" role="status" aria-live="polite"><span class="summary-loading">Loading fleet…</span></div>
+        </section>
+      </section>
       <div class="workspace">
         <aside class="filters" aria-label="Filter the warehouse overview">
           <h2>Warehouses</h2><div id="warehouse-filters" class="warehouse-filters"></div>
@@ -62,12 +92,12 @@
             </div></details>
             <div class="flex flex-wrap gap-3"><button class="btn btn-primary" id="preview" type="submit">Compare strategies</button><button class="btn" id="save-draft" type="button">Save draft</button></div>
           </form>
-          <p id="scenario-feedback" class="text-sm mt-4" role="status" aria-live="polite">Waiting for the current Ditto snapshot. Simulations never change live bins.</p>
+          <p id="scenario-feedback" class="text-sm mt-4" role="status" aria-live="polite">Waiting for the current backend snapshot. Simulations never change live bins.</p>
           <button id="view-results" class="btn btn-sm mt-3" type="button" hidden>View results</button><div class="border-t border-base-300 mt-6 pt-5"><h3 class="font-semibold">Saved drafts</h3><div id="saved-drafts" class="saved-drafts mt-3"><p class="text-sm muted">No drafts saved yet.</p></div></div>
         </section>
         <section class="forecast-panel" aria-labelledby="forecast-title">
           <h2 id="forecast-title" tabindex="-1">Handling decisions</h2>
-          <div id="preview-empty" class="forecast-empty"><p class="text-lg font-semibold">Handle the right bin before it becomes a problem.</p><p class="muted mt-3">Compare a fixed route, a threshold rule and a rule based on time remaining before full or empty. See the next job, the queue and the cost of starting late.</p><p class="text-sm muted mt-6">Starting weights and capacities come from Ditto. Bin purposes, demand, travel and service times are scenario assumptions. Open the settings to change them.</p></div>
+          <div id="preview-empty" class="forecast-empty"><p class="text-lg font-semibold">Handle the right bin before it becomes a problem.</p><p class="muted mt-3">Compare a fixed route, a threshold rule and a rule based on time remaining before full or empty. See the next job, the queue and the cost of starting late.</p><p class="text-sm muted mt-6">Starting weights and capacities come from the Python backend. Bin purposes, demand, travel and service times are scenario assumptions. Open the settings to change them.</p></div>
           <div id="preview-output" hidden>
             <p id="preview-context" class="text-sm muted mt-3"></p>
             <p id="result-stale" class="result-notice" hidden>Settings changed. Compare again to update these results.</p>

@@ -42,15 +42,16 @@ if (process.argv.includes('--configure')) {
   await waitNative();
   process.exit(0);
 }
-const simulator = 'http://127.0.0.1:4318', history = 'http://127.0.0.1:4322';
+const simulator = 'http://127.0.0.1:4318', history = 'http://127.0.0.1:4322', backend = 'http://127.0.0.1:4324';
 if (process.argv.includes('--status')) {
-  const values = await Promise.allSettled([api(simulator, '/api/state'), api('http://127.0.0.1:4321', '/api/fleet'), api(history, '/api/metrics')]);
+  const values = await Promise.allSettled([api(simulator, '/api/state'), api('http://127.0.0.1:4321', '/api/fleet'), api(history, '/api/metrics'), api(backend, '/api/fleet')]);
   console.log(JSON.stringify({ simulator: values[0].status === 'fulfilled' ? { connected: values[0].value.connection.status, automaticPublishing: values[0].value.running } : { error: values[0].reason.message },
     dashboard: values[1].status === 'fulfilled' ? { bins: values[1].value.bins.length, warehouses: values[1].value.warehouses.length } : { error: values[1].reason.message },
-    history: values[2].status === 'fulfilled' ? values[2].value : { error: values[2].reason.message } }, null, 2));
+    history: values[2].status === 'fulfilled' ? values[2].value : { error: values[2].reason.message },
+    pythonBackend: values[3].status === 'fulfilled' ? { bins: values[3].value.bins.length, transport: values[3].value.transport } : { error: values[3].reason.message } }, null, 2));
   process.exit(values.every(value => value.status === 'fulfilled') ? 0 : 1);
 }
-await retry(async () => { await api(simulator, '/api/state'); await api('http://127.0.0.1:4321', '/api/fleet'); }, 'App startup');
+await retry(async () => { await api(simulator, '/api/state'); await api('http://127.0.0.1:4321', '/api/fleet'); await api(backend, '/health'); }, 'App startup');
 const fleet = normalizeFleet(await client.readThings({ refresh: true }));
 if (fleet.bins.length !== 9 || fleet.warehouses.length !== 3) throw new Error('Expected nine bins and three warehouses. Run Install-Mac.command to import the starter model.');
 await waitNative();
@@ -68,7 +69,15 @@ await retry(async () => {
   if ((await api(simulator, '/api/state')).connection.status !== 'connected') throw new Error('Waiting for the spoofer broker connection.');
 }, 'Spoofer broker readiness', 30);
 if (seedMissing) {
-  for (const bin of fleet.bins.filter(bin => !bin.hasReading)) await api(simulator, '/api/action', { action: 'publish', selector: { binId: bin.id } });
+  const pythonFleet = await api(backend, '/api/fleet');
+  const missingInPython = new Set(pythonFleet.bins.filter(bin => !bin.hasReading).map(bin => bin.id));
+  for (const bin of fleet.bins.filter(bin => missingInPython.has(bin.id))) {
+    const index = Number(bin.id.split('-').at(-1)) - 1;
+    const weight = bin.hasReading ? bin.weightKg : bin.capacityKg * (index < 3 ? .4 : index < 6 ? .85 : 1.1);
+    await api(simulator, '/api/action', { action: 'update', selector: { binId: bin.id },
+      patch: { weightKg: weight, capacityKg: bin.capacityKg, online: true } });
+    await api(simulator, '/api/action', { action: 'publish', selector: { binId: bin.id } });
+  }
 }
 const stored = await retry(async () => {
   const health = await api(history, '/health');

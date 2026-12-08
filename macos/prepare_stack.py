@@ -27,7 +27,7 @@ def prepare(base, images, root, fingerprints=None, sample_seconds=30):
     services["mongodb"]["volumes"] = ["mongo-data:/data/db", "mongo-config:/data/configdb"]
     services["mongodb"]["command"] = ["mongod", "--storageEngine", "wiredTiger", "--noscripting", "--wiredTigerCacheSizeGB", "0.25"]
     services["mongodb"].setdefault("deploy", {}).setdefault("resources", {}).setdefault("limits", {})["memory"] = "512m"
-    services["nginx"]["ports"] = ["127.0.0.1:8090:80", "127.0.0.1:4318:4318", "127.0.0.1:4321:4321", "127.0.0.1:4322:4322"]
+    services["nginx"]["ports"] = ["127.0.0.1:8090:80", "127.0.0.1:4318:4318", "127.0.0.1:4321:4321", "127.0.0.1:4322:4322", "127.0.0.1:4324:4324"]
     services["nginx"]["healthcheck"] = {"test": ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/health || exit 1"],
         "interval": "5s", "timeout": "5s", "retries": 60, "start_period": "120s"}
     services["mqtt"] = {"image": images["eclipse-mosquitto:2"]["reference"], "restart": "unless-stopped",
@@ -37,24 +37,35 @@ def prepare(base, images, root, fingerprints=None, sample_seconds=30):
     environment = {"DITTO_URL": "http://127.0.0.1:80", "DITTO_NAMESPACE": "smartbin", "SMARTBIN_BIND_HOST": "0.0.0.0",
                    "MQTT_BROKER_URL": "mqtt://smartbin-mqtt:1883"}
     build_args = {"NODE_BASE": images["node:24-bookworm-slim"]["reference"], "PYTHON_BASE": images["python:3.12-slim-bookworm"]["reference"]}
-    for name in ("dashboard", "simulator", "history"):
-        python = name == "history"
-        command = ["python", "-m", "twin_history", "serve", "--host", "0.0.0.0"] if python else ["node", name + "/server.mjs"]
-        services[name] = {"image": "smartbin-mac-" + ("python" if python else "node") + ":local",
-            "build": {"context": root, "dockerfile": "macos/Dockerfile", "target": "python-app" if python else "node-app", "args": build_args},
-            "command": command, "network_mode": "service:nginx", "environment": dict(environment),
+    for name in ("dashboard", "simulator", "history", "backend"):
+        python = name in ("history", "backend")
+        target = "backend-app" if name == "backend" else "python-app" if python else "node-app"
+        command = (["python", "-m", "uvicorn", "backend.app:app", "--host", "0.0.0.0", "--port", "4324"]
+                   if name == "backend" else
+                   ["python", "-m", "twin_history", "serve", "--host", "0.0.0.0"] if name == "history" else
+                   ["node", name + "/server.mjs"])
+        image_name = "backend" if name == "backend" else "python" if python else "node"
+        service_environment = dict(environment)
+        if name == "dashboard":
+            service_environment["SMARTBIN_API_URL"] = "http://127.0.0.1:4324"
+        if name == "backend":
+            service_environment.update({"MQTT_HOST": "smartbin-mqtt", "MQTT_PORT": "1883", "SMARTBIN_DB": "/data/smartbin.sqlite3"})
+        services[name] = {"image": "smartbin-new-" + image_name + ":local",
+            "build": {"context": root, "dockerfile": "macos/Dockerfile", "target": target, "args": build_args},
+            "command": command, "network_mode": "service:nginx", "environment": service_environment,
             "depends_on": {"nginx": {"condition": "service_healthy"}, "mqtt": {"condition": "service_healthy"}},
             "restart": "unless-stopped", "mem_limit": "256m"}
         if fingerprints:
-            services[name]["build"]["labels"] = {"smartbin.source-fingerprint": fingerprints["python" if python else "node"]}
+            services[name]["build"]["labels"] = {"smartbin.source-fingerprint": fingerprints["backend" if name == "backend" else "python" if python else "node"]}
     services["history"]["environment"]["TWIN_HISTORY_DB"] = "/data/things.sqlite3"
     services["history"]["environment"]["TWIN_SAMPLE_SECONDS"] = str(sample_seconds)
     services["history"]["volumes"] = [root + "/history/.data:/data", root + "/exports:/exports", root + "/history/models:/app/history/models:ro"]
     services["dashboard"]["volumes"] = [root + "/dashboard/.data:/app/dashboard/.data", root + "/.runtime/mac:/artifacts"]
-    # Sharing nginx's network namespace makes Ditto a loopback HTTP peer. The
-    # existing clients retain their remote-HTTPS requirement unchanged. Only
-    # nginx publishes app ports, each bound to host loopback.
-    return {"name": "smartbin-mac", "services": services,
+    services["backend"]["volumes"] = [root + "/backend/.data:/data"]
+    # Sharing nginx's network namespace lets the dashboard and Ditto use
+    # loopback peers. The backend also listens on 4324 in this namespace, so
+    # nginx publishes that host port along with the existing app ports.
+    return {"name": "smartbin-new", "services": services,
             "networks": {"default": {}}, "volumes": {"mongo-data": {}, "mongo-config": {}, "mqtt-data": {}}}
 
 
@@ -68,7 +79,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     images = json.loads(args.images.read_text(encoding="utf-8"))["images"]
     source = Path(__file__).resolve().parents[1]
-    hashes = {target: fingerprint(source, target, images) for target in ("node", "python", "provision")}
+    hashes = {target: fingerprint(source, target, images) for target in ("node", "python", "backend", "provision")}
     result = prepare(json.loads(args.base.read_text(encoding="utf-8")), images, args.root, hashes, args.sample_seconds)
     args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     for target, value in hashes.items():

@@ -21,3 +21,11 @@ COPY history ./
 COPY ontology /app/ontology
 COPY profiles /app/profiles
 CMD ["python", "-m", "twin_history", "serve", "--host", "0.0.0.0"]
+
+FROM ${PYTHON_BASE} AS backend-app
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /app
+COPY backend/requirements.txt ./backend/requirements.txt
+RUN python -m pip install --no-cache-dir -r backend/requirements.txt
+COPY backend/app.py backend/bins.yaml backend/__init__.py ./backend/
+CMD ["python", "-m", "uvicorn", "backend.app:app", "--host", "0.0.0.0", "--port", "4324"]

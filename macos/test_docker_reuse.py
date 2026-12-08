@@ -156,7 +156,7 @@ start_apps
         result, calls = self.app_start()
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertNotIn("--force-recreate", calls)
-        self.assertIn("up -d --no-build --pull never dashboard simulator history", calls)
+        self.assertIn("up -d --no-build --pull never dashboard simulator history backend", calls)
 
     def test_restart_repairs_only_the_app_with_a_stale_network_attachment(self):
         result, calls = self.app_start(MOCK_HISTORY_NAMESPACE="net:[2]")

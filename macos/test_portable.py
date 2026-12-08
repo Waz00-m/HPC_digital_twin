@@ -56,7 +56,7 @@ class PortableTests(unittest.TestCase):
         for service in ("policies", "things", "things-search", "connectivity", "gateway", "ditto-ui"):
             names[service] = "eclipse/" + (service if service == "ditto-ui" else "ditto-" + service) + ":latest"
         base = {"services": {name: {"image": image, "ports": ["0.0.0.0:27017:27017"], "networks": {"default": {}}} for name, image in names.items()}}
-        hashes = {"node": "a" * 64, "python": "b" * 64}
+        hashes = {"node": "a" * 64, "python": "b" * 64, "backend": "c" * 64}
         result = compose.prepare(base, images, "/Users/boss/SmartBin Demo", hashes, sample_seconds=10)
         self.assertEqual(result["services"]["history"]["environment"]["TWIN_SAMPLE_SECONDS"], "10")
         self.assertEqual(result["name"], "smartbin-mac")
@@ -65,12 +65,12 @@ class PortableTests(unittest.TestCase):
         self.assertIn("mongo-data:/data/db", result["services"]["mongodb"]["volumes"])
         for service in result["services"].values():
             self.assertTrue(all(port.startswith("127.0.0.1:") for port in service.get("ports", [])))
-        for name in ("dashboard", "simulator", "history"):
+        for name in ("dashboard", "simulator", "history", "backend"):
             service = result["services"][name]
             self.assertEqual(service["network_mode"], "service:nginx")
             self.assertEqual(service["environment"]["DITTO_URL"], "http://127.0.0.1:80")
             self.assertNotIn("ports", service)
-            self.assertEqual(service["build"]["labels"]["smartbin.source-fingerprint"], hashes["python" if name == "history" else "node"])
+            self.assertEqual(service["build"]["labels"]["smartbin.source-fingerprint"], hashes["backend" if name == "backend" else "python" if name == "history" else "node"])
         self.assertIn("/Users/boss/SmartBin Demo/history/.data:/data", result["services"]["history"]["volumes"])
         for image in images.values():
             self.assertIn("@sha256:", image["reference"])
