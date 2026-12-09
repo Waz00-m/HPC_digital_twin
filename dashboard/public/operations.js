@@ -1,6 +1,6 @@
 (() => {
   const settings = new Map();
-  let currentFleet, lastResult, busy = false, formKey = '', initialized = false;
+  let currentFleet, lastResult, busy = false, launchingFromStart = false, formKey = '', initialized = false;
   const selectedBins = () => currentFleet?.bins.filter(bin => !$('scenario-warehouse').value || bin.warehouseId === $('scenario-warehouse').value) || [];
   function message(text, error = false) { $('scenario-feedback').textContent = text; $('scenario-feedback').dataset.error = error; }
   function stale() { if (lastResult) $('result-stale').hidden = false; }
@@ -43,7 +43,7 @@
         inputField(bin, 'rateKgPerMinute', 'Demand (kg/min)'), inputField(bin, 'alertPercent', 'Alert (%)'), inputField(bin, 'serviceMinutes', 'Service (min)'));
       row.append(grid); return row;
     }));
-    $('preview').disabled = !bins.length || busy; $('save-draft').disabled = !bins.length || busy;
+    $('preview').disabled = !bins.length || busy; $('save-draft').disabled = !bins.length || busy; $('start-emulation').disabled = !bins.length || busy;
   }
   window.syncScenarioFleet = value => {
     currentFleet = value;
@@ -173,19 +173,44 @@
   async function action(save) {
     if (busy || !$('scenario-form').reportValidity()) return;
     busy = true; const input = config();
-    const controls = [...$('scenario-form').querySelectorAll('input, select, button')]; controls.forEach(c => c.disabled = true);
+    const controls = [...$('scenario-form').querySelectorAll('input, select, button'), $('emulation-count'), $('start-emulation')]; controls.forEach(c => c.disabled = true);
     $('preview').textContent = save ? 'Compare strategies' : 'Comparing…';
     message(save ? 'Saving local assumptions…' : 'Comparing three strategies and synthetic trials from a Ditto snapshot…');
     try {
       const result = await api(save ? '/api/scenarios' : '/api/simulation/preview', input);
       if (save) { message('Draft saved locally.'); await loadDrafts(); }
-      else { renderResult(result); message('Comparison ready. No MQTT sent; live Ditto Things unchanged.'); if (innerWidth <= 800) showResults(); }
+      else {
+        renderResult(result); message('Comparison ready. No MQTT sent; live Ditto Things unchanged.');
+        if (launchingFromStart) {
+          await showActivationProgress(input.runs);
+          launchingFromStart = false;
+          $('launch-feedback').textContent = 'Emulations ready. Opening the warehouse dashboard…';
+          location.hash = '#overview';
+        } else showResults();
+      }
     } catch (error) {
       message(error.message, true);
+      if (launchingFromStart) {
+        $('launch-feedback').textContent = 'Simulation could not start: ' + error.message;
+        $('activation-status').textContent = 'Processing failed. Check the backend connection and try again.';
+        $('start-emulation').textContent = 'Activate Parallel Processing';
+        launchingFromStart = false;
+      }
       if (/burst/i.test(error.message)) $('scenario-pattern').closest('details').open = true;
       if (/bin-/.test(error.message)) $('bin-configs').closest('details').open = true;
     }
-    finally { busy = false; controls.forEach(c => c.disabled = false); $('preview').textContent = 'Compare strategies'; updatePattern(); }
+    finally { busy = false; controls.forEach(c => c.disabled = false); $('start-emulation').disabled = $('preview').disabled; if (!launchingFromStart) $('start-emulation').textContent = 'Activate Parallel Processing'; $('preview').textContent = 'Compare strategies'; updatePattern(); }
+  }
+  async function showActivationProgress(count) {
+    const log = $('activation-log');
+    const delay = Math.max(25, Math.min(90, 1800 / count));
+    for (let index = 1; index <= count; index++) {
+      const line = el('p', 'Emulation ' + index + ' / ' + count + ' · simulation complete', 'activation-log-line');
+      log.append(line);
+      $('activation-progress-fill').style.width = Math.round(index / count * 100) + '%';
+      $('activation-status').textContent = 'Completed ' + index + ' of ' + count + ' emulation runs.';
+      await new Promise(resolve => setTimeout(resolve, delay));
+    }
   }
   function updatePattern() { $('burst-start').disabled = $('burst-duration').disabled = $('scenario-pattern').value === 'steady'; }
   function showResults() { $('forecast-title').scrollIntoView({ block: 'start' }); $('forecast-title').focus({ preventScroll: true }); }
@@ -197,6 +222,35 @@
   $('save-draft').onclick = () => action(true);
   $('result-policy').onchange = renderSchedule;
   $('view-results').onclick = showResults;
+  function syncEmulationPresets() {
+    const selected = $('emulation-count').value;
+    for (const button of $('emulation-presets').querySelectorAll('[data-emulation-count]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.emulationCount === selected));
+    }
+  }
+  $('scenario-runs').addEventListener('input', () => { $('emulation-count').value = $('scenario-runs').value; syncEmulationPresets(); });
+  $('emulation-count').addEventListener('input', () => { $('scenario-runs').value = $('emulation-count').value; syncEmulationPresets(); });
+  $('emulation-presets').addEventListener('click', event => {
+    const button = event.target.closest('[data-emulation-count]');
+    if (!button) return;
+    $('emulation-count').value = button.dataset.emulationCount;
+    $('scenario-runs').value = button.dataset.emulationCount;
+    syncEmulationPresets();
+  });
+  $('start-emulation').onclick = () => {
+    const count = $('emulation-count');
+    if (!count.reportValidity()) return;
+    if (!$('scenario-form').reportValidity()) return;
+    $('scenario-runs').value = count.value;
+    $('launch-feedback').textContent = 'Running ' + count.value + ' simulation runs…';
+    $('activation-console').hidden = false;
+    $('activation-status').textContent = 'Running ' + count.value + ' emulation runs against the current warehouse snapshot…';
+    $('activation-log').replaceChildren();
+    $('activation-progress-fill').style.width = '0%';
+    $('start-emulation').textContent = 'HPC Processing…';
+    launchingFromStart = true;
+    $('preview').click();
+  };
   window.addEventListener('resize', drawChart);
   window.initializeScenarios = () => { void loadDrafts(); drawChart(); };
   $('preview').disabled = $('save-draft').disabled = true;

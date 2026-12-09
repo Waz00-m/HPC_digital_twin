@@ -21,7 +21,7 @@ export async function createDashboard({ port = 4321, fleetProvider = null, store
     })();
     try { return await pending; } finally { pending = null; }
   }
-  const assets = new Map([['/', ['index.html', 'text/html']], ['/app.js', ['app.js', 'text/javascript']], ['/operations.js', ['operations.js', 'text/javascript']], ['/styles.css', ['styles.css', 'text/css']], ['/warehouse-hero.svg', ['warehouse-hero.svg', 'image/svg+xml']]]);
+  const assets = new Map([['/', ['index.html', 'text/html']], ['/app.js', ['app.js', 'text/javascript']], ['/operations.js', ['operations.js', 'text/javascript']], ['/ui-3d.js', ['ui-3d.js', 'text/javascript']], ['/styles.css', ['styles.css', 'text/css']], ['/warehouse-hero.svg', ['warehouse-hero.svg', 'image/svg+xml']]]);
   function json(res, status, body) { res.writeHead(status, { 'content-type': 'application/json' }); res.end(JSON.stringify(body)); }
   const server = http.createServer(async (req, res) => {
     res.setHeader('cache-control', 'no-store'); res.setHeader('x-content-type-options', 'nosniff');

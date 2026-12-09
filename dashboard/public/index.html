@@ -7,7 +7,7 @@
    <link rel="stylesheet" href="/styles.css"><script defer src="/app.js"></script><script defer src="/operations.js"></script><script defer src="/ui-3d.js"></script>
 </head>
   <body class="bg-base-200 text-base-content">
-  <header class="app-header">
+  <header class="app-header" hidden>
     <div class="header-inner">
       <!-- <a href="#overview" class="brand" aria-label="SmartBin warehouse twins home">
         <span class="brand-bin3d" aria-hidden="true">
@@ -34,7 +34,31 @@
   </header>
   <main class="page-shell">
     <div id="connection-error" class="connection-error" role="alert" hidden></div>
-    <section id="overview-page" aria-labelledby="page-title">
+    <section id="emulation-start-page" class="emulation-start-page" aria-labelledby="emulation-start-title">
+      <section class="scenario-form-panel emulation-start-card" aria-labelledby="emulation-start-title">
+        <div class="summary-icon" aria-hidden="true">▥</div>
+        <p class="hero-kicker mt-4">SMARTBIN DIGITAL TWIN</p>
+        <h1 id="emulation-start-title">No Emulations Yet</h1>
+        <p class="muted mt-3">Choose how many simulation runs to make. When the simulation finishes, your warehouse dashboard will open.</p>
+        <label class="field emulation-count-field mt-6" for="emulation-count">Emulation count<input id="emulation-count" class="input" type="number" min="1" max="50" step="1" value="5" required></label>
+        <div id="emulation-presets" class="emulation-count-presets mt-3" role="group" aria-label="Choose an emulation count">
+          <button class="emulation-preset" type="button" data-emulation-count="5" aria-pressed="true">5</button>
+          <button class="emulation-preset" type="button" data-emulation-count="12" aria-pressed="false">12</button>
+          <button class="emulation-preset" type="button" data-emulation-count="24" aria-pressed="false">24</button>
+          <button class="emulation-preset" type="button" data-emulation-count="48" aria-pressed="false">48</button>
+        </div>
+        <p class="text-sm muted mt-2">Choose a preset or enter 1–50 emulation runs.</p>
+        <button id="start-emulation" class="btn btn-primary mt-5" type="button" disabled>Activate Parallel Processing</button>
+        <p id="launch-feedback" class="text-sm muted mt-4" role="status" aria-live="polite">Waiting for warehouse data from the backend…</p>
+        <section id="activation-console" class="activation-console mt-5" aria-label="Emulation processing status" hidden>
+          <div class="activation-console-heading"><span class="activation-indicator" aria-hidden="true"></span><strong>HPC Emulation Processing</strong></div>
+          <p id="activation-status" class="text-sm muted mt-2" role="status" aria-live="polite">Preparing simulation runs…</p>
+          <div class="activation-progress mt-3" aria-hidden="true"><span id="activation-progress-fill"></span></div>
+          <div id="activation-log" class="activation-log mt-3" aria-live="polite"></div>
+        </section>
+      </section>
+    </section>
+    <section id="overview-page" aria-labelledby="page-title" hidden>
       <section class="overview-hero" aria-label="Warehouse overview and fleet summary">
         <div class="hero-copy">
           <p class="hero-kicker">LIVE DIGITAL TWIN OF YOUR SMART BINS</p>
@@ -48,6 +72,7 @@
         </div>
         <div class="warehouse-scene" aria-hidden="true">
           <img src="/warehouse-hero.svg" alt="">
+            <!-- <img src="/warehouse.png" alt=""> -->
         </div>
         <section class="hero-summary" aria-labelledby="summary-title">
           <h2 id="summary-title"><span class="summary-icon" aria-hidden="true">▥</span> Total Summary</h2>

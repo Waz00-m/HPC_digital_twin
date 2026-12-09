@@ -248,10 +248,14 @@ $('close-detail').onclick = () => {
 };
 function route() {
   const scenario = location.hash === '#scenarios';
-  $('scenario-page').hidden = !scenario; $('overview-page').hidden = scenario;
-  $('overview-link').toggleAttribute('aria-current', !scenario); $('scenario-link').toggleAttribute('aria-current', scenario);
+  const start = location.hash === '' || location.hash === '#start';
+  $('emulation-start-page').hidden = !start;
+  $('scenario-page').hidden = start || !scenario;
+  $('overview-page').hidden = start || scenario;
+  document.querySelector('.app-header').hidden = start;
+  $('overview-link').toggleAttribute('aria-current', !start && !scenario); $('scenario-link').toggleAttribute('aria-current', !start && scenario);
   if (scenario) { $('scenario-link').setAttribute('aria-current', 'page'); window.initializeScenarios?.(); }
-  else $('overview-link').setAttribute('aria-current', 'page');
+  else if (!start) $('overview-link').setAttribute('aria-current', 'page');
 }
 window.addEventListener('hashchange', route);
 route(); void refresh();
