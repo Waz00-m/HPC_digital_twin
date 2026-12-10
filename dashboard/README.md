@@ -76,6 +76,8 @@ python deploy/laptop/smartbin.py start --restart --mqtt-host 192.168.1.20 --mqtt
 
 For different UDP JSON keys, set `SMARTBIN_UDP_BIN_FIELD`, `SMARTBIN_UDP_WEIGHT_FIELD`, and `SMARTBIN_UDP_WEIGHT_UNIT` (either `g` or `kg`). For example, set the fields to `device.number` and `reading.net` with unit `g` for `{"device":{"number":70},"reading":{"net":279.05}}`. The UDP port and bind address are configurable and must match the gateway's destination. On a Mac using Docker, pass those options to `./Install-Mac.command` or `./Start-Mac.command`. Keep the gateway filter unset until you confirm which sender address the collector sees. If the old receiver is still running, check its listening port before switching.
 
+The Bangalore UDP gateway sends a two-field packet such as `{"id":50,"weight":266.07}`. SmartBin reads its weight in grams and maps that example to Warehouse 1, `bin-050`. This format works with the default decoder.
+
 Start opens a separate collector log window on supported desktops. In a headless session, use `bash deploy/laptop/smartbin.sh logs` or `bash macos/logs.sh --follow backend` for the Docker Mac setup. Check for accepted packets in that log before checking the dashboard. Both transports update the same latest reading, and the last accepted packet wins if both publish to one bin.
 
 Open the collector's [health endpoint](http://127.0.0.1:4334/health) on the dashboard machine. MQTT reports connected after subscribing. UDP reports whether its socket is listening. Open a bin in Warehouse 1 to verify that a real packet updates its weight.

@@ -21,6 +21,19 @@ def packet(**fields):
 
 
 class CollectorIngestionTest(unittest.TestCase):
+    def test_bangalore_udp_packet_reports_grams(self):
+        for bin_id, grams, kilograms in [(50, 266.07, 0.26607), (27, 256.88, 0.25688), (68, 214.79, 0.21479),
+                                         (34, -954.99, -0.95499)]:
+            with self.subTest(bin_id=bin_id):
+                payload = json.dumps({"id": bin_id, "weight": grams}).encode()
+                reading = collector.parse_udp_payload(payload)
+                self.assertIsNotNone(reading)
+                self.assertEqual((reading.warehouse_id, reading.bin_id), (WAREHOUSE, f"bin-{bin_id:03}"))
+                self.assertAlmostEqual(reading.weight_kg, kilograms)
+        self.assertIsNone(collector.parse_udp_payload(b'{"id":151,"weight":266.07}'))
+        self.assertIsNone(collector.parse_udp_payload(b'{"id":50,"weight":true}'))
+        self.assertIsNone(collector.parse_udp_payload(b'{"id":50,"weight":266.07,"simulated":true}'))
+
     def test_udp_packet_validation(self):
         self.assertEqual(collector.parse_udp_payload(packet()), collector.Reading(WAREHOUSE, BIN, 12.55))
         self.assertEqual(

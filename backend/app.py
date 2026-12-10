@@ -279,6 +279,13 @@ def parse_udp_payload(payload: bytes, fields: UdpFields | None = None) -> Readin
                 return None
             return Reading(warehouse_id, bin_id, float(weight) / (1000 if grams else 1),
                            source_timestamp(data.get("timestamp")))
+    # The Bangalore gateway's two-field UDP message reports grams.
+    if data.keys() == {"id", "weight"}:
+        bin_id = industrial_bin_id(data["id"])
+        weight = data["weight"]
+        if bin_id is None or not valid_weight(weight, signed=True, grams=True):
+            return None
+        return Reading(INDUSTRIAL_WAREHOUSE, bin_id, float(weight) / 1000)
     bin_fields = [data[key] for key in ("binId", "bin_id", "bin") if key in data]
     if len(bin_fields) != 1:
         return None
