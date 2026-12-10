@@ -552,19 +552,24 @@ def port(value):
 
 
 def configure_udp(args):
-    def prompt(label, validate):
+    def prompt(label, validate, default=None):
+        hint = f" [{default}]" if default is not None else ""
         while True:
             try:
-                value = input(label).strip()
+                value = input(f"{label}{hint}: ").strip()
             except EOFError as exc:
                 raise RuntimeError("Enter the receiver settings interactively or use --udp-port and --udp-bind.") from exc
+            if not value and default is not None:
+                return default
             try:
                 return validate(value)
             except (ValueError, argparse.ArgumentTypeError):
                 print("Invalid value. Try again.")
 
-    args.udp_port = prompt("ESP32 UDP destination port (1-65535): ", port)
-    args.udp_bind = str(prompt("This receiver's LAN IPv4 address: ", ipaddress.IPv4Address))
+    saved_port = args.udp_port
+    args.udp_port = prompt("ESP32 UDP destination port (1-65535)", port, saved_port)
+    args.udp_bind = str(prompt("This receiver's LAN IPv4 address", ipaddress.IPv4Address,
+                               args.udp_bind if saved_port is not None else None))
     if not (args.mqtt_host or args.mqtt_port or args.developer):
         args.udp_only = True
 
@@ -598,7 +603,7 @@ def main():
                 elif field == "udp_weight_unit":
                     kwargs["choices"] = ("g", "kg")
                 command.add_argument("--" + field.replace("_", "-"), **kwargs)
-    args = parser.parse_args()
+    args = parser.parse_args(sys.argv[1:] or ["run"])
     if sys.version_info < (3, 12):
         parser.error("Use Python 3.12 or newer.")
     if args.command == "setup":
@@ -606,6 +611,7 @@ def main():
             print(f"SmartBin setup ready in {VENV}.")
         else:
             print(f"SmartBin is already installed in {VENV}.")
+        print("Next, run: bash deploy/laptop/smartbin.sh run")
         return
     runtime = args.runtime.resolve()
     if args.command == "stop":
@@ -626,8 +632,9 @@ def main():
             raise RuntimeError("SmartBin is stopped or a managed service is unavailable.")
         show_status(report)
     else:
+        explicit_udp = hasattr(args, "udp_port")
         resolve_start_options(args, runtime)
-        if not args.supervise and (args.configure or (args.command == "run" and args.udp_port is None)):
+        if not args.supervise and (args.configure or (args.command == "run" and not explicit_udp)):
             configure_udp(args)
         if args.udp_only and (not args.udp_port or args.mqtt_host or args.mqtt_port):
             parser.error("--udp-only requires --udp-port and no MQTT options.")
