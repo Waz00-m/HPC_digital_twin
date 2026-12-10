@@ -439,11 +439,12 @@ async function refresh() {
   pull?.abort();
   const request=new AbortController(), scope=warehouse;
   pull=request;
+  const deadline=setTimeout(()=>request.abort(),15000);
   try {
     const movementSite=!scope&&panel==='movement'?Number($('movement-scope').value):0;
     const read=async selection=>{
       const query=new URLSearchParams({warehouses:warehouseLimit,warehouse:selection});
-      const response=await fetch('/api/industrial/inventory?'+query,{signal:AbortSignal.any([request.signal,AbortSignal.timeout(15000)])});
+      const response=await fetch('/api/industrial/inventory?'+query,{signal:request.signal});
       if(!response.ok) throw Error('Inventory unavailable');
       return response.json();
     };
@@ -460,9 +461,11 @@ async function refresh() {
     }
     if(panel==='movement'&&changed) renderMovement();
     updateStatus();
-  } catch(error) {
-    if(pull===request) $('connection').textContent=inventory?'Connection lost. Showing last inventory.':error.message;
+  } catch {
+    if(pull===request) $('connection').textContent=inventory?'Connection lost. Showing last inventory.':
+      'Warehouse data unavailable. Check that the SmartBin services are running.';
   } finally {
+    clearTimeout(deadline);
     if(pull===request) refreshTimer=setTimeout(refresh,3000);
   }
 }

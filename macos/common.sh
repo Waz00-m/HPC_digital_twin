@@ -46,18 +46,18 @@ wait_services() {
   say 'Waiting for the Python API, dashboard and simulator'
   local deadline=$((SECONDS + 180))
   until /usr/bin/curl --fail --silent --max-time 4 http://127.0.0.1:4324/health >/dev/null &&
-        /usr/bin/curl --fail --silent --max-time 4 http://127.0.0.1:4321/api/fleet >/dev/null &&
+        /usr/bin/curl --fail --silent --max-time 8 'http://127.0.0.1:4321/api/industrial/inventory?warehouses=1&warehouse=1' >/dev/null &&
         /usr/bin/curl --fail --silent --max-time 4 http://127.0.0.1:4318/api/state >/dev/null; do
     [ "$SECONDS" -lt "$deadline" ] || {
       dc ps --all || true
       dc logs --tail 60 backend dashboard simulator mqtt || true
-      die 'The Python demo did not become ready. Recent service logs are shown above.'
+      die 'The industrial demo did not become ready. Recent service logs are shown above.'
     }
     sleep 2
   done
 }
 open_tools() {
-  open 'http://127.0.0.1:4321/'
+  open 'http://127.0.0.1:4321/industrial-start'
   open 'http://127.0.0.1:4318/'
-  printf '\nDashboard:   http://127.0.0.1:4321/\nSimulator:   http://127.0.0.1:4318/\nPython API:  http://127.0.0.1:4324/api/fleet\n'
+  printf '\nIndustrial dashboard: http://127.0.0.1:4321/industrial-start\nSimulator:            http://127.0.0.1:4318/\nPython API:           http://127.0.0.1:4324/api/fleet\n'
 }

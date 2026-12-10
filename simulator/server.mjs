@@ -173,7 +173,8 @@ export async function createApplication({ port = 4318, mqttPort = null, brokerUr
         const [name, type] = assets.get(url.pathname);
         let data = await readFile(resolve(root, 'public', name));
         if (name === 'index.html' && fleetUrl) {
-          data = data.toString().replace('http://127.0.0.1:4321/', 'http://127.0.0.1:4331/warehouse-3d');
+          const dashboardUrl = process.env.SMARTBIN_SIMULATOR_DASHBOARD_URL || 'http://127.0.0.1:4331/warehouse-3d';
+          data = data.toString().replace('http://127.0.0.1:4321/', dashboardUrl);
         }
         res.writeHead(200, { 'Content-Type': `${type}; charset=utf-8` }); return res.end(data);
       }

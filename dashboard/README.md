@@ -2,6 +2,16 @@
 
 ## Industrial SmartBin demo
 
+### Docker-only setup on macOS
+
+From the updated `HPC-smartbin` checkout or Mac demo folder, run `./Install-Mac.command` once. Run it again after updating an existing install so Docker rebuilds the images. Use `./Start-Mac.command` for later launches and `./Stop-Mac.command` to stop the stack.
+
+Open the [industrial dashboard](http://127.0.0.1:4321/industrial-start), choose a warehouse count, and open a warehouse from the map. The Docker stack uses port `4321` for the dashboard, `4318` for the simulator, and `4324` for the collector. It stores industrial readings in `backend/.data/smartbin-industrial.sqlite3` and preserves the nine-bin database at `backend/.data/smartbin.sqlite3`.
+
+If a warehouse opens without bins, check the [industrial inventory endpoint](http://127.0.0.1:4321/api/industrial/inventory?warehouses=1&warehouse=1). It should return 150 bins for Warehouse 1. If it reports that the source warehouse configuration is unavailable, rerun `./Install-Mac.command` from the updated folder.
+
+### Python and Bash launcher
+
 Run the launcher from the repository root. Install Python 3.12 or later and Node.js first. For the default local MQTT mode, start Docker with Compose available.
 
 ```powershell
@@ -25,19 +35,21 @@ Setup prepares the Python environment without starting services. Start runs setu
 If the old Windows launcher already occupies the demo ports, run
 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\deploy\laptop\Start-Warehouse3D.ps1 -Stop` once before switching to the Python launcher.
 
-Open [Industrial SmartBin](http://127.0.0.1:4331/) and choose 1–150 warehouses. The selected count defines the map, the warehouse selector and the Scenario Lab selector. Use **Fleet size** to change it. A [direct dashboard link](http://127.0.0.1:4331/warehouse-3d) opens all 150 warehouses by default.
+Open [Industrial SmartBin](http://127.0.0.1:4331/) and choose 1–150 warehouses. The selected count defines the map, the warehouse selector and the Scenario Lab selector. Use **Fleet size** to change it. A [direct dashboard link](http://127.0.0.1:4331/warehouse-3d) opens all 150 warehouses by default. Stop the Docker-only Mac stack before using this launcher on the same machine so it can access the local MQTT port.
+
+### Use the dashboard
 
 Drag to explore the India map. Tap a building to descend into its warehouse. A mouse click works too, or use the Warehouse selector and **Open**. The teal roof light marks Warehouse 1. Inside a warehouse, drag to orbit, pinch or scroll to zoom, and tap a bin to inspect its SKU and stock. The bar-chart icon opens the movement panel. Use the flask icon for named what-if presets. The warehouse overview reports handling speed and queue statistics.
 
-Warehouse 1 weights come from the Python collector, which accepts MQTT and UDP. Simulated stock uses recorded picks, supplier replenishment, and transfers to peers. The demo starts with seven simulated days of history and advances one simulated hour every eight seconds while it is polled. Source snapshots, separate fleet runs, event history, and inventory checkpoints are held under .runtime/warehouse-150. Move the relevant checkpoint out of that directory to initialize a fresh run from current measurements.
+Warehouse 1 weights come from the Python collector, which accepts MQTT and UDP. Simulated stock uses recorded picks, supplier replenishment, and transfers to peers. The demo starts with seven simulated days of history and advances one simulated hour every eight seconds while it is polled. With the Python and Bash launcher, readings and inventory checkpoints are held under `.runtime/warehouse-150`.
 
 The [Natural Earth India outline](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/) shows stable illustrative warehouse placements.
 
-To enable MQTT injection on this laptop, set `SMARTBIN_DEVELOPER_PASSWORD` privately in your shell environment to a password of at least 12 characters and run `start --developer --restart`. Open the [developer site](http://127.0.0.1:4338/) and sign in as `developer`. For a hosted deployment, use a private, authenticated HTTPS entry and broker-level topic permissions. The local demo broker listens on loopback, and the developer website pins writes to the configured source fleet.
+With the Python and Bash launcher, set `SMARTBIN_DEVELOPER_PASSWORD` privately in your shell environment to a password of at least 12 characters and run `start --developer --restart` to enable MQTT injection. Open the [developer site](http://127.0.0.1:4338/) and sign in as `developer`. For a hosted deployment, use a private, authenticated HTTPS entry and broker-level topic permissions. The local demo broker listens on loopback, and the developer website pins writes to the configured source fleet.
 
 ### Connect gateway UDP or direct MQTT
 
-Choose the options for your installation. The example uses an existing broker at `192.168.1.20`, the dashboard machine at `192.168.1.30`, and the ESP32 gateway at `192.168.1.40`. Replace these with your actual addresses. Use the UDP destination port configured on the ESP32. Here that port is `4210`.
+Use the Python and Bash launcher to configure the gateway or an existing broker. This example uses a broker at `192.168.1.20`, the dashboard machine at `192.168.1.30`, and the ESP32 gateway at `192.168.1.40`. Replace these with your actual addresses. Use the UDP destination port configured on the ESP32. Here that port is `4210`.
 
 ```powershell
 # Both inputs at once

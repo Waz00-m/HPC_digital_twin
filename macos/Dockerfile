@@ -29,3 +29,13 @@ COPY backend/requirements.txt ./backend/requirements.txt
 RUN python -m pip install --no-cache-dir -r backend/requirements.txt
 COPY backend/app.py backend/bins.yaml backend/__init__.py ./backend/
 CMD ["python", "-m", "uvicorn", "backend.app:app", "--host", "0.0.0.0", "--port", "4324"]
+
+FROM ${NODE_BASE} AS industrial-config
+WORKDIR /app
+COPY dashboard/public/warehouse-seed.mjs ./dashboard/public/
+COPY deploy/laptop/warehouse-config.mjs ./deploy/laptop/
+RUN node deploy/laptop/warehouse-config.mjs /app/industrial-bins.json
+
+FROM backend-app AS industrial-backend
+COPY --from=industrial-config /app/industrial-bins.json ./backend/industrial-bins.json
+ENV SMARTBIN_CONFIG=/app/backend/industrial-bins.json

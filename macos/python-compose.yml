@@ -16,20 +16,19 @@ services:
     mem_limit: 64m
 
   backend:
-    image: smartbin-python-backend:local
+    image: smartbin-industrial-backend:local
     build:
       context: ..
       dockerfile: macos/Dockerfile
-      target: backend-app
+      target: industrial-backend
     restart: unless-stopped
     environment:
       MQTT_HOST: mqtt
       MQTT_PORT: "1883"
-      SMARTBIN_DB: /data/smartbin.sqlite3
+      SMARTBIN_DB: /data/smartbin-industrial.sqlite3
     ports:
       - "127.0.0.1:4324:4324"
     volumes:
-      - ../backend/bins.yaml:/app/backend/bins.yaml:ro
       - ../backend/.data:/data
     depends_on:
       mqtt:
@@ -43,7 +42,7 @@ services:
     mem_limit: 256m
 
   dashboard:
-    image: smartbin-python-node:local
+    image: smartbin-industrial-node:local
     build:
       context: ..
       dockerfile: macos/Dockerfile
@@ -53,6 +52,8 @@ services:
     environment:
       SMARTBIN_BIND_HOST: 0.0.0.0
       SMARTBIN_API_URL: http://backend:4324
+      SMARTBIN_INDUSTRIAL_HOME: "1"
+      SMARTBIN_INVENTORY_DIR: /app/dashboard/.data/industrial-inventory
     ports:
       - "127.0.0.1:4321:4321"
     volumes:
@@ -63,16 +64,21 @@ services:
     mem_limit: 256m
 
   simulator:
-    image: smartbin-python-node:local
+    image: smartbin-industrial-node:local
+    pull_policy: never
     command: ["node", "simulator/server.mjs"]
     restart: unless-stopped
     environment:
       SMARTBIN_BIND_HOST: 0.0.0.0
       MQTT_BROKER_URL: mqtt://mqtt:1883
+      SMARTBIN_SIMULATOR_FLEET_URL: http://backend:4324/api/fleet
+      SMARTBIN_SIMULATOR_DASHBOARD_URL: http://127.0.0.1:4321/industrial-start
     ports:
       - "127.0.0.1:4318:4318"
     depends_on:
       mqtt:
+        condition: service_healthy
+      backend:
         condition: service_healthy
     mem_limit: 256m
 
