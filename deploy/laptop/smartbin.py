@@ -520,9 +520,16 @@ def start(args, runtime):
     runtime.mkdir(parents=True, exist_ok=True)
     log_path = runtime / "launcher.log"
     flags = {"creationflags": subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt" else {"start_new_session": True}
+    command = [sys.executable, __file__, "start", "--runtime", str(runtime), "--supervise"]
+    for field, value in settings(args).items():
+        option = "--" + field.replace("_", "-")
+        if value is True:
+            command.append(option)
+        elif value is not None and value is not False:
+            command.extend((option, str(value)))
     with log_path.open("ab") as log:
         process = subprocess.Popen(
-            [sys.executable, __file__, *sys.argv[1:], "--supervise"],
+            command,
             stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, **flags,
         )
     deadline = time.monotonic() + 150
@@ -544,11 +551,29 @@ def port(value):
     return number
 
 
+def configure_udp(args):
+    def prompt(label, validate):
+        while True:
+            try:
+                value = input(label).strip()
+            except EOFError as exc:
+                raise RuntimeError("Enter the receiver settings interactively or use --udp-port and --udp-bind.") from exc
+            try:
+                return validate(value)
+            except (ValueError, argparse.ArgumentTypeError):
+                print("Invalid value. Try again.")
+
+    args.udp_port = prompt("ESP32 UDP destination port (1-65535): ", port)
+    args.udp_bind = str(prompt("This receiver's LAN IPv4 address: ", ipaddress.IPv4Address))
+    if not (args.mqtt_host or args.mqtt_port or args.developer):
+        args.udp_only = True
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     for name in ("setup", "start", "status", "stop", "logs"):
-        command = commands.add_parser(name)
+        command = commands.add_parser(name, aliases=["run"] if name == "start" else [])
         if name != "setup":
             command.add_argument("--runtime", type=Path, default=DEFAULT_RUNTIME)
         if name in ("setup", "start"):
@@ -559,6 +584,7 @@ def main():
             command.add_argument("--window", action="store_true", help=argparse.SUPPRESS)
         if name == "start":
             command.add_argument("--restart", action="store_true")
+            command.add_argument("--configure", action="store_true", help="prompt for the UDP port and receiver address")
             command.add_argument("--no-logs-window", action="store_true", help="keep logs in a file for headless use")
             command.add_argument("--supervise", action="store_true", help=argparse.SUPPRESS)
             for field in START_DEFAULTS:
@@ -601,6 +627,8 @@ def main():
         show_status(report)
     else:
         resolve_start_options(args, runtime)
+        if not args.supervise and (args.configure or (args.command == "run" and args.udp_port is None)):
+            configure_udp(args)
         if args.udp_only and (not args.udp_port or args.mqtt_host or args.mqtt_port):
             parser.error("--udp-only requires --udp-port and no MQTT options.")
         if not args.udp_port and (args.udp_bind != LOCAL or args.udp_gateway):

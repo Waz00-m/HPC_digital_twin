@@ -49,6 +49,15 @@ With the Python and Bash launcher, set `SMARTBIN_DEVELOPER_PASSWORD` privately i
 
 ### Connect gateway UDP or direct MQTT
 
+On the Ubuntu receiver, use `bash deploy/laptop/smartbin.sh setup` to prepare dependencies. While the old receiver is still running, use `sudo ss -lunp` to find its UDP port and `ip -br -4 addr` to find the machine's LAN IPv4 address. Stop the old receiver before handing its UDP port to SmartBin.
+
+```bash
+bash deploy/laptop/smartbin.sh run
+bash deploy/laptop/smartbin.sh status
+```
+
+On the first UDP run, enter the ESP32 destination port and the Ubuntu machine's LAN IPv4 address. Later runs reuse the saved settings. To change the address or port, run `bash deploy/laptop/smartbin.sh run --configure --restart`. Change a bin's weight, then check Warehouse 1 and the telemetry window. Use `bash deploy/laptop/smartbin.sh logs` to follow readings in the current terminal.
+
 Use the Python and Bash launcher to configure the gateway or an existing broker. This example uses a broker at `192.168.1.20`, the dashboard machine at `192.168.1.30`, and the ESP32 gateway at `192.168.1.40`. Replace these with your actual addresses. Use the UDP destination port configured on the ESP32. Here that port is `4210`.
 
 ```powershell
