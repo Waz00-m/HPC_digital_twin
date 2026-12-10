@@ -1,0 +1,7 @@
+.btn.industrial-icon { display:inline-grid; place-items:center; width:46px; min-width:46px; height:46px; min-height:46px; padding:0; }
+.industrial-icon svg { width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.launch-form .industrial-icon { justify-self:center; margin-top:.5rem; }
+#movement-bars { display:grid; gap:14px; }
+#movement-bars li { display:grid; gap:3px; margin:.4rem 0; }
+#movement-bars progress { width:100%; height:6px; }
+#movement-bars small,#movement-window,#handling-summary { color:#bfdae5; font-size:.8rem; }

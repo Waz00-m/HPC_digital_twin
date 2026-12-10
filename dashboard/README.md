@@ -1,5 +1,62 @@
 # Warehouse dashboard
 
+## Industrial SmartBin demo
+
+Run the launcher from the repository root. Install Python 3.12 or later and Node.js first. For the default local MQTT mode, start Docker with Compose available.
+
+```powershell
+python deploy/laptop/smartbin.py setup
+python deploy/laptop/smartbin.py start
+python deploy/laptop/smartbin.py status
+python deploy/laptop/smartbin.py stop
+```
+
+On Linux or macOS, use the Bash entry point with the same commands and start options.
+
+```bash
+bash deploy/laptop/smartbin.sh setup
+bash deploy/laptop/smartbin.sh start
+bash deploy/laptop/smartbin.sh status
+bash deploy/laptop/smartbin.sh stop
+```
+
+Setup prepares the Python environment without starting services. Start runs setup when needed and launches the collector and dashboard in the background. Use `start --restart` to apply new network settings. Stop shuts down the processes managed by this launcher and the local broker if it started that broker. It preserves readings and inventory checkpoints.
+
+If the old Windows launcher already occupies the demo ports, run
+`powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\deploy\laptop\Start-Warehouse3D.ps1 -Stop` once before switching to the Python launcher.
+
+Open [Industrial SmartBin](http://127.0.0.1:4331/) and choose 1–150 warehouses. The selected count defines the map, the warehouse selector and the Scenario Lab selector. Use **Fleet size** to change it. A [direct dashboard link](http://127.0.0.1:4331/warehouse-3d) opens all 150 warehouses by default.
+
+Drag to explore the India map. Tap a building to descend into its warehouse. A mouse click works too, or use the Warehouse selector and **Open**. The teal roof light marks Warehouse 1. Inside a warehouse, drag to orbit, pinch or scroll to zoom, and tap a bin to inspect its SKU and stock. The bar-chart icon opens the movement panel. Use the flask icon for named what-if presets. The warehouse overview reports handling speed and queue statistics.
+
+Warehouse 1 weights come from the Python collector, which accepts MQTT and UDP. Simulated stock uses recorded picks, supplier replenishment, and transfers to peers. The demo starts with seven simulated days of history and advances one simulated hour every eight seconds while it is polled. Source snapshots, separate fleet runs, event history, and inventory checkpoints are held under .runtime/warehouse-150. Move the relevant checkpoint out of that directory to initialize a fresh run from current measurements.
+
+The [Natural Earth India outline](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/) shows stable illustrative warehouse placements.
+
+To enable MQTT injection on this laptop, set `SMARTBIN_DEVELOPER_PASSWORD` privately in your shell environment to a password of at least 12 characters and run `start --developer --restart`. Open the [developer site](http://127.0.0.1:4338/) and sign in as `developer`. For a hosted deployment, use a private, authenticated HTTPS entry and broker-level topic permissions. The local demo broker listens on loopback, and the developer website pins writes to the configured source fleet.
+
+### Connect gateway UDP or direct MQTT
+
+Choose the options for your installation. The example uses an existing broker at `192.168.1.20`, the dashboard machine at `192.168.1.30`, and the ESP32 gateway at `192.168.1.40`. Replace these with your actual addresses. Use the UDP destination port configured on the ESP32. Here that port is `4210`.
+
+```powershell
+# Both inputs at once
+python deploy/laptop/smartbin.py start --restart --mqtt-host 192.168.1.20 --mqtt-port 1883 --udp-bind 192.168.1.30 --udp-port 4210 --udp-gateway 192.168.1.40
+
+# UDP only
+python deploy/laptop/smartbin.py start --restart --udp-only --udp-bind 192.168.1.30 --udp-port 4210 --udp-gateway 192.168.1.40
+
+# Direct MQTT only
+python deploy/laptop/smartbin.py start --restart --mqtt-host 192.168.1.20 --mqtt-port 1883
+```
+
+- **Gateway UDP.** Point the ESP32 at the dashboard machine's IP and the chosen UDP port. A firewall on that machine must allow inbound UDP on that port from the ESP32. The optional `--udp-gateway` filters by the sender IP. Without `--udp-bind` the listener stays on loopback. Send one UTF-8 JSON object per datagram (up to 4096 bytes), for example `{"warehouseId":"warehouse-demo-150","binId":"bin-001","weightKg":12.55}`. Confirm the gateway's actual packet format and IDs before deployment.
+- **Direct MQTT.** Configure the bins and the collector to use the same existing broker. Publish to `smartbin/warehouse-demo-150/bin-001/weight` with the text payload `12.55`, or use the JSON object above with IDs matching the topic. Set `MQTT_USERNAME` and `MQTT_PASSWORD` in your environment if the broker requires them. Set `MQTT_TLS=1` for TLS using the system trust store. External broker and UDP-only modes can start without Docker.
+
+Both inputs expect a number in kilograms and IDs matching the configured bin. Both update the same latest-reading table, which records the transport internally. Use one input per bin during normal operation. If both send a valid reading for the same bin, the last one accepted takes precedence. UDP packets can be lost or arrive out of order.
+
+Open the collector's [health endpoint](http://127.0.0.1:4334/health) on the dashboard machine. MQTT reports connected after subscribing. UDP reports whether its socket is listening. Open a bin in Warehouse 1 to verify that a real packet updates its weight.
+
 ## Ditto-free Python mode
 
 This is the simple data path. Install Python 3.9+, then from the repository root install dependencies with python -m pip install -r backend/requirements.txt and start the broker with docker compose -f mqtt/compose.yml up -d.

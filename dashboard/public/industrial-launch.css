@@ -1,0 +1,80 @@
+.industrial-launch {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 4vw, 3rem);
+  background: #080f1c;
+  color: #edf5ff;
+}
+.industrial-launch .launch-card {
+  width: min(100%, 44rem);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid #305a84;
+  border-radius: 1rem;
+  background: linear-gradient(155deg, #102945, #0b1b31);
+  box-shadow: 0 20px 54px #0005;
+  text-align: center;
+}
+.industrial-launch .launch-brand {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 auto 1.1rem;
+  text-align: left;
+}
+.industrial-launch h1 {
+  font-size: clamp(1.7rem, 4.5vw, 2.5rem);
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -.035em;
+}
+.industrial-launch .launch-description {
+  margin: .65rem 0 1.6rem;
+  color: #b5cce4;
+}
+.industrial-launch .launch-form {
+  width: min(100%, 20rem);
+  display: grid;
+  gap: .55rem;
+  margin-inline: auto;
+  text-align: left;
+}
+.industrial-launch .launch-form .input {
+  width: 100%;
+  min-height: 3rem;
+  background: #08172c;
+  color: #edf5ff;
+  border-color: #365678;
+  font-variant-numeric: tabular-nums;
+  font-size: 1rem;
+}
+.industrial-launch .launch-form .btn-primary {
+  min-height: 3rem;
+  margin-top: .3rem;
+}
+.industrial-launch #warehouse-limit-hint,
+.industrial-launch .launch-presets p {
+  color: #b5cce4;
+  font-size: .875rem;
+}
+.industrial-launch .launch-presets {
+  margin-top: 1.35rem;
+}
+.industrial-launch .launch-presets div {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-top: .5rem;
+}
+.industrial-launch .launch-presets .btn {
+  min-height: 2.75rem;
+  min-width: 3.25rem;
+  background: #142a43;
+  color: #e0efff;
+  border-color: #395a7b;
+  font-variant-numeric: tabular-nums;
+}
+.industrial-launch .launch-presets .btn:hover {
+  background: #1d3b59;
+  border-color: #6ca7de;
+}

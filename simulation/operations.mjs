@@ -16,7 +16,7 @@ function bounded(value, name, min, max, fallback, quarter = false) {
   }
   return n;
 }
-export function validateOperations(input) {
+export function validateOperations(input, { maxBins = 100 } = {}) {
   keys(input, ['kind', 'name', 'warehouseId', 'horizonMinutes', 'travelMinutes', 'localTravelMinutes', 'delayMinutes', 'variabilityPercent', 'runs', 'seed', 'burst', 'bins']);
   if (input.kind !== 'operations') throw new Error('Choose an operations scenario.');
   if (typeof input.name !== 'string' || !input.name.trim() || input.name.trim().length > 80) throw new Error('Give the scenario a name of 1–80 characters.');
@@ -25,7 +25,7 @@ export function validateOperations(input) {
   const horizonMinutes = bounded(input.horizonMinutes, 'Duration', 5, 240, 60, true);
   const runs = bounded(input.runs, 'Trial count', 1, 50, 20), seed = bounded(input.seed, 'Seed', 1, 2147483647, 42);
   if (!Number.isInteger(runs) || !Number.isInteger(seed)) throw new Error('Trial count and seed must be whole numbers.');
-  if (!Array.isArray(input.bins) || !input.bins.length || input.bins.length > 100) throw new Error('Configure between 1 and 100 bins.');
+  if (!Array.isArray(input.bins) || !input.bins.length || input.bins.length > maxBins) throw new Error('Configure between 1 and ' + maxBins + ' bins.');
   if (input.bins.length * horizonMinutes * runs > 250000) throw new Error('Reduce the number of bins, duration or trials (250,000 bin-minutes per comparison).');
   const ids = new Set();
   const bins = input.bins.map(bin => {
@@ -151,8 +151,8 @@ function runScenario(model, scenario, policy, { seed = scenario.seed, variation 
     ...(details ? { initial, jobs, samples, bins: bins.map(({ id, warehouseId, mode, capacityKg, weightKg, overflowKg, unmetKg, firstLossAt, lostMinutes, services }) =>
       ({ id, warehouseId, mode, capacityKg, weightKg, overflowKg, unmetKg, firstLossAt, lostMinutes, services })) } : {}) };
 }
-export function compareOperations(fleet, input) {
-  const scenario = validateOperations(input);
+export function compareOperations(fleet, input, options) {
+  const scenario = validateOperations(input, options);
   const selected = fleet.bins.filter(bin => !scenario.warehouseId || bin.warehouseId === scenario.warehouseId).sort((a, b) => a.id.localeCompare(b.id));
   if (!selected.length) throw new Error('No imported bins match this scenario.');
   if (selected.length !== scenario.bins.length || selected.some(bin => !scenario.bins.some(b => b.id === bin.id))) throw new Error('Configure every bin in the selected warehouse scope, then run again.');

@@ -28,3 +28,22 @@ test('dashboard reads Python fleet snapshots and previews remain read-only', asy
     assert.equal(saved.status, 201); assert.equal((await (await fetch(app.url + '/api/scenarios')).json()).scenarios.length, 1);
   } finally { await app.close(); assert.ok(resolve(dir).startsWith(resolve(tmpdir()) + sep + 'smartbin-dashboard-')); await rm(dir, { recursive: true, force: true }); }
 });
+
+test('the industrial home opens a validated warehouse count and preserves the legacy dashboard', async () => {
+  const industrial = await createDashboard({ port: 0, industrialHome: true });
+  const legacy = await createDashboard({ port: 0 });
+  try {
+    const [home, changeSize, invalid, oldHome] = await Promise.all([
+      fetch(industrial.url + '/').then(response => response.text()),
+      fetch(industrial.url + '/industrial-start?warehouses=12').then(response => response.text()),
+      fetch(industrial.url + '/industrial-start?warehouses=151').then(response => response.text()),
+      fetch(legacy.url + '/').then(response => response.text()),
+    ]);
+    assert.match(home, /How many warehouses/);
+    assert.match(home, /action="\/warehouse-3d" method="get"/);
+    assert.match(changeSize, /name="warehouses"[^>]+value="12"/);
+    assert.match(invalid, /name="warehouses"[^>]+value="150"/);
+    assert.match(oldHome, /No Emulations Yet/);
+    assert.equal((await fetch(industrial.url + '/india-geometry.mjs')).status, 200);
+  } finally { await Promise.all([industrial.close(), legacy.close()]); }
+});

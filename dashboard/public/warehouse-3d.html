@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Industrial SmartBin</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/warehouse-3d.css">
+  <script type="module" src="/warehouse-3d.mjs"></script>
+  <link rel="stylesheet" href="/industrial-icons.css">
+  <script type="module" src="/industrial-icons.mjs"></script>
+</head>
+<body class="warehouse-3d" data-view="globe">
+  <main class="industrial-workspace">
+    <div id="scene" role="region" aria-describedby="view-status" aria-label="Interactive warehouse map of India"></div>
+    <div class="hud-shade" aria-hidden="true"></div>
+
+    <header class="hud-header">
+      <a href="/warehouse-3d" class="brand hud-brand" aria-label="Industrial SmartBin India map">
+        <span class="brand-logo" aria-hidden="true"><span class="lb-stage">
+          <span class="lb-box lb-base"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="lb-box lb-body"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="lb-box lb-lid"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </span><span class="lb-ring"></span></span>
+        <span class="brand-text">Smart<span class="bin">Bin</span><span class="brand-sub">Digital Twins</span></span>
+      </a>
+      <nav class="hud-nav" aria-label="Scene overlays">
+        <button id="show-overview" data-icon="overview" class="btn" type="button" aria-controls="overview-panel" aria-pressed="true">Warehouse overview</button>
+        <button id="show-scenario" data-icon="flask" class="btn" type="button" aria-controls="scenario-panel" aria-pressed="false">Scenario lab</button>
+        <button id="show-movement" data-icon="chart" class="btn" type="button" aria-controls="movement-panel" aria-pressed="false">SKU movement</button>
+        <button id="show-bins" data-icon="bin" class="btn" type="button" aria-controls="bin-inspector" aria-pressed="false" hidden>Bins</button>
+      </nav>
+      <div class="hud-header-actions">
+        <a class="btn" id="fleet-size-link" data-icon="fleet" href="/industrial-start">Fleet size</a>
+                <button id="fullscreen" data-icon="fullscreen" class="btn btn-outline" type="button">Fullscreen</button>
+      </div>
+      <p id="fullscreen-status" role="status"></p>
+    </header>
+
+    <div class="hud-heading">
+      <h1 id="view-title">India network</h1>
+      <p id="view-subtitle">150 warehouses · 22,500 bin positions</p>
+    </div>
+
+    <aside class="hud-panel" id="hud-panel" aria-labelledby="hud-panel-title">
+      <div class="hud-panel-header">
+        <h2 id="hud-panel-title">Warehouse overview</h2>
+        <button id="hide-panel" data-icon="close" class="btn btn-ghost" type="button">Hide<span class="sr-only"> panel</span></button>
+      </div>
+      <section id="overview-panel" class="hud-content" aria-label="Warehouse overview">
+        <div id="warehouse-metrics" hidden>
+          <dl class="hud-live-metrics">
+            <div><dt>Bins</dt><dd id="overview-positions">—</dd></div>
+            <div><dt>Bins needing attention</dt><dd id="overview-alerts">—</dd></div>
+          </dl>
+          <div class="hud-utilization">
+            <div><label for="overview-gauge">Capacity in use</label><strong id="overview-use">—</strong></div>
+            <progress id="overview-gauge" class="progress" max="100" value="0" hidden></progress>
+          </div>
+        </div>
+        <p id="handling-summary"></p>
+      </section>
+
+      <section id="movement-panel" class="hud-content" aria-label="SKU movement" hidden>
+        <label id="movement-scope-label">Movement scope <select id="movement-scope" class="select"><option value="0">India network</option></select></label>
+        <p id="movement-window">Units issued</p>
+        <div id="movement-bars"></div>
+      </section>
+      <section id="scenario-panel" class="hud-content" aria-label="Scenario lab" hidden>
+        <div id="scenario-panel-content"></div>
+      </section>
+
+      <section id="bin-inspector" class="hud-content" aria-label="Bin inspector" hidden>
+        <form id="search"><label for="query">Find bin or SKU</label>
+          <div class="search-row"><input id="query" class="input" type="search" placeholder="bin-087" autocomplete="off"><button class="btn btn-primary" data-icon="search">Find</button></div>
+        </form>
+        <p id="search-status" role="status"></p>
+        <section id="details" aria-label="Selected bin">Select a bin in the scene or list.</section>
+        <label for="bins">Matching bins</label>
+        <select id="bins" size="7"></select>
+      </section>
+    </aside>
+
+    <div class="hud-dock toolbar" aria-label="Scene controls">
+      <button id="back-to-site" data-icon="back" class="btn btn-outline" type="button" hidden>Back to India map</button>
+      <form id="warehouse-picker">
+        <label class="sr-only" for="warehouse-number">Warehouse</label>
+        <div class="search-row"><select id="warehouse-number" class="select"></select><button class="btn btn-primary" data-icon="open">Open</button></div>
+      </form>
+      <div id="room-controls" class="toolbar" hidden>
+        <button id="show-filters" data-icon="filters" class="btn" type="button" aria-controls="room-filters" aria-expanded="false">Bin filters</button>
+        <div id="room-filters" class="toolbar" hidden>
+        <select id="zone" class="select" aria-label="Zone"><option value="">All zones</option></select>
+        <select id="filter" class="select" aria-label="Bin status">
+          <option value="">All statuses</option><option value="normal">Normal</option>
+          <option value="attention">Needs attention</option><option value="over-capacity">Over capacity</option>
+          <option value="stockout">Stockout</option>
+          <option value="awaiting-reading">Awaiting reading</option><option value="stale">Stale readings</option>
+        </select>
+        </div>
+        <button id="motion" data-icon="pause" class="btn" type="button">Pause forklifts</button>
+      </div>
+      <button id="reset" data-icon="reset" class="btn" type="button">Reset view</button>
+    </div>
+
+    <footer class="scene-caption">
+      <p id="view-status" aria-live="polite">Drag to explore India. Tap or click a warehouse to enter.</p>
+      <p id="projection-key" hidden></p>
+      <p id="connection" role="status">Loading inventory…</p>
+    </footer>
+  </main>
+</body>
+</html>

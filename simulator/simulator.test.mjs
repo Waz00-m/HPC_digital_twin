@@ -2,8 +2,49 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import mqtt from 'mqtt';
 import { once } from 'node:events';
+import { createServer } from 'node:http';
+import { randomBytes } from 'node:crypto';
 import { makeBins, applyChanges, advance, topicFor } from './engine.mjs';
 import { createApplication } from './server.mjs';
+
+test('developer publishing requires sign-in, rejects cross-origin writes, and sends one source reading', { timeout: 10000 }, async t => {
+  const fixture = createServer((_request, response) => {
+    response.end(JSON.stringify({ bins: [{ id: 'bin-001', warehouseId: 'warehouse-demo-150', capacityKg: 25, weightKg: 8 }] }));
+  });
+  fixture.listen(0, '127.0.0.1');
+  await once(fixture, 'listening');
+  t.after(() => new Promise(resolve => fixture.close(resolve)));
+  const password = randomBytes(20).toString('hex');
+  const app = await createApplication({ port: 0, mqttPort: 0, developerPassword: password,
+    fleetUrl: `http://127.0.0.1:${fixture.address().port}/api/fleet` });
+  const headers = { 'Content-Type': 'application/json',
+    Authorization: 'Basic ' + Buffer.from(`developer:${password}`).toString('base64') };
+  const call = (data, extraHeaders = {}) => fetch(`${app.url}/api/action`, {
+    method: 'POST', headers: { ...headers, ...extraHeaders }, body: JSON.stringify(data),
+  });
+  const receiver = mqtt.connect(app.localBrokerUrl, { reconnectPeriod: 0 });
+  const activeReceipts = [];
+  try {
+    await once(receiver, 'connect');
+    receiver.on('message', (topic, value) => activeReceipts.push([topic, value.toString()]));
+    await receiver.subscribeAsync('smartbin/#');
+    assert.equal((await fetch(`${app.url}/api/state`)).status, 401);
+    assert.equal((await call({ action: 'publish' }, { Origin: 'http://127.0.0.1:4331' })).status, 403);
+    assert.equal((await call({ action: 'start' })).status, 400);
+    assert.equal((await call({ action: 'connect', config: { prefix: 'foreign', brokerUrl: 'mqtt://invalid:1883' } })).status, 200);
+    const deadline = Date.now() + 3000;
+    while (app.snapshot().connection.status !== 'connected' && Date.now() < deadline) await new Promise(resolve => setTimeout(resolve, 20));
+    assert.equal(app.snapshot().connection.status, 'connected');
+    const selector = { binId: 'bin-001' };
+    assert.equal((await call({ action: 'update', selector, patch: { weightKg: 9.25 } })).status, 200);
+    const receipt = once(receiver, 'message');
+    const result = await call({ action: 'publish', selector });
+    assert.equal(result.status, 200);
+    assert.equal((await result.json()).sent, 1);
+    await receipt;
+    assert.deepEqual(activeReceipts, [['smartbin/warehouse-demo-150/bin-001/weight', '9.25']]);
+  } finally { await receiver.endAsync(true); await app.close(); }
+});
 
 
 test('warehouse selection uses each capacity; invalid batch is atomic; silence freezes scenarios', () => {

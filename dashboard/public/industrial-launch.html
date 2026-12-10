@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartBin · Choose warehouses</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/industrial-launch.css">
+  <link rel="stylesheet" href="/industrial-icons.css">
+  <script type="module" src="/industrial-icons.mjs"></script>
+</head>
+<body class="industrial-launch">
+  <main class="launch-card" aria-labelledby="launch-heading">
+    <div class="brand launch-brand">
+      <span class="brand-logo" aria-hidden="true"><span class="lb-stage">
+        <span class="lb-box lb-base"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="lb-box lb-body"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="lb-box lb-lid"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </span><span class="lb-ring"></span></span>
+      <span class="brand-text">Smart<span class="bin">Bin</span><span class="brand-sub">Digital Twins</span></span>
+    </div>
+    <h1 id="launch-heading">How many warehouses?</h1>
+    <p class="launch-description">Choose how many warehouses to show across India.</p>
+    <form class="launch-form" action="/warehouse-3d" method="get">
+      <label class="field" for="warehouse-limit">Warehouse count</label>
+      <input class="input" id="warehouse-limit" name="warehouses" type="number" inputmode="numeric" min="1" max="{{maxWarehouses}}" step="1" value="{{warehouseLimit}}" aria-describedby="warehouse-limit-hint" required>
+      <p id="warehouse-limit-hint">Enter a whole number from 1 to {{maxWarehouses}}.</p>
+      <button class="btn btn-primary" type="submit" data-icon="open">Open warehouse dashboard</button>
+    </form>
+  </main>
+</body>
+</html>

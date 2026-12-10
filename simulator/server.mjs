@@ -1,5 +1,6 @@
 import http from 'node:http';
 import net from 'node:net';
+import {createHash,timingSafeEqual} from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve, dirname } from 'node:path';
@@ -9,13 +10,32 @@ import mqtt from 'mqtt';
 import { makeBins, number, selectBins, applyChanges, advance, topicFor, payloadFor } from './engine.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
-export async function createApplication({ port = 4318, mqttPort = null, brokerUrl = process.env.MQTT_BROKER_URL || 'mqtt://127.0.0.1:1884' } = {}) {
+export async function createApplication({ port = 4318, mqttPort = null, brokerUrl = process.env.MQTT_BROKER_URL || 'mqtt://127.0.0.1:1884', developerPassword = process.env.SMARTBIN_DEVELOPER_PASSWORD, fleetUrl = process.env.SMARTBIN_SIMULATOR_FLEET_URL } = {}) {
+  const restricted = process.env.SMARTBIN_INDUSTRIAL_DEVELOPER === '1' || Boolean(developerPassword);
+  if (restricted && (!developerPassword || developerPassword.length < 12)) throw Error('Set a developer password of at least 12 characters.');
+  const digest = value => createHash('sha256').update(value).digest();
+  const requiredAuth = restricted ? digest('Basic '+Buffer.from('developer:'+developerPassword).toString('base64')) : null;
   // Embedded Aedes is isolated to tests that explicitly pass mqttPort (usually 0).
   const broker = mqttPort === null ? null : aedes();
   const brokerServer = broker ? net.createServer(broker.handle) : null;
   if (brokerServer) { brokerServer.listen(mqttPort, '127.0.0.1'); await once(brokerServer, 'listening'); }
   const localBrokerUrl = brokerServer ? `mqtt://127.0.0.1:${brokerServer.address().port}` : brokerUrl;
-  let bins = makeBins(), client = null, running = false, lastStep = Date.now(), publishing = false;
+  let configuredBins;
+  if (fleetUrl) {
+    const response = await fetch(fleetUrl, { signal: AbortSignal.timeout(5000) });
+    if (!response.ok) throw new Error('Configured fleet could not be loaded.');
+    const fleet = await response.json();
+    configuredBins = makeBins(fleet.bins.length).map((defaults, index) => {
+      const bin = fleet.bins[index];
+      if (restricted && (bin.warehouseId !== 'warehouse-demo-150' || !/^bin-[0-9]{3}$/.test(bin.id))) {
+        throw Error('Unexpected developer publishing target.');
+      }
+      return { ...defaults, id: bin.id, warehouseId: bin.warehouseId,
+        capacityKg: bin.capacityKg, weightKg: bin.weightKg ?? 0 };
+    });
+  }
+  if(restricted&&!configuredBins) throw Error('Developer publishing requires the configured source fleet.');
+  let bins = configuredBins ?? makeBins(), client = null, running = false, lastStep = Date.now(), publishing = false;
   let config = { brokerUrl: localBrokerUrl, username: '', password: '', prefix: 'smartbin', format: 'number', intervalMs: 1000 };
   let connection = { status: 'disconnected', message: 'Connect to the local demo broker to publish readings.' };
   let sent = 0, failed = 0;
@@ -48,18 +68,21 @@ export async function createApplication({ port = 4318, mqttPort = null, brokerUr
     return next;
   }
   async function connect(input) {
-    const next = validateConfig(input);
+    const next = validateConfig(restricted ? {
+      format:input.format??config.format, brokerUrl:localBrokerUrl, prefix:'smartbin',
+      username:process.env.SMARTBIN_DEVELOPER_MQTT_USER||'', password:process.env.SMARTBIN_DEVELOPER_MQTT_PASSWORD||'',
+    } : input);
     await disconnect();
     config = next;
-    connection = { status: 'connecting', message: 'Connecting to MQTT broker…' };
+    connection = { status: 'connecting', message: 'Connecting to MQTT brokerâ€¦' };
     const c = mqtt.connect(config.brokerUrl, { protocolVersion: 4,
       clientId: `smartbin-simulator-${process.pid}-${Date.now()}`, username: config.username || undefined,
       password: config.password || undefined, reconnectPeriod: 2000, connectTimeout: 6000,
       clean: true, queueQoSZero: false });
     client = c;
     c.on('connect', () => { if (client !== c) return; connection = { status: 'connected', message: 'Connected. Ready to publish simulated readings.' }; broadcast(); });
-    c.on('reconnect', () => { if (client !== c) return; connection.status = 'connecting'; event('Reconnecting to MQTT broker…'); });
-    c.on('close', () => { if (client !== c) return; connection.status = 'disconnected'; event('Broker unavailable. No readings are being queued. Reconnecting…'); });
+    c.on('reconnect', () => { if (client !== c) return; connection.status = 'connecting'; event('Reconnecting to MQTT brokerâ€¦'); });
+    c.on('close', () => { if (client !== c) return; connection.status = 'disconnected'; event('Broker unavailable. No readings are being queued. Reconnectingâ€¦'); });
     c.on('error', error => { if (client === c) event(`MQTT: ${error.code || error.message}`); });
   }
   async function publish(selected) {
@@ -103,10 +126,12 @@ export async function createApplication({ port = 4318, mqttPort = null, brokerUr
       case 'connect': await connect(body.config || {}); break;
       case 'disconnect': await disconnect(); break;
       case 'start':
+        if(restricted) throw Error('Developer readings are sent manually.');
         if (!client?.connected) throw new Error('Connect to an MQTT broker first.');
         running = true; lastStep = Date.now(); nextPublish = Date.now(); break;
       case 'pause': running = false; break;
       case 'generate':
+        if (configuredBins) throw new Error('This simulator uses the configured warehouse fleet.');
         if (running || publishing) throw new Error('Pause and wait for publishing to finish before replacing bins.');
         bins = makeBins(body.count); break;
       case 'update': applyChanges(bins, body.selector, body.patch); break;
@@ -126,6 +151,11 @@ export async function createApplication({ port = 4318, mqttPort = null, brokerUr
     res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'");
     try {
       const url = new URL(req.url, 'http://localhost');
+      if(req.method==='GET'&&url.pathname==='/health') return json(res,200,{ready:true});
+      if(requiredAuth&&!timingSafeEqual(requiredAuth,digest(req.headers.authorization||''))) {
+        res.setHeader('WWW-Authenticate','Basic realm="SmartBin developer"');
+        return json(res,401,{error:'Developer sign-in required.'});
+      }
       if (req.method === 'GET' && url.pathname === '/api/state') return json(res, 200, snapshot());
       if (req.method === 'GET' && url.pathname === '/api/events') {
         res.writeHead(200, { 'Content-Type': 'text/event-stream', Connection: 'keep-alive' });
@@ -141,13 +171,16 @@ export async function createApplication({ port = 4318, mqttPort = null, brokerUr
       }
       if (req.method === 'GET' && assets.has(url.pathname)) {
         const [name, type] = assets.get(url.pathname);
-        const data = await readFile(resolve(root, 'public', name));
+        let data = await readFile(resolve(root, 'public', name));
+        if (name === 'index.html' && fleetUrl) {
+          data = data.toString().replace('http://127.0.0.1:4321/', 'http://127.0.0.1:4331/warehouse-3d');
+        }
         res.writeHead(200, { 'Content-Type': `${type}; charset=utf-8` }); return res.end(data);
       }
       json(res, 404, { error: 'Not found.' });
     } catch (error) { json(res, 400, { error: error.message }); }
   });
-  const bindHost = process.env.SMARTBIN_BIND_HOST || '127.0.0.1';
+  const bindHost = restricted ? '127.0.0.1' : process.env.SMARTBIN_BIND_HOST || '127.0.0.1';
   if (!['127.0.0.1', '0.0.0.0'].includes(bindHost)) throw new Error('Use loopback or the explicit container bind host.');
   server.listen(port, bindHost);
   try { await once(server, 'listening'); } catch (error) { clearInterval(timer); brokerServer?.close(); broker?.close(); throw error; }

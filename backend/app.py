@@ -1,11 +1,13 @@
 from __future__ import annotations
 
 import asyncio
+import ipaddress
 import json
-import math
 import os
 import re
+import socket
 import sqlite3
+import ssl
 from contextlib import asynccontextmanager, contextmanager, suppress
 from datetime import datetime, timezone
 from pathlib import Path
@@ -21,6 +23,15 @@ CONFIG_PATH = Path(os.getenv("SMARTBIN_CONFIG", ROOT / "bins.yaml"))
 DB_PATH = Path(os.getenv("SMARTBIN_DB", ROOT / ".data/smartbin.sqlite3"))
 MQTT_HOST = os.getenv("MQTT_HOST", "127.0.0.1")
 MQTT_PORT = int(os.getenv("MQTT_PORT", "1884"))
+MQTT_ENABLED = os.getenv("SMARTBIN_MQTT_ENABLED", "1") != "0"
+MQTT_USERNAME = os.getenv("MQTT_USERNAME")
+MQTT_PASSWORD = os.getenv("MQTT_PASSWORD")
+MQTT_TLS = os.getenv("MQTT_TLS") == "1"
+UDP_BIND = os.getenv("SMARTBIN_UDP_BIND", "127.0.0.1")
+UDP_PORT = int(os.getenv("SMARTBIN_UDP_PORT") or "0") or None
+UDP_GATEWAY = os.getenv("SMARTBIN_UDP_GATEWAY") or None
+MAX_DATAGRAM_BYTES = 4096
+IDENTITY = re.compile(r"[A-Za-z0-9_.-]{1,100}")
 
 
 class BinConfig(BaseModel):
@@ -98,8 +109,13 @@ def initialize(config: list[BinConfig]) -> None:
             [(b.binId, b.initialWeightKg, sample_time) for b in config if b.initialWeightKg is not None])
 
 
+def valid_weight(weight: Any) -> bool:
+    return (isinstance(weight, (int, float)) and not isinstance(weight, bool)
+            and 0 <= weight <= 2_000_000)
+
+
 def record_reading(bin_id: str, warehouse_id: str, weight: float, source: str) -> bool:
-    if not math.isfinite(weight) or weight < 0 or weight > 2_000_000:
+    if not valid_weight(weight):
         return False
     with database() as con:
         match = con.execute("SELECT warehouse_id FROM bins WHERE bin_id=?", (bin_id,)).fetchone()
@@ -121,26 +137,59 @@ def parse_payload(topic: str, payload: bytes) -> Optional[tuple[str, str, float]
         raw = payload.decode("utf-8").strip()
         if raw.startswith("{"):
             data = json.loads(raw)
-            if data.get("binId") != bin_id or data.get("warehouseId") != warehouse_id:
+            if not isinstance(data, dict) or data.get("binId") != bin_id or data.get("warehouseId") != warehouse_id:
                 return None
             weight = data.get("weightKg")
         else:
             weight = float(raw)
-        if isinstance(weight, bool) or not isinstance(weight, (int, float)) or not math.isfinite(weight):
+        if not valid_weight(weight):
             return None
         return warehouse_id, bin_id, float(weight)
-    except (UnicodeDecodeError, ValueError, TypeError, json.JSONDecodeError):
+    except (ValueError, RecursionError):
         return None
+
+
+def parse_udp_payload(payload: bytes) -> Optional[tuple[str, str, float]]:
+    if len(payload) > MAX_DATAGRAM_BYTES:
+        return None
+    try:
+        data = json.loads(payload.decode("utf-8"))
+    except (ValueError, RecursionError):
+        return None
+    if not isinstance(data, dict):
+        return None
+    warehouse_id, bin_id, weight = data.get("warehouseId"), data.get("binId"), data.get("weightKg")
+    if (not isinstance(warehouse_id, str) or not IDENTITY.fullmatch(warehouse_id)
+            or not isinstance(bin_id, str) or not IDENTITY.fullmatch(bin_id)
+            or not valid_weight(weight)):
+        return None
+    return warehouse_id, bin_id, float(weight)
+
+
+class GatewayReceiver(asyncio.DatagramProtocol):
+    def __init__(self, gateway: str | None):
+        self.gateway = gateway
+
+    def datagram_received(self, data: bytes, address: tuple[str, int]) -> None:
+        if self.gateway is not None and address[0] != self.gateway:
+            return
+        reading = parse_udp_payload(data)
+        if reading is not None:
+            warehouse_id, bin_id, weight = reading
+            record_reading(bin_id, warehouse_id, weight, "udp-python")
 
 
 async def mqtt_worker() -> None:
     global mqtt_connected
+    tls_context = ssl.create_default_context() if MQTT_TLS else None
     while True:
         try:
-            async with aiomqtt.Client(MQTT_HOST, MQTT_PORT) as client:
-                mqtt_connected = True
+            async with aiomqtt.Client(
+                MQTT_HOST, MQTT_PORT, username=MQTT_USERNAME, password=MQTT_PASSWORD, tls_context=tls_context,
+            ) as client:
                 try:
                     await client.subscribe("smartbin/+/+/weight", qos=1)
+                    mqtt_connected = True
                     async for message in client.messages:
                         parsed = parse_payload(str(message.topic), message.payload)
                         if parsed:
@@ -188,28 +237,56 @@ def fleet_snapshot() -> dict[str, Any]:
 
 mqtt_task: asyncio.Task | None = None
 mqtt_connected = False
+udp_transport: asyncio.DatagramTransport | None = None
+
+
+def ingestion_status() -> dict[str, Any]:
+    return {
+        "mqtt": {
+            "enabled": MQTT_ENABLED, "connected": mqtt_connected,
+            "host": MQTT_HOST if MQTT_ENABLED else None, "port": MQTT_PORT if MQTT_ENABLED else None,
+            "tls": MQTT_ENABLED and MQTT_TLS,
+        },
+        "udp": {
+            "enabled": UDP_PORT is not None, "listening": udp_transport is not None,
+            "bind": UDP_BIND if UDP_PORT is not None else None, "port": UDP_PORT, "gateway": UDP_GATEWAY,
+        },
+    }
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    global mqtt_task
+    global mqtt_task, udp_transport
     initialize(load_config())
-    mqtt_task = asyncio.create_task(mqtt_worker(), name="smartbin-mqtt-subscriber")
+    if UDP_PORT is not None:
+        if not 1 <= UDP_PORT <= 65535:
+            raise ValueError("SMARTBIN_UDP_PORT must be between 1 and 65535.")
+        bind = str(ipaddress.IPv4Address(UDP_BIND))
+        gateway = str(ipaddress.IPv4Address(UDP_GATEWAY)) if UDP_GATEWAY else None
+        udp_transport, _ = await asyncio.get_running_loop().create_datagram_endpoint(
+            lambda: GatewayReceiver(gateway), local_addr=(bind, UDP_PORT), family=socket.AF_INET,
+        )
+    if MQTT_ENABLED:
+        mqtt_task = asyncio.create_task(mqtt_worker(), name="smartbin-mqtt-subscriber")
     try:
         yield
     finally:
-        mqtt_task.cancel()
-        with suppress(asyncio.CancelledError):
-            await mqtt_task
-        mqtt_task = None
+        if udp_transport is not None:
+            udp_transport.close()
+            udp_transport = None
+        if mqtt_task is not None:
+            mqtt_task.cancel()
+            with suppress(asyncio.CancelledError):
+                await mqtt_task
+            mqtt_task = None
 
 
 app = FastAPI(title="SmartBin API", version="1.0.0", lifespan=lifespan)
 
 
 @app.get("/health")
-def health() -> dict[str, str]:
-    return {"status": "ok"}
+def health() -> dict[str, Any]:
+    return {"status": "ok", "ingestion": ingestion_status()}
 
 
 @app.get("/api/fleet")
@@ -221,7 +298,7 @@ def get_fleet() -> dict[str, Any]:
 def post_reading(bin_id: str, body: dict[str, Any]) -> dict[str, Any]:
     weight = body.get("weightKg")
     warehouse = body.get("warehouseId")
-    if isinstance(weight, bool) or not isinstance(weight, (int, float)) or not math.isfinite(weight) or weight < 0 or weight > 2_000_000:
+    if not valid_weight(weight):
         raise HTTPException(400, "weightKg must be a number from 0 to 2,000,000.")
     if not isinstance(warehouse, str) or not record_reading(bin_id, warehouse, float(weight), "http"):
         raise HTTPException(404, "Unknown bin or warehouse does not match configuration.")
