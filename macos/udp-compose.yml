@@ -1,0 +1,7 @@
+services:
+  backend:
+    ports:
+      - target: ${SMARTBIN_MAC_UDP_PORT:-4210}
+        published: "${SMARTBIN_MAC_UDP_PORT:-4210}"
+        host_ip: "${SMARTBIN_MAC_UDP_BIND:-127.0.0.1}"
+        protocol: udp

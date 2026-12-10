@@ -54,18 +54,18 @@ function updateOverview() {
     return;
   }
   const profile=profiles.find(item=>item.warehouse===warehouse);
-  $('handling-summary').textContent=profile?profile.profile+' · '+number.format(profile.pending)+' pending jobs':'';
+  $('handling-summary').textContent=profile?.profile??'';
   $('overview-positions').textContent=number.format(binCount);
   const totals={alerts:0,weight:0,capacity:0,count:0};
   for(const bin of bins) {
     if(['attention','over-capacity','stockout'].includes(bin.status)) totals.alerts++;
     if(bin.hasReading&&Number.isFinite(bin.weightKg)) {
-      totals.weight+=bin.weightKg;
+      totals.weight+=Math.max(0,bin.weightKg);
       totals.capacity+=bin.capacityKg;
       totals.count++;
     }
   }
-  $('overview-alerts').textContent=bins.length?number.format(totals.alerts):'—';
+  $('overview-alerts').textContent=totals.count?number.format(totals.alerts):'—';
   const utilization=totals.capacity?totals.weight/totals.capacity*100:null;
   $('overview-use').textContent=utilization===null?'—':
     number.format(utilization)+'%'+(totals.count<bins.length?' of reporting bins':'');
@@ -74,7 +74,8 @@ function updateOverview() {
   gauge.value=Math.min(100,utilization??0);
 }
 function updateStatus() {
-  $('connection').textContent=inventory?'':'Loading inventory…';
+  $('connection').textContent=!inventory?'Loading inventory…':!inventory.reportingBins?'Awaiting Warehouse 1 readings':
+    Date.now()-Date.parse(inventory.lastReceivedAt)>60000?'Showing last available readings':'';
   updateOverview();
 }
 function renderMovement() {
@@ -82,13 +83,13 @@ function renderMovement() {
   const selectedSite=warehouse||Number($('movement-scope').value);
   const readings=warehouse||!selectedSite?inventory:siteMovement;
   if(!readings) {
-    $('movement-window').textContent='Units issued';
+    $('movement-window').textContent='Observed weight decreases';
     container.textContent='Loading movement…';
     return;
   }
-  $('movement-window').textContent='Units issued · '+number.format(readings.coverageHours/24)+' days';
-  const maximum=Math.max(1,...[...readings.fast,...readings.slow,...readings.constrained].map(row=>row.issued));
-  const sections=Object.entries({Fast:readings.fast,Slow:readings.slow,'Supply constrained':readings.constrained}).map(([label,rows])=>{
+  $('movement-window').textContent='Observed weight decreases';
+  const maximum=Math.max(.00001,...[...readings.fast,...readings.slow].map(row=>row.weightKg));
+  const sections=Object.entries({Fast:readings.fast,Slow:readings.slow}).map(([label,rows])=>{
     const section=document.createElement('section'), heading=document.createElement('h3'), list=document.createElement('ul');
     heading.textContent=label;
     section.append(heading,list);
@@ -107,11 +108,11 @@ function renderMovement() {
         });
       }
       const value=document.createElement('small'), bar=document.createElement('progress');
-      value.textContent=number.format(row.issued)+' '+row.unit+(row.unmet?' · '+number.format(row.unmet)+' unmet':'');
-      bar.max=maximum;bar.value=row.issued;bar.setAttribute('aria-label',row.name+' units issued');
+      value.textContent=formatBinWeight(row.weightKg,row.weightKg<1?.5:1);
+      bar.max=maximum;bar.value=row.weightKg;bar.setAttribute('aria-label',row.name+' weight decrease');
       item.append(name,bar,value);list.append(item);
     }
-    if(!rows.length) list.textContent='No qualifying products.';
+    if(!rows.length) list.textContent='No recorded decreases.';
     return section;
   });
   container.replaceChildren(...sections);
@@ -343,8 +344,7 @@ function details() {
   const values={
     'Product':bin.sku.name,
     'SKU':bin.sku.id,
-    'Stock':bin.quantity===null?'Unknown':number.format(bin.quantity)+' '+bin.sku.unit,
-    'Capacity':formatBinWeight(bin.capacityKg,bin.capacityKg)+(bin.hasReading?' · '+number.format(bin.weightPercent)+'% full':''),
+    'Capacity':formatBinWeight(bin.capacityKg,bin.capacityKg)+(bin.hasReading?' · '+number.format(Math.max(0,bin.weightPercent))+'% full':''),
     ...(projection?{
       'Projected weight':projection.weightKg===null?'Awaiting reading':formatBinWeight(projection.weightKg,bin.capacityKg),
       'Projected status':projection.status==='stockout'?'Stockout':statusText[projection.status]??projection.status,
@@ -361,7 +361,7 @@ function details() {
   gauge.className='detail-meter';
   gauge.dataset.state=bin.status;
   gauge.max=100;
-  gauge.value=Math.min(100,bin.weightPercent??0);
+  gauge.value=Math.max(0,Math.min(100,bin.weightPercent??0));
   gauge.hidden=!bin.hasReading;
   gauge.setAttribute('aria-label','Percent of rated weight');
   $('details').replaceChildren(visual,gauge,list);
@@ -450,13 +450,12 @@ async function refresh() {
     };
     const [data,movementData]=await Promise.all([read(scope??0),movementSite?read(movementSite):null]);
     if(pull!==request) return;
-    const changed=inventory?.hour!==data.hour||siteMovement?.hour!==movementData?.hour;
+    const changed=inventory?.revision!==data.revision||siteMovement?.revision!==movementData?.revision;
     inventory=data;
     if(movementSite) siteMovement=movementData;
     if(data.measured) source=data.measured;
     if(scope) {
       bins=data.bins;
-      if(scope===1) bins=bins.map((bin,index)=>({...bin,...source[index]}));
       renderWarehouse();
     }
     if(panel==='movement'&&changed) renderMovement();

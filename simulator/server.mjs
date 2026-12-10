@@ -36,7 +36,7 @@ export async function createApplication({ port = 4318, mqttPort = null, brokerUr
   }
   if(restricted&&!configuredBins) throw Error('Developer publishing requires the configured source fleet.');
   let bins = configuredBins ?? makeBins(), client = null, running = false, lastStep = Date.now(), publishing = false;
-  let config = { brokerUrl: localBrokerUrl, username: '', password: '', prefix: 'smartbin', format: 'number', intervalMs: 1000 };
+  let config = { brokerUrl: localBrokerUrl, username: '', password: '', prefix: 'smartbin', format: restricted ? 'json' : 'number', intervalMs: 1000 };
   let connection = { status: 'disconnected', message: 'Connect to the local demo broker to publish readings.' };
   let sent = 0, failed = 0;
   const messages = [], streams = new Set();
@@ -69,7 +69,7 @@ export async function createApplication({ port = 4318, mqttPort = null, brokerUr
   }
   async function connect(input) {
     const next = validateConfig(restricted ? {
-      format:input.format??config.format, brokerUrl:localBrokerUrl, prefix:'smartbin',
+      format:'json', brokerUrl:localBrokerUrl, prefix:'smartbin',
       username:process.env.SMARTBIN_DEVELOPER_MQTT_USER||'', password:process.env.SMARTBIN_DEVELOPER_MQTT_PASSWORD||'',
     } : input);
     await disconnect();
@@ -181,7 +181,8 @@ export async function createApplication({ port = 4318, mqttPort = null, brokerUr
       json(res, 404, { error: 'Not found.' });
     } catch (error) { json(res, 400, { error: error.message }); }
   });
-  const bindHost = restricted ? '127.0.0.1' : process.env.SMARTBIN_BIND_HOST || '127.0.0.1';
+  const bindHost = restricted && process.env.SMARTBIN_DEVELOPER_CONTAINER !== '1'
+    ? '127.0.0.1' : process.env.SMARTBIN_BIND_HOST || '127.0.0.1';
   if (!['127.0.0.1', '0.0.0.0'].includes(bindHost)) throw new Error('Use loopback or the explicit container bind host.');
   server.listen(port, bindHost);
   try { await once(server, 'listening'); } catch (error) { clearInterval(timer); brokerServer?.close(); broker?.close(); throw error; }

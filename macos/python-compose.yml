@@ -21,18 +21,28 @@ services:
       context: ..
       dockerfile: macos/Dockerfile
       target: industrial-backend
+      labels:
+        smartbin.source-fingerprint: "${SMARTBIN_MAC_BACKEND_FINGERPRINT:-untracked}"
     restart: unless-stopped
     environment:
-      MQTT_HOST: mqtt
-      MQTT_PORT: "1883"
+      MQTT_HOST: "${SMARTBIN_MAC_MQTT_HOST:-mqtt}"
+      MQTT_PORT: "${SMARTBIN_MAC_MQTT_PORT:-1883}"
+      MQTT_TLS: "${MQTT_TLS:-0}"
+      MQTT_USERNAME: "${MQTT_USERNAME:-}"
+      MQTT_PASSWORD: "${MQTT_PASSWORD:-}"
+      SMARTBIN_MQTT_ENABLED: "${SMARTBIN_MAC_MQTT_ENABLED:-1}"
+      SMARTBIN_UDP_BIND: "0.0.0.0"
+      SMARTBIN_UDP_PORT: "${SMARTBIN_MAC_UDP_PORT:-0}"
+      SMARTBIN_UDP_GATEWAY: "${SMARTBIN_MAC_UDP_GATEWAY:-}"
+      SMARTBIN_UDP_BIN_FIELD: "${SMARTBIN_UDP_BIN_FIELD:-}"
+      SMARTBIN_UDP_WEIGHT_FIELD: "${SMARTBIN_UDP_WEIGHT_FIELD:-}"
+      SMARTBIN_UDP_WEIGHT_UNIT: "${SMARTBIN_UDP_WEIGHT_UNIT:-}"
+      SMARTBIN_TELEMETRY_VERBOSE: "${SMARTBIN_TELEMETRY_VERBOSE:-1}"
       SMARTBIN_DB: /data/smartbin-industrial.sqlite3
     ports:
       - "127.0.0.1:4324:4324"
     volumes:
       - ../backend/.data:/data
-    depends_on:
-      mqtt:
-        condition: service_healthy
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:4324/health')"]
       interval: 5s
@@ -47,6 +57,8 @@ services:
       context: ..
       dockerfile: macos/Dockerfile
       target: node-app
+      labels:
+        smartbin.source-fingerprint: "${SMARTBIN_MAC_NODE_FINGERPRINT:-untracked}"
     command: ["node", "dashboard/server.mjs"]
     restart: unless-stopped
     environment:
@@ -66,10 +78,14 @@ services:
   simulator:
     image: smartbin-industrial-node:local
     pull_policy: never
+    profiles: [developer]
     command: ["node", "simulator/server.mjs"]
     restart: unless-stopped
     environment:
       SMARTBIN_BIND_HOST: 0.0.0.0
+      SMARTBIN_INDUSTRIAL_DEVELOPER: "1"
+      SMARTBIN_DEVELOPER_CONTAINER: "1"
+      SMARTBIN_DEVELOPER_PASSWORD: "${SMARTBIN_DEVELOPER_PASSWORD:-}"
       MQTT_BROKER_URL: mqtt://mqtt:1883
       SMARTBIN_SIMULATOR_FLEET_URL: http://backend:4324/api/fleet
       SMARTBIN_SIMULATOR_DASHBOARD_URL: http://127.0.0.1:4321/industrial-start

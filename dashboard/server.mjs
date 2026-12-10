@@ -9,8 +9,8 @@ import { previewIndustrialScenario } from './industrial-scenario.mjs';
 import { warehouseCount } from './public/warehouse-seed.mjs';
 import { createInventoryService, sanitizeSource } from './industrial-inventory.mjs';
 const root = dirname(fileURLToPath(import.meta.url));
-export async function createDashboard({ port = 4321, fleetProvider = null, storePath = resolve(root, '.data/scenarios.json'), industrialHome = false, inventoryDirectory = process.env.SMARTBIN_INVENTORY_DIR } = {}) {
-  const inventory = createInventoryService(inventoryDirectory);
+export async function createDashboard({ port = 4321, fleetProvider = null, storePath = resolve(root, '.data/scenarios.json'), industrialHome = false } = {}) {
+  const inventory = createInventoryService();
   const store = createScenarioStore(storePath);
   let cached, pending;
   async function fleet() {

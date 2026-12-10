@@ -21,8 +21,8 @@ if (legacyDemo) {
   try { await copyFile(output, backup, constants.COPYFILE_EXCL); }
   catch (error) { if(error.code !== 'EEXIST') throw error; }
   const draft = output + '.' + process.pid + '.tmp';
-  await writeFile(draft, JSON.stringify(demoConfiguration(), null, 2) + '\n', {flag:'wx'});
+  await writeFile(draft, JSON.stringify(demoConfiguration({seedReadings:false}), null, 2) + '\n', {flag:'wx'});
   await rename(draft, output);
 } else if (!existing) {
-  await writeFile(output, JSON.stringify(demoConfiguration(), null, 2) + '\n', {flag:'wx'});
+  await writeFile(output, JSON.stringify(demoConfiguration({seedReadings:false}), null, 2) + '\n', {flag:'wx'});
 }

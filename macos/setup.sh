@@ -1,11 +1,13 @@
 #!/bin/bash
 set -euo pipefail
+source "$(cd "$(dirname "$0")" && pwd -P)/common.sh"
 if [ "${1:-}" = --help ]; then
-  printf 'Run on a Mac: ./Install-Mac.command\nInstalls Docker Desktop if needed, then builds and starts the Python/MQTT demo. The legacy Ditto stack is stopped but its data is preserved.\n'
+  printf 'Usage: ./Install-Mac.command [options]\nInstalls missing components and starts the industrial dashboard. Readings are preserved.\n'
+  usage_inputs
   exit 0
 fi
-source "$(cd "$(dirname "$0")" && pwd -P)/common.sh"
 require_mac
+configure_inputs "$@"
 mkdir -p "$RUNTIME" "$ROOT/backend/.data" "$ROOT/dashboard/.data"
 trap 'code=$?; printf "\nSetup stopped. Fix the message above and rerun Install-Mac.command; existing data is preserved.\n" >&2; exit "$code"' ERR
 
@@ -48,7 +50,7 @@ resources
 # The earlier Mac demo used this project file for Ditto. Stop only that known
 # project; retain its containers, named volumes, Thing history and files.
 legacy_file="$RUNTIME/compose.json"
-legacy_ids="$(docker_cli ps --all --quiet --filter 'label=com.docker.compose.project=smartbin-new')"
+legacy_ids="$(docker_cli ps --quiet --filter 'label=com.docker.compose.project=smartbin-new')"
 if [ -n "$legacy_ids" ] && [ -f "$legacy_file" ]; then
   legacy_first="$(printf '%s\n' "$legacy_ids" | head -n 1)"
   legacy_owner="$(docker_cli inspect --format '{{index .Config.Labels "com.docker.compose.project.config_files"}}' "$legacy_first")"
@@ -60,9 +62,16 @@ if [ -n "$legacy_ids" ] && [ -f "$legacy_file" ]; then
   fi
 fi
 
-say 'Building and starting MQTT, FastAPI, dashboard and simulator containers'
-dc up -d --build
+set_build_fingerprints
+if images_current; then
+  say 'SmartBin is already installed. Checking for stopped services.'
+else
+  ensure_app_image backend smartbin-industrial-backend:local "$SMARTBIN_MAC_BACKEND_FINGERPRINT"
+  ensure_app_image dashboard smartbin-industrial-node:local "$SMARTBIN_MAC_NODE_FINGERPRINT"
+fi
+start_services
 wait_services
-dc ps
+save_inputs
+dc --profile developer ps
 printf '\nSetup complete. Future use: Start-Mac.command. Stop-Mac.command preserves your data.\n'
 open_tools

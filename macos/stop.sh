@@ -5,5 +5,7 @@ source "$(cd "$(dirname "$0")" && pwd -P)/common.sh"
 require_mac
 [ -f "$COMPOSE_FILE" ] || die 'No Python SmartBin installation was found.'
 wait_docker
-dc stop
+load_inputs
+export_transport
+dc --profile developer stop
 printf '\nPython SmartBin services stopped. Readings, MQTT state and drafts are preserved.\n'

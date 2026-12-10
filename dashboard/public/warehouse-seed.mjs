@@ -48,7 +48,7 @@ export function projectBins(source, number) {
     if (!original) throw new Error('Warehouse 1 is missing ' + mapping.sourceId + '.');
     if (number === 1) return original;
     const hasReading = original.hasReading && Number.isFinite(original.weightKg);
-    const weightKg = hasReading ? Math.max(0, Math.round(original.weightKg * 1000 + mapping.offsetGrams) / 1000) : null;
+    const weightKg = hasReading ? Math.max(0, Math.round((original.weightKg + mapping.offsetGrams / 1000) * 100000) / 100000) : null;
     const capacityKg = original.capacityKg;
     const threshold = original.alertThresholdKg ?? (original.alertThresholdPercent == null ? null : capacityKg * original.alertThresholdPercent / 100);
     const status = !hasReading ? 'awaiting-reading' :
@@ -62,7 +62,7 @@ export function projectBins(source, number) {
   });
 }
 
-export function demoConfiguration() {
+export function demoConfiguration({seedReadings = true} = {}) {
   const random = randomStream('demo-capacities');
   const capacities = shuffle([
     ...range(60).map(() => 5 + Math.floor(random() * 40)),
@@ -76,7 +76,7 @@ export function demoConfiguration() {
     const fraction = index % 13 === 0 ? 1.08 : index % 7 === 0 ? .92 : .18 + .56 * random();
     return { binId:id, warehouseId:sourceWarehouse, capacityKg, alertThresholdPercent:85,
       mqttTopic:'smartbin/' + sourceWarehouse + '/' + id + '/weight',
-      ...(index % 19 === 18 ? {} : {initialWeightKg:Math.round(capacityKg * fraction * 100) / 100}) };
+      ...(!seedReadings || index % 19 === 18 ? {} : {initialWeightKg:Math.round(capacityKg * fraction * 100) / 100}) };
   })};
 }
 

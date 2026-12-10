@@ -83,7 +83,10 @@ require_project_owner() {
   first="$(printf '%s\n' "$ids" | head -n 1)"
   [ -n "$first" ] || return 0
   owner="$(docker_cli inspect --format '{{index .Config.Labels "com.docker.compose.project.config_files"}}' "$first")"
-  [ "$owner" = "$COMPOSE_FILE" ] || die "An existing $PROJECT demo belongs to $owner. Run its launchers from that folder; this copy did not replace its containers or data."
+  case "$owner" in
+    "$COMPOSE_FILE"|"$COMPOSE_FILE,${UDP_COMPOSE_FILE:-}") ;;
+    *) die "An existing $PROJECT demo belongs to $owner. Run its launchers from that folder; this copy did not replace its containers or data." ;;
+  esac
 }
 ensure_image() {
   local image="$1" platform cached

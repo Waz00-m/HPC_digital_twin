@@ -1,15 +1,13 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp,readFile,rmdir,unlink} from 'node:fs/promises';
-import {tmpdir} from 'node:os';
-import {join} from 'node:path';
-import {demoConfiguration} from './public/warehouse-seed.mjs';
+import {demoConfiguration,warehouseMapping} from './public/warehouse-seed.mjs';
 import {advanceInventory,assignments,createInventoryService,sanitizeSource} from './industrial-inventory.mjs';
 import {createDashboard} from './server.mjs';
 
-const fleet={bins:demoConfiguration().bins.map(bin=>({...bin,id:bin.binId,
-  hasReading:true,weightKg:bin.initialWeightKg??1,receivedAt:'2026-12-09T01:00:00Z'}))};
+const receivedAt=new Date().toISOString();
+const fleet={bins:demoConfiguration().bins.map(bin=>({...bin,id:bin.binId,source:'mqtt-python',
+  hasReading:true,weightKg:bin.initialWeightKg??1,receivedAt,status:'normal'}))};
 const source=sanitizeSource(fleet);
 
 test('all warehouses have capacity-fit assignments and a stable repeat limit',()=>{
@@ -48,22 +46,41 @@ test('peer replenishment transfers stock through transit and leaves source readi
   assert.equal(source[0].weightKg,measured);
 });
 
-test('checkpoints reopen, scenario projections isolate state and seven days produce movement ranks',async()=>{
-  const dir=await mkdtemp(join(tmpdir(),'smartbin-inventory-'));
-  const path=join(dir,'stock-v1-12.json');
-  try {
-    const original=createInventoryService(dir);
-    const view=await original.read(12,1,source);
-    const checkpoint=await readFile(path,'utf8');
-    const projection=await original.preview(12,1,source,'surge');
-    assert.equal(projection.bins.length,150);
-    assert.equal(projection.startingHour,view.hour);
-    assert.equal(await readFile(path,'utf8'),checkpoint);
-    const reopened=await createInventoryService(dir).read(12,1,source);
-    assert.deepEqual(reopened,view);
-    assert.ok(view.fast.length&&view.slow.length);
-    assert.equal(view.measured[0].receivedAt,source[0].receivedAt);
-  } finally { await unlink(path).catch(()=>{});await rmdir(dir); }
+test('source and derived warehouses wait for live telemetry and only update their mapped bins',async()=>{
+  const sessionStart=new Date(Date.now()-1000).toISOString();
+  const inactive=fleet.bins.map((bin,index)=>({...bin,source:index===1?'http':index===2?'mqtt-python':'demo-seed',
+    receivedAt:index===2?new Date(Date.now()-2000).toISOString():receivedAt}));
+  const original=createInventoryService();
+  const absent=sanitizeSource({bins:inactive,ingestionStartedAt:sessionStart});
+  for(const warehouse of [1,69,150]) {
+    const view=await original.read(150,warehouse,absent);
+    assert.equal(view.reportingBins,0);
+    assert.equal(view.bins.length,150);
+    assert.ok(view.bins.every(bin=>bin.weightKg===null&&!bin.hasReading));
+  }
+  await assert.rejects(original.preview(150,69,absent,'surge'),/first Warehouse 1 reading/);
+
+  const send=(weight,sourceName='udp-python')=>sanitizeSource({ingestionStartedAt:sessionStart,
+    bins:inactive.map(bin=>bin.id==='bin-070'?{...bin,source:sourceName,weightKg:weight}:bin)});
+  const incoming=send(.27905);
+  const target=warehouseMapping(69).find(bin=>bin.sourceId==='bin-070');
+  const sourceView=await original.read(150,1,incoming);
+  const peer=await original.read(150,69,incoming);
+  assert.equal(sourceView.bins[69].weightKg,.27905);
+  assert.equal(peer.bins.filter(bin=>bin.hasReading).length,1);
+  const copied=peer.bins.find(bin=>bin.id===target.id);
+  assert.equal(copied.weightKg,Math.max(0,Math.round((.27905+target.offsetGrams/1000)*100000)/100000));
+  assert.equal(copied.receivedAt,receivedAt);
+  assert.equal(copied.quantity,null);
+
+  const update=send(-.95499,'mqtt-python');
+  const result=await original.read(150,1,update);
+  assert.equal(result.bins[69].weightKg,-.95499);
+  assert.equal(result.bins[69].status,'attention');
+  assert.ok(result.fast.length);
+  const projection=await original.preview(150,69,update,'surge');
+  assert.equal(projection.eligibleBins,1);
+  assert.deepEqual(await original.read(150,1,update),result);
 });
 
 test('industrial viewer serves sanitized inventory and rejects developer and legacy writes',async()=>{
@@ -75,6 +92,7 @@ test('industrial viewer serves sanitized inventory and rejects developer and leg
     const result=await response.json();
     assert.equal(result.bins.length,150);
     assert.equal(result.measured,null);
+    assert.equal(result.reportingBins,150);
     assert.equal(result.profiles[0].profile,'Slow handling');
     assert.ok(!('sourceId' in result.bins[0]));
     assert.equal((await call('/api/fleet')).status,404);

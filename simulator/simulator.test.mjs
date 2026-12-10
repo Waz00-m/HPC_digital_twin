@@ -42,7 +42,10 @@ test('developer publishing requires sign-in, rejects cross-origin writes, and se
     assert.equal(result.status, 200);
     assert.equal((await result.json()).sent, 1);
     await receipt;
-    assert.deepEqual(activeReceipts, [['smartbin/warehouse-demo-150/bin-001/weight', '9.25']]);
+    assert.equal(activeReceipts.length, 1);
+    assert.equal(activeReceipts[0][0], 'smartbin/warehouse-demo-150/bin-001/weight');
+    assert.equal(JSON.parse(activeReceipts[0][1]).weightKg, 9.25);
+    assert.equal(JSON.parse(activeReceipts[0][1]).simulated, true);
   } finally { await receiver.endAsync(true); await app.close(); }
 });
 

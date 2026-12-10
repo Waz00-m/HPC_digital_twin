@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / ".runtime/releases/SmartBin-Mac-Demo.zip"
 OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 required = ["Install-Mac.command", "Start-Mac.command", "Stop-Mac.command", "Status-Mac.command",
-            "macos/setup.sh", "macos/python-compose.yml", "backend/app.py", "backend/bins.yaml", "backend/requirements.txt",
+            "Telemetry-Mac.command", "macos/setup.sh", "macos/python-compose.yml", "macos/udp-compose.yml",
+            "backend/app.py", "backend/bins.yaml", "backend/requirements.txt",
             "macos/images.lock.json", "history/twin_history/__main__.py", "docs/SmartBin-MacBook-Guide.pdf",
             "docs/SmartBin-MacBook-Guide.docx", "history/fetch_smartbin_data.py", "history/twin_history/reader.py",
             "profiles/laptop.json", "profiles/offline-scale.json", "profiles/hpc.json",
@@ -51,7 +52,7 @@ with zipfile.ZipFile(OUTPUT, "w", compression=zipfile.ZIP_DEFLATED, compressleve
 with zipfile.ZipFile(OUTPUT) as archive:
     if archive.testzip() is not None:
         raise ValueError("ZIP integrity check failed.")
-    for title in ("Install", "Start", "Stop", "Status"):
+    for title in ("Install", "Start", "Stop", "Status", "Telemetry"):
         entry = archive.getinfo("SmartBinDemo/" + title + "-Mac.command")
         if not (entry.external_attr >> 16) & stat.S_IXUSR:
             raise ValueError("The Mac launcher is not executable in the archive.")

@@ -1,12 +1,20 @@
 #!/bin/bash
 set -euo pipefail
-if [ "${1:-}" = --help ]; then printf 'Run on a Mac: ./Start-Mac.command\nStarts the Python backend, MQTT broker, dashboard and simulator. Stored readings and drafts are preserved.\n'; exit 0; fi
 source "$(cd "$(dirname "$0")" && pwd -P)/common.sh"
+if [ "${1:-}" = --help ]; then
+  printf 'Usage: ./Start-Mac.command [options]\nStarts missing services and keeps running services with the same settings.\n'
+  usage_inputs
+  exit 0
+fi
 require_mac
 [ -f "$COMPOSE_FILE" ] || die 'Run Install-Mac.command once before using Start-Mac.command.'
+configure_inputs "$@"
 wait_docker
 resources
-say 'Starting the Python SmartBin services; stored data is preserved'
-dc up -d --no-build
+set_build_fingerprints
+images_current || die 'The SmartBin images are missing or out of date. Run Install-Mac.command once.'
+say 'Checking the SmartBin services'
+start_services
 wait_services
+save_inputs
 open_tools

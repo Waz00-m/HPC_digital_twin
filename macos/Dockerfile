@@ -39,3 +39,4 @@ RUN node deploy/laptop/warehouse-config.mjs /app/industrial-bins.json
 FROM backend-app AS industrial-backend
 COPY --from=industrial-config /app/industrial-bins.json ./backend/industrial-bins.json
 ENV SMARTBIN_CONFIG=/app/backend/industrial-bins.json
+CMD ["python", "-m", "uvicorn", "backend.app:app", "--host", "0.0.0.0", "--port", "4324", "--no-access-log"]

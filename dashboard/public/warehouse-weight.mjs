@@ -1,6 +1,6 @@
-const tonnes = new Intl.NumberFormat(undefined, {maximumFractionDigits: 6});
-const kilograms = new Intl.NumberFormat(undefined, {maximumFractionDigits: 3});
-const grams = new Intl.NumberFormat(undefined, {maximumFractionDigits: 0});
+const tonnes = new Intl.NumberFormat(undefined, {maximumFractionDigits: 8});
+const kilograms = new Intl.NumberFormat(undefined, {maximumFractionDigits: 5});
+const grams = new Intl.NumberFormat(undefined, {maximumFractionDigits: 2});
 
 export function formatBinWeight(weightKg, capacityKg) {
   if (capacityKg >= 1000) return tonnes.format(weightKg / 1000) + ' t';

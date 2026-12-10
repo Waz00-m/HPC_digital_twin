@@ -1,11 +1,10 @@
 
-import {mkdir,readFile,rename,writeFile} from 'node:fs/promises';
-import {join} from 'node:path';
-import {binCount,binId,sourceWarehouse,warehouseCount,warehouseMapping} from './public/warehouse-seed.mjs';
+import {binCount,binId,projectBins,sourceWarehouse,warehouseMapping} from './public/warehouse-seed.mjs';
 
-export const inventoryVersion=1;
 export const presets=['steady','surge','delay'];
-const tickMs=8000, days=7;
+const days=7;
+const dayMs=24*60*60*1000;
+const physicalSources=new Set(['udp-python','mqtt-python']);
 const products=[
   ['Fasteners',['Hex bolt','Lock nut','Machine screw','Retaining clip'],12],
   ['Mechanical parts',['Bearing','Shaft collar','Gear','Coupling'],65],
@@ -29,22 +28,24 @@ function product(index) {
 }
 export function assignments(source,count) {
   const models=new Map(source.map(bin=>[bin.id,bin]));
-  return Array.from({length:count},(_,site)=>warehouseMapping(site+1).map(({id,sourceId},index)=>{
-    const sku=product(index<12?index:12+site*128+(index-12)%128);
+  return Array.from({length:count},(_,site)=>warehouseAssignments(models,site+1));
+}
+function warehouseAssignments(models,number) {
+  return warehouseMapping(number).map(({id,sourceId},index)=>{
+    const sku=product(index<12?index:12+(number-1)*128+(index-12)%128);
     const bin=models.get(sourceId);
-    return {id,sku,capacityKg:bin.capacityKg,max:Math.floor(bin.capacityKg*1000/sku.grams)};
-  }));
+    return {id,sourceId,sku,capacityKg:bin.capacityKg,max:Math.floor(bin.capacityKg*1000/sku.grams)};
+  });
 }
 function startState(source,model) {
-  return {hour:0,epoch:Date.now(),source,transit:[],ledger:[],sites:model.map((bins,site)=>({
-    stock:bins.map((bin,index)=>{
-      const measured=source[index];
-      if(site===0&&measured.hasReading) return Math.max(0,Math.min(bin.max,Math.floor(measured.weightKg*1000/bin.sku.grams)));
-      if(site===0) return null;
-      return Math.floor(bin.max*(.21+.46*noise(site,index,17)));
-    }),
-    queue:[], metrics:Array.from({length:days+1},()=>null),
-  }))};
+  return {hour:0,transit:[],ledger:[],sites:model.map((bins,site)=>{
+    const readings=projectBins(source,site+1);
+    return {
+      stock:bins.map((bin,index)=>readings[index].hasReading
+        ?Math.max(0,Math.min(bin.max,Math.floor(readings[index].weightKg*1000/bin.sku.grams))):null),
+      queue:[], metrics:Array.from({length:days+1},()=>null),
+    };
+  })};
 }
 const speeds=['Fast handling','Standard handling','Slow handling'];
 const jobsPerHour=[6,4,2];
@@ -169,70 +170,96 @@ export function sanitizeSource(fleet) {
   if(bins.length!==binCount||bins.some((bin,index)=>bin.id!==binId(index)||!Number.isFinite(bin.capacityKg)||bin.capacityKg<=0)) {
     throw Error('The source warehouse configuration is unavailable.');
   }
-  return bins.map(({id,capacityKg,weightKg,weightPercent,hasReading,status,receivedAt,alertThresholdPercent})=>
-    ({id,capacityKg,weightKg,weightPercent,hasReading,status,receivedAt,alertThresholdPercent}));
+  const startedAt=Date.parse(fleet.ingestionStartedAt);
+  return bins.map(bin=>{
+    const {id,capacityKg,alertThresholdPercent}=bin;
+    const received=Date.parse(bin.receivedAt);
+    const hasReading=bin.hasReading&&Number.isFinite(bin.weightKg)&&Number.isFinite(received)&&
+      physicalSources.has(bin.source)&&(!Number.isFinite(startedAt)||received>=startedAt);
+    if(!hasReading) return {id,capacityKg,alertThresholdPercent,hasReading:false,weightKg:null,
+      weightPercent:null,status:'awaiting-reading',receivedAt:null};
+    const {weightKg,receivedAt,status}=bin;
+    return {id,capacityKg,alertThresholdPercent,hasReading,weightKg,receivedAt,
+      weightPercent:weightKg/capacityKg*100,status:weightKg<0?'attention':status};
+  });
 }
-export function createInventoryService(directory) {
-  const runs=new Map(), previews=new Map();
-  async function save(file,state) {
-    if(!file) return;
-    await mkdir(directory,{recursive:true});
-    await writeFile(file+'.pending',JSON.stringify(state));
-    await rename(file+'.pending',file);
+
+function observe(source,series,now) {
+  const day=Math.floor(now/dayMs);
+  let changed=false;
+  for(const bin of source) {
+    const previous=series.get(bin.id);
+    if(!bin.hasReading) {
+      changed=series.delete(bin.id)||changed;
+      continue;
+    }
+    const readingDay=Math.floor(Date.parse(bin.receivedAt)/dayMs);
+    const drops=previous?.drops??new Map();
+    for(const older of drops.keys()) if(older<=day-days) {drops.delete(older);changed=true;}
+    if(previous?.receivedAt===bin.receivedAt&&previous.weightKg===bin.weightKg) continue;
+    if(previous&&readingDay>day-days) {
+      const decrease=Math.max(0,Math.max(0,previous.weightKg)-Math.max(0,bin.weightKg));
+      if(decrease) drops.set(readingDay,(drops.get(readingDay)??0)+decrease);
+    }
+    series.set(bin.id,{receivedAt:bin.receivedAt,weightKg:bin.weightKg,drops});
+    changed=true;
   }
-  function load(count,source) {
-    if(runs.has(count)) return runs.get(count);
-    const file=directory&&join(directory,'stock-v'+inventoryVersion+'-'+count+'.json');
-    const pending=(async()=>{
-      if(file) {
-        try {
-          const state=JSON.parse(await readFile(file,'utf8'));
-          return {state,model:assignments(state.source,count),file};
-        } catch(error) {if(error.code!=='ENOENT') throw error;}
-      }
-      const model=assignments(source,count), state=startState(source,model);
-      for(let hour=0;hour<days*24;hour++) advanceInventory(state,model);
-      state.epoch=Date.now();
-      await save(file,state);
-      return {state,model,file};
-    })();
-    runs.set(count,pending);
-    pending.catch(()=>{if(runs.get(count)===pending) runs.delete(count);});
-    return pending;
+  return changed;
+}
+
+function weightMovement(model,series) {
+  const groups=new Map();
+  for(const {sku,sourceId} of model) {
+    const sample=series.get(sourceId);
+    const weightKg=sample?[...sample.drops.values()].reduce((sum,weight)=>sum+weight,0):0;
+    if(weightKg<=0) continue;
+    const row=groups.get(sku.id)??{id:sku.id,name:sku.name,weightKg:0};
+    row.weightKg+=weightKg;
+    groups.set(sku.id,row);
   }
-  async function current(count,source) {
-    const run=await load(count,source);
-    if(run.pending) {await run.pending;return run;}
-    const expected=days*24+Math.floor((Date.now()-run.state.epoch)/tickMs);
-    if(run.state.hour>=expected) return run;
-    const next=structuredClone(run.state);
-    while(next.hour<Math.min(expected,run.state.hour+24)) advanceInventory(next,run.model);
-    run.pending=save(run.file,next).then(()=>{run.state=next;}).finally(()=>{run.pending=null;});
-    await run.pending;
-    return run;
-  }
+  const rows=[...groups.values()].sort((a,b)=>b.weightKg-a.weightKg||a.id.localeCompare(b.id));
+  const size=Math.min(8,Math.ceil(rows.length/5));
+  const fast=rows.slice(0,size);
+  const slow=rows.slice(Math.max(size,rows.length-size)).reverse();
+  return {fast,slow};
+}
+
+function liveBins(source,model,warehouse) {
+  return projectBins(source,warehouse).map((reading,index)=>{
+    const {id,weightKg,capacityKg,weightPercent,hasReading,status,receivedAt}=reading;
+    const {id:skuId,name,category,unit}=model[index].sku;
+    return {id,weightKg,capacityKg,weightPercent,hasReading,status,receivedAt,
+      sku:{id:skuId,name,category,unit},quantity:null};
+  });
+}
+
+export function createInventoryService() {
+  const series=new Map();
+  let revision=0;
   return {
     async read(count,warehouse,source) {
-      const {state,model}=await current(count,source);
-      const {classify,...summary}=movement(state,model,warehouse);
-      return {hour:state.hour,...summary,measured:!warehouse||warehouse===1?source:null,
-        bins:warehouse?inventoryBins(state,model,warehouse,classify):null};
+      const now=Date.now();
+      if(observe(source,series,now)) revision++;
+      const model=warehouseAssignments(new Map(source.map(bin=>[bin.id,bin])),warehouse||1);
+      const sites=warehouse?[warehouse]:Array.from({length:count},(_,index)=>index+1);
+      const profiles=sites.map(number=>({warehouse:number,profile:speeds[(number-1)%3]}));
+      const received=source.filter(bin=>bin.hasReading).map(bin=>bin.receivedAt).sort();
+      return {revision,profiles,...weightMovement(model,series),reportingBins:received.length,
+        lastReceivedAt:received.at(-1)??null,
+        measured:!warehouse||warehouse===1?source:null,
+        bins:warehouse?liveBins(source,model,warehouse):null};
     },
     async preview(count,warehouse,source,preset) {
       if(!presets.includes(preset)) throw Error('Choose a scenario preset.');
-      const {state,model}=await current(count,source);
-      const key=[count,state.hour,warehouse,preset].join('/');
-      if(previews.has(key)) return previews.get(key);
-      const snapshot=structuredClone(state), hours=8;
+      if(!source.some(bin=>bin.hasReading)) throw Error('Wait for the first Warehouse 1 reading before running a scenario.');
+      const model=assignments(source,count), snapshot=startState(source,model), hours=8;
       for(let hour=0;hour<hours;hour++) advanceInventory(snapshot,model,preset);
       const stats=movement(snapshot,model,warehouse);
       const bins=inventoryBins(snapshot,model,warehouse,stats.classify);
-      const result={warehouseNumber:warehouse,horizonMinutes:hours*60,bins,eligibleBins:bins.filter(bin=>bin.hasReading).length,
-        totalBins:binCount,atRiskBins:bins.filter(bin=>bin.status==='attention'||bin.status==='stockout').length,
-        pendingJobs:snapshot.sites[warehouse-1].queue.length,startingHour:state.hour};
-      if(previews.size>=32) previews.delete(previews.keys().next().value);
-      previews.set(key,result);
-      return result;
+      return {warehouseNumber:warehouse,horizonMinutes:hours*60,bins,
+        eligibleBins:bins.filter(bin=>bin.hasReading).length,totalBins:binCount,
+        atRiskBins:bins.filter(bin=>bin.status==='attention'||bin.status==='stockout').length,
+        pendingJobs:snapshot.sites[warehouse-1].queue.length};
     },
   };
 }
